@@ -1,4 +1,4 @@
-# SEO monitor report: 2026-11-28T06:24Z
+# SEO monitor report: 2026-11-28T18:26Z
 
 Search Console window: 2026-11-20 to 2026-11-26 (vs 2026-11-13 to 2026-11-19). Data lags about 2 days.
 
@@ -110,7 +110,7 @@ Search Console window: 2026-11-20 to 2026-11-26 (vs 2026-11-13 to 2026-11-19). D
 - /agency-owners/: Crawled - currently not indexed, last crawl 2026-11-18
 - /portfolio/: Submitted and indexed, last crawl 2026-11-23
 - /case-studies/: Submitted and indexed, last crawl 2026-11-14
-- /case-studies/lead-generation/: Submitted and indexed, last crawl 2026-11-13
+- /case-studies/lead-generation/: Submitted and indexed, last crawl 2026-11-28
 - /case-studies/ecommerce/: Submitted and indexed, last crawl 2026-11-14
 - /our-story/: Submitted and indexed, last crawl 2026-11-14
 - /blogs/: Submitted and indexed, last crawl 2026-11-03
