@@ -1,4 +1,4 @@
-# SEO monitor report: 2026-11-29T06:23Z
+# SEO monitor report: 2026-11-29T18:24Z
 
 Search Console window: 2026-11-21 to 2026-11-27 (vs 2026-11-14 to 2026-11-20). Data lags about 2 days.
 
@@ -126,7 +126,7 @@ Search Console window: 2026-11-21 to 2026-11-27 (vs 2026-11-14 to 2026-11-20). D
 - /video-marketing-agency/: Submitted and indexed, last crawl 2026-11-25
 - /video-production/los-angeles-ca/: Submitted and indexed, last crawl 2026-11-27
 
-## Site health (208 sitemap URLs)
+## Site health (210 sitemap URLs)
 
 - Not returning 200: 0 
 - Indexable pages with missing title, short description or not exactly one H1: 0 
