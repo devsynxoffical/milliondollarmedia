@@ -3478,3 +3478,5 @@ html .mdm-lp__answer .mdm-lp__body { max-width: 920px; }
 html .mdm-lp__answer .mdm-ugc__tablewrap { margin: 6px 0 14px; }
 html .mdm-lp__answer .mdm-ugc__table td:nth-child(2) { font-weight: 700; color: #111114; }
 html .mdm-lp__updated { font-size: 14px !important; color: rgba(17,17,20,.6) !important; }
+html .mdm-lp__answer .mdm-ugc__table { min-width: 0; }
+@media (max-width: 600px) { html .mdm-lp__answer .mdm-ugc__table th, html .mdm-lp__answer .mdm-ugc__table td { padding: 11px 10px; font-size: 14px; } }
