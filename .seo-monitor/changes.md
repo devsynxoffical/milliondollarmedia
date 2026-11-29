@@ -77,3 +77,59 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
 - 2026-11-28: /commercial-video-production/ (55 impressions/week, "commercial video production" 37 impressions at 38.5) and /how-much-do-video-ads-cost/ (14 impressions at 10.0) are gaining. Once the 7-day windows clear (home, portfolio, our-story after 2-3 Dec), add both to the "Video ad services" link block (inc/industry.php mdm_services_links_html) and link the cost guide from /video-ad-agency/ pricing area.
 
 - 2026-11-29 morning: data supports the 30 Nov VSL price table ("vsl price" pos 14.0, 5 impr; "vsl" pos 19.9, 9 impr). "commercial video production" now 116 impr at pos 41.6: review title, H2s and internal links on 2 Dec when the page clears the 7-day window.
+
+## 29 Nov 2026: owner request "leave 7 days rule, daily blog + indexing, enhance landing pages, SEO AEO GEO, performance"
+
+- **7-day rule dropped** by the owner. The 12-hour monitor prompt was updated to match.
+- **Landing pages:** `/video-ad-agency/`, `/ecommerce-video-ads/`, `/commercial-video-production/`, `/video-marketing-agency/` and `/video-production/los-angeles-ca/`.
+  - Before: hero, cards, body, FAQ. No direct-answer box and no price table.
+  - After: a "Quick answer" box under the hero with the question H2, an "In short" answer, key facts, the published price table and "Updated: November 2026".
+  - OfferCatalog schema with the 7 published prices.
+  - New in-depth sections:
+    - video ad agency: how we judge ads, results by industry, who it fits;
+    - ecommerce: formats, results by category, testing, specs;
+    - commercial: types, TV vs. digital, process and timeline, cost drivers;
+    - video marketing agency: first 30 days, channels;
+    - LA: industries.
+  - 1 or 2 new FAQs per page. All numbers come from published case studies.
+- **Industry pages** ("crawled, not indexed"): HVAC services, plumbing, home service, SaaS, coaches, agency owners, solar.
+  - Before: 2 paragraphs plus cases.
+  - After: 3 to 4 new text sections each: a direct answer, video ideas, how we produce, prices.
+- **Titles:**
+
+| Page | Before | After |
+|---|---|---|
+| Commercial video production | "Commercial Video Production Company" | "Commercial Video Production: Prices, Process & Examples" (new description) |
+| Video ad agency | "Video Ad Agency for Lead Gen and Ecommerce Brands" | "Video Ad Agency: Ads That Get Leads and Sales" |
+| Solar | "Solar Ads & Video Marketing for Solar Companies" | "Solar Video Ads & Video Marketing for Solar Installers" |
+| MVA | "MVA Leads & Personal Injury Lawyer Marketing With Video" | "MVA Video Ads for Personal Injury Law Firms" (owner approved the video angle) |
+
+- **`/what-is-a-vsl/`** (post 4958):
+  - "In short" definition at the top;
+  - H2 "How much does a VSL cost?" renamed "VSL price: how much does a VSL cost?";
+  - new "What decides the price of a VSL" table and a quick answer;
+  - FAQ cost answer rewritten.
+  - Data: "vsl price" pos 14.0, "vsl" pos 19.9.
+- **`/hvac-facebook-ads/`** (post 4963):
+  - new H2 "How much do HVAC Facebook ads cost?" with a quick answer from the published campaign numbers;
+  - FAQ cost answer now gives the ranges.
+  - Data: "hvac facebook ads cost" pos 18.2.
+- **New posts:**
+  - 5015 `/video-ad-production/`: 1,137 words, from GSC "video ad production" at pos 31.7;
+  - 5016 `/tv-commercial-vs-social-video-ads/`: 825 words, from GSC "tv commercial video production" family.
+  - Both linked from the commercial and video ad agency pages.
+- **Daily blog:**
+  - `.seo-monitor/blog-calendar.md` holds 30 topics and the rules;
+  - scheduled task `trig_01Hu2z1oGd28vJwZo8tnEoAr` runs daily at 10:13 UTC;
+  - posts carry their own SEO title and description in meta fields `mdm_seo_title` and `mdm_seo_desc`, registered in `seo.php`.
+- **GEO, llms.txt:**
+  - new "Quick answers" section;
+  - 2 more case results;
+  - guides list grows with every post (up to 200), each with its excerpt.
+- **Speed (Lighthouse mobile):**
+  - brand logo carousel now loads 300px logos lazily instead of 768px eagerly (20 images);
+  - Astra's flexibility.js (an Internet Explorer polyfill) is removed;
+  - home LCP went from 12.6 s to 8.0 s, but the score stayed at 54;
+  - commercial page: 66 before, 65 after (same within test noise).
+  - Remaining blockers: render-blocking CSS and jQuery, and font CSS files.
+- **Scheduled items 30 Nov and 2 Dec:** the VSL, HVAC, video ad agency title and solar/MVA retitle parts are done now. Those runs should skip them.
