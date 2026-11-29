@@ -9,27 +9,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-add_filter(
-	'elementor/widget/render_content',
-	static function ( $html, $widget ) {
-		if ( ! is_string( $html ) || false === strpos( $html, 'swiper-slide-image' ) ) {
-			return $html;
-		}
-		return preg_replace_callback(
-			'#<img([^>]*class="swiper-slide-image"[^>]*)>#',
-			static function ( $m ) {
-				$a = preg_replace( '#(/wp-content/uploads/\d{4}/\d{2}/[^"/]+)-768x768\.(png|jpe?g|webp)#', '$1-300x300.$2', $m[1] );
-				if ( false === strpos( $a, 'loading=' ) ) {
-					$a .= ' loading="lazy"';
-				}
-				return '<img' . $a . '>';
-			},
-			$html
-		);
-	},
-	10,
-	2
-);
+function mdm_perf_logo_imgs( $html ) {
+	if ( ! is_string( $html ) || false === strpos( $html, 'swiper-slide-image' ) ) {
+		return $html;
+	}
+	return preg_replace_callback(
+		'#<img([^>]*?class="swiper-slide-image"[^>]*?)\s*/?>#',
+		static function ( $m ) {
+			$a = preg_replace( '#(/wp-content/uploads/\d{4}/\d{2}/[^"/]+)-768x768\.(png|jpe?g|webp)#', '$1-300x300.$2', $m[1] );
+			if ( false === strpos( $a, 'loading=' ) ) {
+				$a .= ' loading="lazy"';
+			}
+			return '<img' . $a . '>';
+		},
+		$html
+	);
+}
+// Elementor caches widget HTML, so the whole rendered content is filtered.
+add_filter( 'elementor/frontend/the_content', 'mdm_perf_logo_imgs', 50 );
+add_filter( 'the_content', 'mdm_perf_logo_imgs', 9990 );
 
 add_action(
 	'wp_enqueue_scripts',
