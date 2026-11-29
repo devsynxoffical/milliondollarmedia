@@ -123,6 +123,24 @@ function mdm_landing_ecom_counts() {
 	return $c = array( 'total' => count( (array) $rows ), 'niches' => $n );
 }
 
+// Published prices (same as the home page pricing section and llms.txt).
+function mdm_landing_price_rows() {
+	return array(
+		array( 'Ad video (45 to 60 seconds)', '$34.97', 'per video' ),
+		array( 'AI video', '$44.97', 'per video' ),
+		array( '10 videos', '$299', '$29.90 each' ),
+		array( '10 AI videos', '$349', '$34.90 each' ),
+		array( '30 videos', '$797', '$26.57 each' ),
+		array( 'GIF ad', '$24.97', 'per GIF' ),
+		array( 'Image ad', '$14.97', 'per image' ),
+	);
+}
+
+// "Updated" month shown on the page and used as dateModified: the month of the last content change.
+function mdm_landing_updated() {
+	return 'November 2026';
+}
+
 function mdm_landing_slug() {
 	if ( ! is_page() ) {
 		return '';
@@ -192,6 +210,25 @@ add_shortcode(
 					</ul>
 				</div>
 			</section>
+
+			<?php if ( ! empty( $c['answer'] ) ) : ?>
+				<section class="mdm-ugc__sec mdm-lp__alt mdm-lp__answer" id="in-short">
+					<div class="mdm-ugc__in mdm-lp__body">
+						<span class="mdm-niche__pill">Quick answer</span>
+						<h2 class="mdm-ugc__h2"><?php echo esc_html( $c['answer'][0] ); ?></h2>
+						<p><b>In short:</b> <?php echo wp_kses_post( $c['answer'][1] ); ?></p>
+						<?php if ( ! empty( $c['facts'] ) ) : ?>
+							<h3>Key facts</h3>
+							<ul><?php foreach ( $c['facts'] as $f ) : ?><li><?php echo wp_kses_post( $f ); ?></li><?php endforeach; ?></ul>
+						<?php endif; ?>
+						<h3><?php echo esc_html( ! empty( $c['prices_h'] ) ? $c['prices_h'] : 'Published prices (no retainer)' ); ?></h3>
+						<div class="mdm-ugc__tablewrap"><table class="mdm-ugc__table"><thead><tr><th>Format</th><th>Price</th><th>Per unit</th></tr></thead><tbody>
+							<?php foreach ( mdm_landing_price_rows() as $r ) : ?><tr><td><?php echo esc_html( $r[0] ); ?></td><td><?php echo esc_html( $r[1] ); ?></td><td><?php echo esc_html( $r[2] ); ?></td></tr><?php endforeach; ?>
+						</tbody></table></div>
+						<p class="mdm-lp__updated">Prices from our <a href="<?php echo esc_url( home_url( '/#pricing' ) ); ?>">pricing section</a>. Larger programs, VSL production and ads management are quoted on a free call. Updated: <?php echo esc_html( mdm_landing_updated() ); ?>.</p>
+					</div>
+				</section>
+			<?php endif; ?>
 
 			<?php echo mdm_landing_videos( $c ); // phpcs:ignore ?>
 
@@ -314,6 +351,18 @@ add_filter(
 			'@type'      => 'FAQPage',
 			'@id'        => home_url( '/' . $s . '/#faq' ),
 			'mainEntity' => array_map( static function ( $f ) { return array( '@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => wp_strip_all_tags( $f[1] ) ) ); }, mdm_landing_pages()[ $s ]['faq'] ),
+		);
+		// Published prices as an offer catalog, so search engines and AI answers can quote them.
+		$data['mdmLandingOffers'] = array(
+			'@type'           => 'OfferCatalog',
+			'@id'             => home_url( '/' . $s . '/#prices' ),
+			'name'            => 'Million Dollar Media video ad prices',
+			'itemListElement' => array_map(
+				static function ( $r ) {
+					return array( '@type' => 'Offer', 'name' => $r[0], 'price' => str_replace( array( '$', ',' ), '', $r[1] ), 'priceCurrency' => 'USD', 'seller' => array( '@id' => home_url( '/#organization' ) ) );
+				},
+				mdm_landing_price_rows()
+			),
 		);
 		return $data;
 	},
