@@ -48,3 +48,5 @@ Note: on a 429 stop the batch at the first rejection; every request counts towar
 | 2026-11-28 06:30 | (none sent) | no pages changed this run |
 
 - 2026-11-28 evening: IndexNow none sent (no site changes).
+
+- 2026-11-29 morning: IndexNow none sent (no site changes).
