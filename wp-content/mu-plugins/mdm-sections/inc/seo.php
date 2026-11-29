@@ -28,9 +28,9 @@ function mdm_seo_meta_map() {
 			'/roofing-video-marketing-services/'       => array( 'Roofing Video Marketing & Video Ads for Roofers', 'Roofing video marketing and video ads for roofing companies: crew, project and homeowner videos, with 11 roofing case studies like 686 leads in 8 days.' ),
 			'/hvac-video-marketing-services/'          => array( 'HVAC Advertising & Video Marketing That Books Calls', 'HVAC video ads and Meta advertising that fill your schedule. See 6 HVAC case studies, including 326 leads in 26 days for one client. Get a free plan.' ),
 			'/plumbing-video-production/'              => array( 'Plumbing Video Production & Video Ads for Plumbers', 'Video production and video ads for plumbing companies: service videos, short-form ads and lead campaigns that turn local demand into booked jobs.' ),
-			'/mva/'                                    => array( 'MVA Leads & Personal Injury Lawyer Marketing With Video', 'Exclusive, OTP-verified MVA leads for personal injury firms from video ads and funnels, including 8,810 leads at $7.61 each. See 13 real legal case studies.' ),
+			'/mva/'                                    => array( 'MVA Video Ads for Personal Injury Law Firms', 'Exclusive, OTP-verified MVA leads for personal injury firms from video ads and funnels, including 8,810 leads at $7.61 each. See 13 real legal case studies.' ),
 			'/real-estate-video-marketing/'                            => array( 'Real Estate Video Marketing for Agents and Investors', 'Real estate video marketing for agents, investors and brokerages. Listing videos, agent intros and video ads that bring leads. Get a free video plan.' ),
-			'/solar/'                                  => array( 'Solar Ads & Video Marketing for Solar Companies', 'Solar video ads and lead generation for installers: scroll-stopping creatives and funnels that reach homeowners with real interest. See our solar results.' ),
+			'/solar/'                                  => array( 'Solar Video Ads & Video Marketing for Solar Installers', 'Solar video ads and lead generation for installers: scroll-stopping creatives and funnels that reach homeowners with real interest. See our solar results.' ),
 			'/saas/'                                   => array( 'SaaS Video Production & Video Ads That Drive Sales', 'SaaS video production and paid video ads: demo, explainer and UGC-style ads that drive trials, demos and revenue, with 24–48 hour creative turnaround.' ),
 			'/agency-owners/'                          => array( 'White Label Video Ads for Marketing Agencies', 'White label video ad production for marketing agencies: on-brand creatives for your clients in 24 to 48 hours. See our 9 agency case studies.' ),
 			'/home-service-business/'                  => array( 'Home Service Marketing Agency for Video Ads & Leads', 'Video ads and lead generation for home service businesses: roofing, HVAC, plumbing, solar, remodeling and home care. Real campaigns, real CPLs, done for you.' ),
@@ -39,12 +39,12 @@ function mdm_seo_meta_map() {
 			'/roofing-video-ads/'               => array( 'Roofing Video Ads: Ad Creatives That Get Roofing Leads', 'The roofing video ads behind 9 real roofing campaigns ($4.27 to $24 per lead): hooks, formats, targeting and lead verification, with the proof.' ),
 			'/hvac-facebook-ads/'                      => array( 'HVAC Facebook Ads: How to Get HVAC Leads (Real Data)', 'HVAC Facebook ads explained with real lead cost data, a full funnel, setup steps and ad ideas that work for replacement and tune-up offers.' ),
 			'/ugc-ads-examples/'                       => array( 'UGC Ads Examples That Real Brands Ran (By Industry)', 'UGC ads examples from real brands, sorted by industry and hook type, with a breakdown of why each one works and how to make UGC ads for your business.' ),
-			'/video-ad-agency/'                         => array( 'Video Ad Agency for Lead Gen and Ecommerce Brands', 'Video ad agency for lead generation and ecommerce brands. Scroll-stopping ads that sold $2.3M at 11.6x ROAS. Pay per creative and scale what works.' ),
+			'/video-ad-agency/'                         => array( 'Video Ad Agency: Ads That Get Leads and Sales', 'Video ad agency for lead generation and ecommerce brands. Scroll-stopping ads that sold $2.3M at 11.6x ROAS. Pay per creative and scale what works.' ),
 			'/ecommerce-video-ads/'                     => array( 'Ecommerce Video Ads for Shopify & DTC Brands', 'Ecommerce video ads for Shopify and DTC brands: UGC reviews, product demos and offer ads. 123 ecommerce case studies, including $2.3M at an 11.6x ROAS.' ),
 			'/facebook-ad-creatives-mastermind/'      => array( 'Facebook Ad Creatives Mastermind: 6 Lessons', 'Facebook ad creatives that capture attention and trigger buyer intent: 6 lessons on creative strategy, buyer psychology and ad frameworks.' ),
 			'/how-much-do-video-ads-cost/'             => array( 'How Much Do Video Ads Cost? Production Prices & Ad Spend', 'How much do video ads cost? Real prices to make an ad video ($34.97, or $299 for 10), what clients spent to run them, and a budget for your first test.' ),
 			'/product-video-ads/'                      => array( 'Product Video Ads: 7 Formats That Sell (Real Results)', 'Product video ads that sell: 7 formats, the hook-to-CTA structure we script them with, how to test them, and real results from Shopify and DTC brands.' ),
-			'/commercial-video-production/'           => array( 'Commercial Video Production Company', 'Commercial video production for brands: ad commercials, product demos, UGC-style spots and VSLs, delivered in 24 to 48 hours from $34.97 per video.' ),
+			'/commercial-video-production/'           => array( 'Commercial Video Production: Prices, Process & Examples', 'Commercial video production from $34.97 per video: ad commercials, product demos, UGC spots and VSLs in 24 to 48 hours. See prices, process and results.' ),
 			'/video-marketing-agency/'                => array( 'Video Marketing Agency: Strategy, Production and Ads', 'Video marketing agency for lead gen and ecommerce brands: strategy, production and ads in one team. 247 published case studies, from $34.97 per video.' ),
 			'/video-production/los-angeles-ca/'       => array( 'Video Production Company in Los Angeles, CA', 'Video production and video ads for Los Angeles businesses: real estate, home services, med spas and ecommerce. From $34.97 per video, 24 to 48h delivery.' ),
 			'/ai-video-marketing-strategies-and-tools/' => array( 'AI Video Marketing: Strategies and Tools for Growth', 'How AI is changing video marketing: practical strategies, the main tool types and tips to improve engagement, personalization and return on ad spend.' ),
@@ -70,8 +70,39 @@ function mdm_seo_entry() {
 	}
 	$map = mdm_seo_meta_map();
 	$p   = is_front_page() ? '/' : mdm_seo_path();
-	return isset( $map[ $p ] ) ? $map[ $p ] : null;
+	if ( isset( $map[ $p ] ) ) {
+		return $map[ $p ];
+	}
+	// Posts published through the REST API (daily blog) carry their own SEO title and description in post meta.
+	if ( is_singular( 'post' ) ) {
+		$id = get_queried_object_id();
+		$t  = (string) get_post_meta( $id, 'mdm_seo_title', true );
+		$d  = (string) get_post_meta( $id, 'mdm_seo_desc', true );
+		if ( $t && $d ) {
+			return array( $t, $d );
+		}
+	}
+	return null;
 }
+
+add_action(
+	'init',
+	static function () {
+		foreach ( array( 'mdm_seo_title', 'mdm_seo_desc' ) as $k ) {
+			register_post_meta(
+				'post',
+				$k,
+				array(
+					'type'              => 'string',
+					'single'            => true,
+					'show_in_rest'      => true,
+					'sanitize_callback' => 'sanitize_text_field',
+					'auth_callback'     => static function () { return current_user_can( 'edit_posts' ); },
+				)
+			);
+		}
+	}
+);
 
 add_filter( 'rank_math/frontend/title', static function ( $t ) { $e = mdm_seo_entry(); return $e ? $e[0] : $t; }, 20 );
 // Rank Math's "capitalize titles" option changes "for" to "For" after the filter above; output mapped titles exactly as written.
@@ -111,7 +142,11 @@ add_filter( 'rank_math/sitemap/exclude_taxonomy', static function ( $exclude, $t
 /* ------------------------------------------------------------------ */
 
 function mdm_seo_niches() {
-	return array(
+	static $cache = null;
+	if ( null !== $cache ) {
+		return $cache;
+	}
+	return $cache = apply_filters( 'mdm_seo_niches', array(
 		'roofing-video-marketing-services'      => array(
 			'niches' => array( 'Roofing' ),
 			'h2'     => 'Roofing video ads that bring real homeowners, not tire-kickers',
@@ -255,7 +290,7 @@ function mdm_seo_niches() {
 				array( 'Is this done for you or done with you?', 'Both options exist: fully done-for-you creative and ads, or done-with-you coaching for your in-house team.' ),
 			),
 		),
-	);
+	) );
 }
 
 function mdm_seo_niche_section( $slug, $part = 'all' ) {

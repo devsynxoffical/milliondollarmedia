@@ -3472,3 +3472,9 @@ html .mdm-lp__body a { color: #ED1C24; font-weight: 600; }
 
 /* Home hero (mobile): the creator cards sit 120px above their section, so keep the H1 clear of them */
 @media (max-width: 767px) { html .elementor-element-9ee7543 { margin-bottom: 130px !important; } }
+
+/* Landing pages: Quick answer box (AEO, 29 Nov 2026) */
+html .mdm-lp__answer .mdm-lp__body { max-width: 920px; }
+html .mdm-lp__answer .mdm-ugc__tablewrap { margin: 6px 0 14px; }
+html .mdm-lp__answer .mdm-ugc__table td:nth-child(2) { font-weight: 700; color: #111114; }
+html .mdm-lp__updated { font-size: 14px !important; color: rgba(17,17,20,.6) !important; }
