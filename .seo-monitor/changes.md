@@ -175,3 +175,56 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
   - Results cited: HVAC 326 leads at $5.57 with a 1.86% CTR; skincare $115,416 from $26,271.
   - FAQ with 5 questions.
 - **`/product-video-ads/` (4999):** the "Test hooks first" bullet now links to `/video-ad-hooks/`.
+
+## 30 Nov 2026: full SEO, AEO and GEO run (DEVSYNX brief)
+
+7-day rule applied. Only `/real-estate-video-marketing/` (last changed 23 Nov) and `/blogs/` were outside the window, so those are the only existing pages upgraded. Template-level fixes and new pages are not limited by the rule.
+
+**Technical (site-wide):**
+- **Dashes:** 511 en dashes on 208 pages before, 0 after. A final-HTML filter turns ranges like "24–48" into "24 to 48" and other dashes into commas, in visible text, meta tags and JSON-LD.
+- **Alt text:** template images without alt text before, 0 after. Alt now comes from the file name.
+- **Descriptions over 155 characters:** 4 before (home-service-business 157, mva 156, portfolio 157, one skincare case 158), 0 after. The case description builder can no longer go past 155 or leave ",.".
+- **Case study links:**
+  - Before: related cases were always the first 4 in a niche, and 95 pages had fewer than 3 links in.
+  - After: the next 4 indexable cases in the same niche, wrapping, plus a fill from other niches at a case-specific offset.
+  - Niche service links now include med spa, skincare, supplement and ecommerce.
+- **Author on blog posts:** 5 posts (4998, 4999, 5015, 5016, 5021) were credited to user 4, a name from the other client family. They now use DEVSYNX (9), the same as the other posts. Calendar and daily task updated.
+- **REST users endpoint:** closed to visitors. Not verifiable from here, because the proxy is always logged in.
+
+**New pages** (landing template, Quick answer box, OfferCatalog, Service schema, FAQPage, breadcrumbs):
+
+| Page ID | URL |
+|---|---|
+| 5025 | `/med-spa-video-ads/` |
+| 5026 | `/skincare-video-ads/` |
+| 5027 | `/supplement-video-ads/` |
+| 5028 | `/ai-video-ads/` |
+| 5029 | `/ugc-ad-agency/` |
+| 5030 | `/video-ad-agency-vs-freelancer/` |
+| 5031 | `/video-ad-cost-calculator/` (working JS calculator, WebApplication schema) |
+
+**Upgrades:**
+- **`/real-estate-video-marketing/`:**
+  - Before: hero lead "Video ads and funnels that bring buyers...", 4 sections, 5 short FAQs.
+  - After: a 45-word direct answer under the H1 with an Updated date, 4 new sections (how it works, cost, results with 3 case links, videographer comparison) and 7 FAQs of 40 to 80 words.
+- **`/blogs/`:**
+  - H1: "Video marketing insights & growth strategies" became "Video Marketing Blog: guides to video ads, UGC and VSLs".
+  - Lead: now a direct answer plus an Updated date.
+  - Title and description now name "video marketing blog", and the roofing wording was removed.
+  - New "Guides by topic" section and 5 FAQs with FAQPage schema.
+
+**Links:**
+- **Services block** (home, portfolio, our story): 8 new entries.
+- **Landing page industries grid:** 3 new industry pages.
+- **New pages:** a "Related" row on each.
+- **Blog hub:** topic links.
+
+**GEO:**
+- llms.txt: 8 new lines.
+- New `/llms-full.txt`: clean text of 42 pages, rebuilt daily, about 600 KB.
+
+**Checks after deploy (full crawl of 218 URLs):** all 200, no titles over 60 or descriptions over 155, no duplicates, 1 H1 everywhere, self canonicals, OG tags everywhere, 0 JSON-LD errors, 0 en or em dashes, 0 images without alt. New pages have no mobile or desktop overflow and the calculator was tested in a browser.
+
+**Robots:** spoofed Bingbot requests get 403 and spoofed GPTBot requests get 429 from the Hostinger server layer, not WordPress. Googlebot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot and Google-Extended get 200 with full content. Real Bingbot and GPTBot access must be checked in Bing Webmaster Tools and Hostinger hPanel (owner).
+
+**Submitted:** 21 URLs to IndexNow (200). Sitemaps resubmitted in Search Console (sitemap_index, page, post, case-study: 204).
