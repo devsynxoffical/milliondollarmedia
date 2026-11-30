@@ -3480,3 +3480,19 @@ html .mdm-lp__answer .mdm-ugc__table td:nth-child(2) { font-weight: 700; color: 
 html .mdm-lp__updated { font-size: 14px !important; color: rgba(17,17,20,.6) !important; }
 html .mdm-lp__answer .mdm-ugc__table { min-width: 0; }
 @media (max-width: 600px) { html .mdm-lp__answer .mdm-ugc__table th, html .mdm-lp__answer .mdm-ugc__table td { padding: 11px 10px; font-size: 14px; } }
+
+/* Video ad cost calculator (30 Nov 2026) */
+html .mdm-calc { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; margin-top: 10px; }
+html .mdm-calc__in { display: grid; gap: 14px; }
+html .mdm-calc__in label { display: grid; gap: 6px; font: 600 14.5px/1.3 "Poppins", sans-serif; color: #111114; }
+html .mdm-calc__in input, html .mdm-calc__in select { width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid rgba(17,17,20,.18); border-radius: 12px; font: 500 16px/1.2 "Poppins", sans-serif; background: #fff; color: #111114; }
+html .mdm-calc__out { padding: 22px; border-radius: 20px; background: #111114; color: #fff; align-self: start; }
+html .mdm-calc__out p { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 12px !important; color: rgba(255,255,255,.8) !important; font-size: 15px !important; }
+html .mdm-calc__out b { color: #fff; font: 700 18px/1.2 "Poppins", sans-serif; white-space: nowrap; }
+html .mdm-calc__out .is-total b { color: #ff5a60; font-size: 24px; }
+html .mdm-calc__out .mdm-calc__how { display: block; font-size: 13px !important; color: rgba(255,255,255,.6) !important; margin-top: -6px !important; }
+@media (max-width: 760px) { html .mdm-calc { grid-template-columns: 1fr; } }
+html .mdm-blog__topics { margin: 46px 0 10px; }
+html .mdm-blog__topics h3 { margin: 20px 0 8px !important; }
+html .mdm-blog__topics ul { columns: 2; column-gap: 28px; }
+@media (max-width: 700px) { html .mdm-blog__topics ul { columns: 1; } }

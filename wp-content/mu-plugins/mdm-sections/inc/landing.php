@@ -230,6 +230,8 @@ add_shortcode(
 				</section>
 			<?php endif; ?>
 
+			<?php echo ! empty( $c['tool'] ) && is_callable( $c['tool'] ) ? call_user_func( $c['tool'] ) : ''; // phpcs:ignore -- built in code, not user input ?>
+
 			<?php echo mdm_landing_videos( $c ); // phpcs:ignore ?>
 
 			<?php if ( ! empty( $c['proof'] ) ) : ?>
@@ -315,6 +317,9 @@ add_shortcode(
 						<div class="mdm-lp__inds">
 							<?php foreach ( mdm_industry_heroes() as $slug => $h ) : ?><a href="<?php echo esc_url( home_url( '/' . $slug . '/' ) ); ?>"><b><?php echo esc_html( $h[0] ); ?></b><span><?php echo esc_html( $h[1] ); ?></span></a><?php endforeach; ?>
 							<a href="<?php echo esc_url( home_url( '/ecommerce-video-ads/' ) ); ?>"><b>E-commerce video ads</b><span>for Shopify & DTC brands</span></a>
+							<a href="<?php echo esc_url( home_url( '/med-spa-video-ads/' ) ); ?>"><b>Med spa video ads</b><span>for med spas and aesthetic clinics</span></a>
+							<a href="<?php echo esc_url( home_url( '/skincare-video-ads/' ) ); ?>"><b>Skincare video ads</b><span>for skincare and beauty brands</span></a>
+							<a href="<?php echo esc_url( home_url( '/supplement-video-ads/' ) ); ?>"><b>Supplement video ads</b><span>for supplement brands</span></a>
 						</div>
 					</div>
 				</section>
@@ -326,6 +331,9 @@ add_shortcode(
 				<div class="mdm-ugc__in mdm-ugc__faq">
 					<h2 class="mdm-ugc__h2">Questions</h2>
 					<?php foreach ( $c['faq'] as $k => $f ) : ?><details<?php echo 0 === $k ? ' open' : ''; ?>><summary><?php echo esc_html( $f[0] ); ?></summary><p><?php echo wp_kses_post( $f[1] ); ?></p></details><?php endforeach; ?>
+					<?php if ( ! empty( $c['related'] ) ) : ?>
+						<p class="mdm-ugc__more">Related: <?php echo implode( ' · ', array_map( static function ( $l ) { return '<a href="' . esc_url( home_url( $l[0] ) ) . '">' . esc_html( $l[1] ) . '</a>'; }, $c['related'] ) ); // phpcs:ignore ?></p>
+					<?php endif; ?>
 					<p class="mdm-ugc__more">More: <a href="<?php echo esc_url( home_url( '/portfolio/' ) ); ?>">video ad examples</a> · <a href="<?php echo esc_url( home_url( '/ugc-ads-examples/' ) ); ?>">UGC ad examples</a> · <a href="<?php echo esc_url( home_url( '/what-is-a-vsl/' ) ); ?>">what is a VSL</a> · <a href="<?php echo esc_url( home_url( '/case-studies/' ) ); ?>">247 case studies</a> · <?php echo 'ecommerce-video-ads' === $atts['page'] ? '<a href="' . esc_url( home_url( '/product-video-ads/' ) ) . '">product video ads guide</a>' : '<a href="' . esc_url( home_url( '/how-much-do-video-ads-cost/' ) ) . '">how much video ads cost</a>'; // phpcs:ignore ?></p>
 				</div>
 			</section>

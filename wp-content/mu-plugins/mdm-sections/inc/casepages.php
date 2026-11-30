@@ -191,10 +191,26 @@ function mdm_case_niche_info( $item ) {
 		'Coaching & Consulting'     => 'strategic-video-marketing-for-coaches',
 		'Webinar'                   => 'strategic-video-marketing-for-coaches',
 		'Low-Ticket Offers'         => 'strategic-video-marketing-for-coaches',
+		'MedSpa'                    => 'med-spa-video-ads',
+		'Beauty & Skincare'         => 'skincare-video-ads',
+		'Supplements'               => 'supplement-video-ads',
+		'DTC Brands'                => 'ecommerce-video-ads',
+		'E-commerce'                => 'ecommerce-video-ads',
+		'Fitness & Health'          => 'ecommerce-video-ads',
+		'Apparel & Fashion'         => 'ecommerce-video-ads',
+	);
+	$labels = array(
+		'med-spa-video-ads'   => 'Med spa video ads',
+		'skincare-video-ads'  => 'Skincare video ads',
+		'supplement-video-ads' => 'Supplement video ads',
+		'ecommerce-video-ads' => 'Ecommerce video ads',
 	);
 	$slug   = isset( $map[ $item['niche'] ] ) ? $map[ $item['niche'] ] : '';
 	$niches = function_exists( 'mdm_seo_niches' ) ? mdm_seo_niches() : array();
 	$label  = function_exists( 'mdm_industry_heroes' ) && $slug && isset( mdm_industry_heroes()[ $slug ] ) ? mdm_industry_heroes()[ $slug ][0] : '';
+	if ( ! $label && isset( $labels[ $slug ] ) ) {
+		$label = $labels[ $slug ];
+	}
 	if ( $slug && ! empty( $niches[ $slug ]['p'][0] ) ) {
 		$text = $niches[ $slug ]['p'][0];
 	} elseif ( 'ecom' === $item['cat'] ) {
@@ -261,18 +277,24 @@ function mdm_case_page_html( $item ) {
 	$caturl  = home_url( 'leadgen' === $item['cat'] ? '/case-studies/lead-generation/' : '/case-studies/ecommerce/' );
 	$cta     = function_exists( 'mdm_pricing_call_url' ) ? mdm_pricing_call_url() : MDM_Sections::cta_url();
 
-	$related = array();
-	foreach ( mdm_case_items( $item['cat'] ) as $x ) {
-		if ( $x['niche'] === $item['niche'] && mdm_case_key( $x ) !== mdm_case_key( $item ) ) {
-			$related[] = $x;
+	// Related cases: the next 4 indexable cases in the same niche (wrapping), so every case gets links in, not only the first few.
+	$same = array_values( array_filter( mdm_case_items( $item['cat'] ), static function ( $x ) use ( $item ) { return $x['niche'] === $item['niche'] && mdm_case_indexable( $x ); } ) );
+	$pos  = 0;
+	foreach ( $same as $i => $x ) {
+		if ( mdm_case_key( $x ) === mdm_case_key( $item ) ) {
+			$pos = $i;
 		}
+	}
+	$related = array();
+	for ( $i = 1, $n = count( $same ); $i < $n && count( $related ) < 4; $i++ ) {
+		$related[] = $same[ ( $pos + $i ) % $n ];
 	}
 	if ( count( $related ) < 4 ) {
 		foreach ( mdm_case_items( $item['cat'] ) as $x ) {
 			if ( count( $related ) >= 4 ) {
 				break;
 			}
-			if ( $x['niche'] !== $item['niche'] && mdm_case_key( $x ) !== mdm_case_key( $item ) ) {
+			if ( $x['niche'] !== $item['niche'] && mdm_case_indexable( $x ) && mdm_case_key( $x ) !== mdm_case_key( $item ) ) {
 				$related[] = $x;
 			}
 		}
@@ -489,9 +511,10 @@ function mdm_case_seo_desc( $item ) {
 	}
 	if ( strlen( $d ) < 110 ) {
 		$add = ' A real ' . $item['niche'] . ' campaign by Million Dollar Media, with the ad account proof.';
-		$d   = rtrim( $d, ' .' ) . '.' . ( strlen( $d ) + strlen( $add ) <= 158 ? $add : '' );
+		$d   = rtrim( $d, ' .,' ) . '.';
+		$d  .= ( strlen( $d ) + strlen( $add ) <= 155 ? $add : '' );
 	}
-	return $d;
+	return preg_replace( '/\s*,\s*([.!?])/', '$1', $d );
 }
 
 add_filter( 'rank_math/frontend/title', static function ( $t ) { $c = mdm_current_case(); return $c ? mdm_case_seo_title( $c ) : $t; }, 99 );

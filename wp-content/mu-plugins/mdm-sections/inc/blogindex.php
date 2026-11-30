@@ -34,6 +34,61 @@ function mdm_blog_excerpt( $post_id, $words = 24 ) {
 	return wp_trim_words( wp_strip_all_tags( $ex ), $words, '…' );
 }
 
+/** Date of the newest post, shown as the hub's "Updated" date. */
+function mdm_blog_hub_updated() {
+	$p = get_posts( array( 'numberposts' => 1, 'post_status' => 'publish', 'orderby' => 'modified' ) );
+	return $p ? get_the_modified_date( 'F j, Y', $p[0] ) : gmdate( 'F j, Y' );
+}
+
+function mdm_blog_hub_faq() {
+	return array(
+		array( 'What does the Million Dollar Media blog cover?', 'It covers how to plan, make and test video ads: hooks, scripts, UGC and AI videos, VSLs, video ad costs and production. Every guide uses our own published prices and results from our 247 client case studies, so the numbers can be checked on the case study pages.' ),
+		array( 'Where do the numbers in these guides come from?', 'Prices come from our published pricing, such as $34.97 per ad video and $299 for 10 videos. Results come from published case studies with screenshots or screen recordings from the client ad account, store dashboard or CRM. We do not use invented benchmarks.' ),
+		array( 'How often are new guides published?', 'A new guide is published on most days. Each one answers one question buyers ask about video ads, such as how long an ad should be or how to test hooks, and links to the service page and case studies on that topic.' ),
+		array( 'Which guide should I read first?', 'If you are planning a budget, start with how much video ads cost and the video ad cost calculator. If your ads stopped working, read video ad hooks. If you need ads made for you, see the video ad agency and UGC ad agency pages.' ),
+		array( 'Can Million Dollar Media make the ads described in these guides?', 'Yes. We script, produce and edit video ads, UGC-style ads, AI video ads and VSLs, delivered in 24 to 48 hours for most videos from $34.97 per video, and we can run the ads as well. Book a free strategy call to see case studies from your industry.' ),
+	);
+}
+
+function mdm_blog_hub_topics() {
+	$g = static function ( $items ) {
+		return '<ul>' . implode( '', array_map( static function ( $i ) { return '<li><a href="' . esc_url( home_url( $i[0] ) ) . '">' . esc_html( $i[1] ) . '</a></li>'; }, $items ) ) . '</ul>';
+	};
+	ob_start();
+	?>
+	<section class="mdm-blog__topics mdm-lp__body">
+		<h2 class="mdm-ic__h2">Guides by topic</h2>
+		<h3>How much do video ads cost?</h3>
+		<?php echo $g( array( array( '/how-much-do-video-ads-cost/', 'How much do video ads cost' ), array( '/video-ad-cost-calculator/', 'Video ad cost calculator' ), array( '/video-ad-agency-vs-freelancer/', 'Video ad agency vs freelancer' ) ) ); // phpcs:ignore ?>
+		<h3>How are video ads made?</h3>
+		<?php echo $g( array( array( '/video-ad-production/', 'Video ad production: process, timeline and cost' ), array( '/video-ad-hooks/', 'Video ad hooks: 20 examples' ), array( '/what-is-a-vsl/', 'What is a VSL' ), array( '/tv-commercial-vs-social-video-ads/', 'TV commercial vs social video ads' ) ) ); // phpcs:ignore ?>
+		<h3>Which video ad format should I use?</h3>
+		<?php echo $g( array( array( '/ugc-ads-examples/', 'UGC ads examples' ), array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/ai-video-ads/', 'AI video ads' ), array( '/product-video-ads/', 'Product video ads' ) ) ); // phpcs:ignore ?>
+		<h3>Video ads by industry</h3>
+		<?php echo $g( array( array( '/ecommerce-video-ads/', 'Ecommerce video ads' ), array( '/skincare-video-ads/', 'Skincare video ads' ), array( '/supplement-video-ads/', 'Supplement video ads' ), array( '/med-spa-video-ads/', 'Med spa video ads' ), array( '/real-estate-video-marketing/', 'Real estate video marketing' ), array( '/hvac-facebook-ads/', 'HVAC video ads' ) ) ); // phpcs:ignore ?>
+		<h2 class="mdm-ic__h2">Questions about the blog</h2>
+		<div class="mdm-ugc__faq"><?php foreach ( mdm_blog_hub_faq() as $k => $f ) : ?><details<?php echo 0 === $k ? ' open' : ''; ?>><summary><?php echo esc_html( $f[0] ); ?></summary><p><?php echo esc_html( $f[1] ); ?></p></details><?php endforeach; ?></div>
+	</section>
+	<?php
+	return ob_get_clean();
+}
+
+add_filter(
+	'rank_math/json_ld',
+	static function ( $data ) {
+		if ( ! is_array( $data ) || ! is_page( 'blogs' ) ) {
+			return $data;
+		}
+		$data['mdmBlogFaq'] = array(
+			'@type'      => 'FAQPage',
+			'@id'        => home_url( '/blogs/#faq' ),
+			'mainEntity' => array_map( static function ( $f ) { return array( '@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $f[1] ) ); }, mdm_blog_hub_faq() ),
+		);
+		return $data;
+	},
+	30
+);
+
 function mdm_blog_index_html() {
 	$q = new WP_Query(
 		array(
@@ -61,8 +116,8 @@ function mdm_blog_index_html() {
 		<section class="mdm-blog__hero">
 			<div class="mdm-blog__in">
 				<span class="mdm-niche__pill">The MDM blog</span>
-				<h1 class="mdm-blog__h1">Video marketing insights &amp; growth strategies</h1>
-				<p class="mdm-blog__lead">Proven video marketing strategies, paid ad frameworks and content systems from the team behind 247+ client case studies. Practical, step-by-step and ready to use.</p>
+				<h1 class="mdm-blog__h1">Video Marketing Blog: guides to video ads, UGC and VSLs</h1>
+				<p class="mdm-blog__lead">The Million Dollar Media video marketing blog explains how to plan, make and test video ads: hooks, scripts, UGC and AI videos, VSLs, costs and real numbers from our 247 published case studies. Every guide uses our own prices and client results. Updated: <?php echo esc_html( mdm_blog_hub_updated() ); ?>.</p>
 				<div class="mdm-blog__filters" role="group" aria-label="Filter articles by topic">
 					<button type="button" class="is-on" data-blog-cat="all">All <small><?php echo (int) ( count( $posts ) + 1 ); ?></small></button>
 					<?php foreach ( $cats as $slug => $name ) : ?>
@@ -99,6 +154,8 @@ function mdm_blog_index_html() {
 					<?php endforeach; ?>
 				</div>
 				<p class="mdm-blog__empty" hidden>No articles in this topic yet.</p>
+
+				<?php echo mdm_blog_hub_topics(); // phpcs:ignore ?>
 
 				<div class="mdm-ic__cta mdm-blog__cta" style="--bg:url(<?php echo esc_url( content_url( '/uploads/2026/03/Modern-digital-marketing-workspace-with-a-professional.webp' ) ); ?>)">
 					<div><h2 class="mdm-ic__h2">Want these strategies done for you?</h2><p>Book a free strategy call. We will review your offer and current ads and show you the case studies closest to your business.</p></div>
