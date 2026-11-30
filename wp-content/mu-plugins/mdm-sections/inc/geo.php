@@ -216,6 +216,14 @@ add_action(
 		$t .= '- [Commercial video production](' . $u( '/commercial-video-production/' ) . "): ad commercials, product demos, UGC-style spots and VSLs\n";
 		$t .= '- [Video production in Los Angeles](' . $u( '/video-production/los-angeles-ca/' ) . "): video ads and marketing videos for Los Angeles businesses\n";
 		$t .= '- [Ecommerce video ads](' . $u( '/ecommerce-video-ads/' ) . "): video ads for Shopify and DTC brands, 123 e-commerce case studies\n";
+		$t .= '- [UGC ad agency](' . $u( '/ugc-ad-agency/' ) . "): creator-style video ads, scripted, produced and edited for testing\n";
+		$t .= '- [AI video ads](' . $u( '/ai-video-ads/' ) . "): AI avatar and AI voice-over ads, \$44.97 per video or \$349 for 10\n";
+		$t .= '- [Med spa video ads](' . $u( '/med-spa-video-ads/' ) . "): video ads for med spas, 7 published med spa case studies\n";
+		$t .= '- [Skincare video ads](' . $u( '/skincare-video-ads/' ) . "): video ads for skincare and beauty brands\n";
+		$t .= '- [Supplement video ads](' . $u( '/supplement-video-ads/' ) . "): video ads for supplement brands\n";
+		$t .= '- [Video ad cost calculator](' . $u( '/video-ad-cost-calculator/' ) . "): free tool, production at published prices plus ad spend\n";
+		$t .= '- [Video ad agency vs freelancer](' . $u( '/video-ad-agency-vs-freelancer/' ) . "): cost, speed and results compared\n";
+		$t .= '- [Full text of the main pages](' . $u( '/llms-full.txt' ) . ")\n";
 		$t .= '- [UGC ads examples](' . $u( '/ugc-ads-examples/' ) . "): 38 real UGC-style client ads with a breakdown of each hook\n";
 		$t .= '- [What is a VSL?](' . $u( '/what-is-a-vsl/' ) . "): video sales letter guide with real VSL examples\n";
 		$t .= '- [How much do video ads cost?](' . $u( '/how-much-do-video-ads-cost/' ) . "): production prices and ad spend\n";

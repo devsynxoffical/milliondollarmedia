@@ -14,7 +14,7 @@ function mdm_industry_heroes() {
 		'roofing-video-marketing-services'      => array( 'Roofing video marketing & video ads', 'for roofing companies', 'Your own roofing leads instead of shared lead lists: video ads that show your crew and your work, sent to homeowners in your service area.' ),
 		'plumbing-video-production'             => array( 'Plumbing video production & ads', 'for plumbing companies', 'Short video ads for emergency calls, water heaters and repipes, run in your service area and built to fill your schedule.' ),
 		'mva'                                   => array( 'MVA leads & video ads', 'for personal injury law firms', 'Exclusive motor vehicle accident leads from video ads we script, edit and run for your firm, verified before they reach your intake team.' ),
-		'real-estate-video-marketing'                           => array( 'Real estate video marketing', 'for agents, investors & lenders', 'Video ads and funnels that bring buyers, sellers and refinance leads to your calendar, not just likes on your listings.' ),
+		'real-estate-video-marketing'                           => array( 'Real estate video marketing', 'for agents, investors & lenders', 'Real estate video marketing means using listing tours, agent introductions, just-sold videos and video ads to win listings and bring buyer, seller and refinance leads. We script, edit and run those videos for agents, investors and lenders, from $34.97 per video. Updated November 2026.' ),
 		'solar'                                 => array( 'Solar ads & video marketing', 'for solar companies', 'Scroll-stopping solar video ads and funnels that reach homeowners with real interest, with leads checked before they reach your closers.' ),
 		'saas'                                  => array( 'SaaS video production & ads', 'for SaaS companies', 'Product demos, explainer videos and paid video ads that turn viewers into trials and booked demos.' ),
 		'agency-owners'                         => array( 'White label video ads', 'for agency owners', 'Scripted, edited, ready-to-run video ads under your brand, so you can sell more to your clients without hiring editors.' ),
@@ -396,6 +396,13 @@ function mdm_services_links_html( $guides = false ) {
 		array( '/ecommerce-video-ads/', 'Ecommerce video ads', 'for Shopify & DTC brands' ),
 		array( '/ugc-ads-examples/', 'UGC ads examples', 'real UGC-style ads we made, by industry' ),
 		array( '/what-is-a-vsl/', 'Video sales letters', 'what a VSL is, with real VSL examples' ),
+		array( '/ugc-ad-agency/', 'UGC ad agency', 'creator-style video ads, done for you' ),
+		array( '/ai-video-ads/', 'AI video ads', 'AI avatars and voice-over from $44.97' ),
+		array( '/commercial-video-production/', 'Commercial video production', 'ad commercials, demos and cutdowns' ),
+		array( '/med-spa-video-ads/', 'Med spa video ads', 'ads that book consultations' ),
+		array( '/skincare-video-ads/', 'Skincare video ads', 'for skincare and beauty brands' ),
+		array( '/supplement-video-ads/', 'Supplement video ads', 'for supplement brands' ),
+		array( '/video-ad-cost-calculator/', 'Video ad cost calculator', 'free tool: production plus ad spend' ),
 		array( '/facebook-ad-creatives-mastermind/', 'Creative Mastermind', '6 lessons on Facebook ad creatives' ),
 	);
 	if ( $guides ) { // guides newly indexed on 23 Nov 2026
