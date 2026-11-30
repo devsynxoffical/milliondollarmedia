@@ -12,6 +12,7 @@ function mdm_redirect_map() {
 	return array(
 		'/real-estate/'              => '/real-estate-video-marketing/', // 2026-11-20, primary: real estate video marketing
 		'/facebook-ads-for-roofers/' => '/roofing-video-ads/',           // 2026-11-20, primary: roofing video ads
+		'/best-video-production-agency-los-angeles/' => '/video-production/los-angeles-ca/', // 2026-11-30, LA guide merged into the LA page (owner approved)
 	);
 }
 

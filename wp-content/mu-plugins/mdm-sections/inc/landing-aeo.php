@@ -24,6 +24,9 @@ add_filter(
 			if ( ! empty( $cfg['body'] ) ) {
 				$p['body'] = array_merge( isset( $p['body'] ) ? $p['body'] : array(), $cfg['body'] );
 			}
+			if ( ! empty( $cfg['body2'] ) ) {
+				$p['body'] = array_merge( $p['body'], $cfg['body2'] );
+			}
 			if ( ! empty( $cfg['faq'] ) ) {
 				$p['faq'] = array_merge( $p['faq'], $cfg['faq'] );
 			}
@@ -143,6 +146,9 @@ add_filter(
 				),
 				'body'   => array(
 					array( 'Business video production in Los Angeles', '<p>Business video production covers every video a Los Angeles company uses to win customers: ads, website and landing page videos, customer testimonials, product demos and short social videos. We focus on the ones that bring calls, bookings and sales, and we make each one in several versions for testing.</p><h3>Video production for LA industries</h3><ul><li><b>Real estate:</b> listing tours, just-sold videos and agent introductions. See <a href="/real-estate-video-marketing/">real estate video marketing</a>.</li><li><b>Med spas and clinics:</b> treatment explainers and offer videos that book consultations.</li><li><b>Home services:</b> short ads for HVAC, plumbing and other services. See <a href="/hvac-video-marketing-los-angeles/">HVAC video marketing in Los Angeles</a>.</li><li><b>E-commerce and DTC:</b> UGC-style reviews and product demos. See <a href="/ecommerce-video-ads/">ecommerce video ads</a>.</li><li><b>Coaches and consultants:</b> VSLs and webinar ads.</li></ul>' ),
+				),
+				'body2'  => array(
+					array( 'How to choose a video production company in Los Angeles', '<ol><li><b>Start with the goal.</b> A brand film, a listing video and a set of ads that must bring leads need different partners. Ask each company which results they measure.</li><li><b>Check relevant work.</b> Look for examples in your industry and format, not only a highlight reel.</li><li><b>Ask for itemized quotes.</b> Pre-production, shoot days, crew, talent, editing, music licensing and revision rounds should be listed, so quotes can be compared.</li><li><b>Know the LA shoot costs.</b> Filming on location usually needs a FilmLA permit, union (SAG-AFTRA) talent costs more than non-union talent, and travel time across the city adds to crew hours.</li><li><b>Agree on usage rights.</b> Make sure you own the final files and can run them as ads on every platform.</li><li><b>Talk to past clients.</b> Ask how the company handled feedback, deadlines and changes.</li></ol><p>If your goal is ads that bring calls and sales, our prices are published above and most videos are delivered in 24 to 48 hours. Many of our videos need no shoot day at all.</p>' ),
 				),
 				'faq'    => array(
 					array( 'Do you film on location in Los Angeles?', 'Most of our videos are produced remotely with creators, AI avatars or footage your team films with our shot list. Tell us on the call if you need footage of your location and we will plan the best way to get it.' ),

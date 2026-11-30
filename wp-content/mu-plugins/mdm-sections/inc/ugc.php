@@ -98,6 +98,7 @@ function mdm_shortcode_ugc_examples() {
 					<h1 class="mdm-ugc__h1">UGC Ads Examples <span>That Real Brands Ran</span></h1>
 					<p class="mdm-ugc__lead"><?php echo (int) $total; ?> UGC examples: real UGC-style video ads we made for clients in <?php echo (int) count( $inds ); ?> industries, from roofing and solar to legal and SaaS. Filter by industry, tap any video to watch it, and see the hook each one opens with.</p>
 					<p class="mdm-ugc__lead mdm-lp__what"><b>What is UGC in marketing?</b> UGC means user-generated content: videos, photos and reviews made by customers or creators instead of the brand. In advertising, UGC ads use that same authentic style to build trust and lower acquisition costs.</p>
+					<p class="mdm-ugc__lead mdm-lp__what"><b>In short:</b> the best UGC ads open with a hook in the first 3 seconds, show a real person using the product or talking straight to camera, add proof and end with one call to action. Each example below shows its hook, its format and why it works. Updated: November 2026.</p>
 					<div class="mdm-ugc__btns">
 						<a class="mdm-ihero__btn is-red" href="#free-plan">Get UGC ads for your business <em><?php echo MDM_Sections::arrow_icon(); // phpcs:ignore ?></em></a>
 						<a class="mdm-ihero__btn" href="#examples">See the examples</a>
