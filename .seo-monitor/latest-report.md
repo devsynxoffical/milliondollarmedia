@@ -1,44 +1,44 @@
-# SEO monitor report: 2026-11-29T18:24Z
+# SEO monitor report: 2026-11-30T06:24Z
 
-Search Console window: 2026-11-21 to 2026-11-27 (vs 2026-11-14 to 2026-11-20). Data lags about 2 days.
+Search Console window: 2026-11-22 to 2026-11-28 (vs 2026-11-15 to 2026-11-21). Data lags about 2 days.
 
 ## Totals (last 7 days vs previous 7)
 
-- Clicks: 4 (previous 7)
-- Impressions: 675 (previous 263)
+- Clicks: 5 (previous 7)
+- Impressions: 833 (previous 274)
 
 ## Non-brand queries (last 7 days)
 
-- "commercial video production": 116 impressions, 0 clicks, position 41.6
-- "vsl": 9 impressions, 0 clicks, position 19.9
-- "video ad production": 7 impressions, 0 clicks, position 31.7
-- "dropshipping product tracking proxy case study": 5 impressions, 0 clicks, position 83.2
+- "commercial video production": 192 impressions, 0 clicks, position 42.0
+- "video ad production": 15 impressions, 0 clicks, position 38.6
+- "vsl": 12 impressions, 0 clicks, position 17.9
+- "tv commercial video production": 6 impressions, 0 clicks, position 54.3
+- "video production commercial": 6 impressions, 0 clicks, position 39.3
+- "business video production los angeles": 5 impressions, 0 clicks, position 58.0
+- "dropshipping product tracking proxy case study": 5 impressions, 0 clicks, position 76.8 (was 98.0)
 - "hvac facebook ads cost": 5 impressions, 0 clicks, position 18.2
+- "video commercial production": 5 impressions, 0 clicks, position 48.4
 - "vsl price": 5 impressions, 0 clicks, position 14.0
+- "advertising video production": 4 impressions, 0 clicks, position 66.0
 - "product video ads": 4 impressions, 0 clicks, position 14.0
-- "tv commercial video production": 4 impressions, 0 clicks, position 54.0
-- "ugc ad examples": 4 impressions, 0 clicks, position 37.5 (was 35.8)
 - "ugc ads examples": 4 impressions, 0 clicks, position 25.2 (was 27.3)
-- "video commercial production": 4 impressions, 0 clicks, position 50.0
-- "video production commercial": 4 impressions, 0 clicks, position 38.8
 - "vsl examples": 4 impressions, 0 clicks, position 33.2
+- "vsl video": 4 impressions, 0 clicks, position 53.0
+- "commercial media production": 3 impressions, 0 clicks, position 9.7
 - "commercial video productions": 3 impressions, 0 clicks, position 82.3
 - "cost of online video advertising": 3 impressions, 0 clicks, position 23.7
 - "facebook ads for roofers": 3 impressions, 0 clicks, position 51.0 (was 66.4)
+- "online retail video ads": 3 impressions, 0 clicks, position 9.3
 - "product video ad": 3 impressions, 0 clicks, position 28.0
+- "retail product video ads": 3 impressions, 0 clicks, position 34.7
+- "tv-commercial video production": 3 impressions, 0 clicks, position 56.0
+- "ugc ad examples": 3 impressions, 0 clicks, position 31.3 (was 39.8)
+- "video production company commercial": 3 impressions, 0 clicks, position 22.3
 - "vs l": 3 impressions, 0 clicks, position 8.7
 - "agency webinar case study high ticket offer sold": 2 impressions, 0 clicks, position 1.5 (was 1.8)
 - "best ugc ads": 2 impressions, 0 clicks, position 31.5
-- "commercial media production": 2 impressions, 0 clicks, position 10.5
 - "commerical video production": 2 impressions, 0 clicks, position 60.0
 - "ecommerce success case studies": 2 impressions, 0 clicks, position 58.0
-- "facebook ads for hvac businesses": 2 impressions, 0 clicks, position 47.5
-- "medium - lead gen success story": 2 impressions, 0 clicks, position 7.5
-- "real estate video mailers": 2 impressions, 0 clicks, position 16.0
-- "real vsl": 2 impressions, 0 clicks, position 7.5
-- "scaling dtc brands with retargeting": 2 impressions, 0 clicks, position 69.5
-- "tv-commercial video production": 2 impressions, 0 clicks, position 56.0
-- "vsl video": 2 impressions, 0 clicks, position 53.0
 
 ## Top 10 target keywords (28 days, exact query)
 
@@ -52,47 +52,47 @@ Search Console window: 2026-11-21 to 2026-11-27 (vs 2026-11-14 to 2026-11-20). D
 - "ugc ad examples" -> /ugc-ads-examples/: position 36.6, 8 impressions, ranking page /ugc-ads-examples/
 - "how much do video ads cost" -> /how-much-do-video-ads-cost/: not ranking yet
 - "product video ads" -> /product-video-ads/: position 14.0, 4 impressions, ranking page /product-video-ads/
-- "commercial video production" -> /commercial-video-production/: position 41.6, 116 impressions, ranking page /commercial-video-production/
+- "commercial video production" -> /commercial-video-production/: position 42.0, 192 impressions, ranking page /commercial-video-production/
 - "video marketing agency" -> /video-marketing-agency/: not ranking yet
 - "video production company los angeles" -> /video-production/los-angeles-ca/: not ranking yet
 - In the top 10: 0 of 13
 
 ## Opportunities
 
-- Position 4-20: "vsl" pos 19.9, 9 impressions
+- Position 4-20: "vsl" pos 17.9, 12 impressions
 - Position 4-20: "hvac facebook ads cost" pos 18.2, 5 impressions
 - Position 4-20: "vsl price" pos 14.0, 5 impressions
-- Low CTR: "commercial video production" 116 impressions, 0.0% CTR, pos 41.6
-- New queries this week: "best ugc ads", "commercial media production", "commercial video production", "commercial video production la", "commercial video productions", "commercial+video+production", "commerical video production", "cost of mva leads", "cost of online video advertising", "dollar media", "dropshipping product tracking proxy case study", "dtc growth agency case studies", "ecommerce success case studies", "ecommerce video ads", "exclusive mva leads", "facebook ads for hvac businesses", "facebook ads for roofing", "hvac facebook ads cost", "hvac video production la", "lead generation case study"
-- Queries that disappeared: "dtc affiliate program scaling", "facebook ads for hvac contractors", "facebook marketing for roofers", "hvac fb ads", "low ticket funnel", "medspa marketing case study", "milliondollarmedia.com", "mva campaign", "mva leads", "vs.l"
+- Low CTR: "commercial video production" 192 impressions, 0.0% CTR, pos 42.0
+- New queries this week: "advertising video production", "best ugc ads", "business video production los angeles", "commercial media production", "commercial video production", "commercial video production la", "commercial video productions", "commercial+video+production", "commerical video production", "cost of online video advertising", "dollar media", "dtc growth agency case studies", "ecommerce success case studies", "ecommerce video ads", "exclusive mva leads", "facebook ads for hvac businesses", "facebook ads for roofing", "hvac facebook ads cost", "hvac video production la", "lead generation case study"
+- Queries that disappeared: "cost of mva leads", "dtc affiliate program scaling", "facebook ads for hvac", "facebook ads for hvac contractors", "facebook marketing for roofers", "hvac fb ads", "low ticket funnel", "low ticket offer funnel", "medspa marketing case study", "milliondollarmedia.com", "mva campaign", "mva leads", "scaling apparel brand", "v sl", "vs.l"
 
 ## Pages (last 7 days)
 
-- /commercial-video-production/: 149 impr, 0 clicks, pos 41.8 (new)
-- /what-is-a-vsl/: 124 impr, 1 clicks, pos 13.4 (was 2 impr, pos 6.5)
-- /: 79 impr, 2 clicks, pos 5.3 (was 79 impr, pos 3.3)
-- /case-studies/: 32 impr, 0 clicks, pos 7.8 (was 23 impr, pos 5.5)
-- /ugc-ads-examples/: 28 impr, 0 clicks, pos 16.7 (was 7 impr, pos 32.1)
-- /case-studies/ecommerce/: 27 impr, 0 clicks, pos 9.0 (was 17 impr, pos 7.8)
-- /our-story/: 19 impr, 0 clicks, pos 7.7 (was 29 impr, pos 8.6)
-- /how-much-do-video-ads-cost/: 16 impr, 0 clicks, pos 9.2 (new)
-- /product-video-ads/: 12 impr, 0 clicks, pos 20.8 (new)
-- /case-studies/lead-generation/: 11 impr, 0 clicks, pos 14.1 (was 11 impr, pos 9.0)
-- /hvac-facebook-ads/: 11 impr, 0 clicks, pos 22.8 (was 7 impr, pos 55.7)
-- /roofing-video-ads/: 9 impr, 0 clicks, pos 24.6 (new)
+- /commercial-video-production/: 246 impr, 0 clicks, pos 42.1 (new)
+- /what-is-a-vsl/: 142 impr, 1 clicks, pos 15.1 (was 12 impr, pos 10.5)
+- /: 85 impr, 2 clicks, pos 6.9 (was 76 impr, pos 3.1)
+- /case-studies/: 36 impr, 0 clicks, pos 8.3 (was 23 impr, pos 5.7)
+- /case-studies/ecommerce/: 33 impr, 0 clicks, pos 8.7 (was 16 impr, pos 8.0)
+- /ugc-ads-examples/: 30 impr, 0 clicks, pos 14.2 (was 8 impr, pos 35.1)
+- /product-video-ads/: 20 impr, 0 clicks, pos 19.4 (new)
+- /how-much-do-video-ads-cost/: 19 impr, 0 clicks, pos 9.5 (new)
+- /video-production/los-angeles-ca/: 19 impr, 0 clicks, pos 60.3 (new)
+- /our-story/: 18 impr, 0 clicks, pos 7.5 (was 32 impr, pos 9.1)
+- /case-studies/lead-generation/: 16 impr, 0 clicks, pos 13.4 (was 7 impr, pos 9.6)
+- /hvac-facebook-ads/: 10 impr, 0 clicks, pos 20.1 (was 8 impr, pos 55.0)
+- /roofing-video-ads/: 10 impr, 0 clicks, pos 22.5 (new)
+- /portfolio/: 8 impr, 1 clicks, pos 20.6 (new)
 - /case-study/roofers-wont-like-this-but-it-needs-to-be-said/: 8 impr, 0 clicks, pos 46.0 (was 1 impr, pos 44.0)
-- /case-study/how-to-find-winning-shopify-dropshipping-products-formula-leaked/: 6 impr, 0 clicks, pos 74.8 (new)
 - /facebook-ads-for-roofers/: 6 impr, 0 clicks, pos 43.5 (was 8 impr, pos 49.1)
-- /video-production/los-angeles-ca/: 6 impr, 0 clicks, pos 66.8 (new)
-- /case-study/if-your-webinar-isnt-profitable-your-leads-are-the-problem-we-started/: 5 impr, 0 clicks, pos 5.2 (was 1 impr, pos 3.0)
-- /case-study/scaling-isnt-just-about-hitting-big-days-its-about-keeping-more-and/: 5 impr, 0 clicks, pos 13.6 (new)
-- /portfolio/: 5 impr, 0 clicks, pos 12.0 (new)
-- /blogs/: 4 impr, 0 clicks, pos 8.2 (was 5 impr, pos 2.8)
+- /blogs/: 5 impr, 0 clicks, pos 19.6 (was 1 impr, pos 6.0)
+- /case-study/how-to-find-winning-shopify-dropshipping-products-formula-leaked/: 5 impr, 0 clicks, pos 70.2 (was 1 impr, pos 98.0)
+- /book-your-call/: 4 impr, 0 clicks, pos 10.0 (new)
 - /case-study/850-roofing-leads-in-just-8-days-we-dropped-6461-25-on-ads-for-a/: 4 impr, 0 clicks, pos 55.8 (was 1 impr, pos 83.0)
 - /case-study/another-new-store-pixel-with-huge-potential-after-1-5-months-of/: 4 impr, 0 clicks, pos 12.8 (was 1 impr, pos 1.0)
+- /case-study/scaling-isnt-just-about-hitting-big-days-its-about-keeping-more-and/: 4 impr, 0 clicks, pos 15.8 (was 1 impr, pos 5.0)
 - /ecommerce-video-ads/: 4 impr, 0 clicks, pos 14.0 (new)
-- /book-your-call/: 3 impr, 0 clicks, pos 6.0 (was 4 impr, pos 4.5)
 - /case-study/81327-in-29-days-on-meta-ads-live-breakdown-during-our-dwy-session/: 3 impr, 0 clicks, pos 38.7 (was 1 impr, pos 5.0)
+- /case-study/does-dropshipping-still-work-in-2023-lets-find-out/: 3 impr, 0 clicks, pos 45.0 (new)
 
 ## Indexing (priority pages)
 
@@ -113,9 +113,9 @@ Search Console window: 2026-11-21 to 2026-11-27 (vs 2026-11-14 to 2026-11-20). D
 - /portfolio/: Submitted and indexed, last crawl 2026-11-23
 - /case-studies/: Submitted and indexed, last crawl 2026-11-14
 - /case-studies/lead-generation/: Submitted and indexed, last crawl 2026-11-28
-- /case-studies/ecommerce/: Submitted and indexed, last crawl 2026-11-14
-- /our-story/: Submitted and indexed, last crawl 2026-11-14
-- /blogs/: Submitted and indexed, last crawl 2026-11-03
+- /case-studies/ecommerce/: Submitted and indexed, last crawl 2026-11-30
+- /our-story/: Submitted and indexed, last crawl 2026-11-30
+- /blogs/: Submitted and indexed, last crawl 2026-11-30
 - /ugc-ads-examples/: Submitted and indexed, last crawl 2026-11-23
 - /video-ad-agency/: Submitted and indexed, last crawl 2026-11-20
 - /ecommerce-video-ads/: Submitted and indexed, last crawl 2026-11-20

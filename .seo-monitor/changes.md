@@ -133,3 +133,14 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
   - commercial page: 66 before, 65 after (same within test noise).
   - Remaining blockers: render-blocking CSS and jQuery, and font CSS files.
 - **Scheduled items 30 Nov and 2 Dec:** the VSL, HVAC, video ad agency title and solar/MVA retitle parts are done now. Those runs should skip them.
+
+## 30 Nov 2026 (morning monitor, GSC 22 to 28 Nov)
+
+- **`/video-production/los-angeles-ca/`:**
+  - Before: section "Video production for LA industries".
+  - After: a new "Business video production in Los Angeles" section (H2) with a paragraph, and the industry list moved under it as an H3.
+  - Data: "business video production los angeles" 5 impressions at position 58 (new query).
+- **`/commercial-video-production/`:**
+  - "Types of commercial videos" now opens with a sentence that names "advertising video production".
+  - Data: "advertising video production" 4 impressions at position 66.
+- **`/video-ad-production/` (post 5015):** added a link to `/product-video-ads/`, which has 20 impressions at position 19.4 and needs internal links.
