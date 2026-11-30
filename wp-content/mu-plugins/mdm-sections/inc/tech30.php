@@ -78,3 +78,18 @@ add_filter(
 		return $endpoints;
 	}
 );
+
+// Author archives of accounts with no published posts (old staff and test accounts) redirect to the blog.
+add_action(
+	'template_redirect',
+	static function () {
+		if ( is_author() ) {
+			$a = get_queried_object();
+			if ( ! $a || ! count_user_posts( (int) $a->ID, 'post', true ) ) {
+				wp_safe_redirect( home_url( '/blogs/' ), 301 );
+				exit;
+			}
+		}
+	},
+	1
+);
