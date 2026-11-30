@@ -167,3 +167,11 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
   - the LA page gets the guide's core advice as a new section, "How to choose a video production company in Los Angeles" (goal, relevant work, itemized quotes, FilmLA permits, union vs. non-union talent, usage rights, references).
 - **LA street address:** not received yet, so no address or LocalBusiness schema was added. Asking the owner again.
 - **Checks:** 200, 1 H1, title 60 characters or fewer, description 155 or fewer, FAQPage schema, no mobile overflow on all changed pages. The old URL returns a 301 to the LA page.
+
+## 30 Nov 2026: daily blog
+
+- **New post 5021, `/video-ad-hooks/`:** "Video Ad Hooks: 20 Examples From Real Campaigns", 1,274 words.
+  - The 20 hooks come from real client ads in `data/ugc.json`, as shown on `/ugc-ads-examples/`.
+  - Results cited: HVAC 326 leads at $5.57 with a 1.86% CTR; skincare $115,416 from $26,271.
+  - FAQ with 5 questions.
+- **`/product-video-ads/` (4999):** the "Test hooks first" bullet now links to `/video-ad-hooks/`.
