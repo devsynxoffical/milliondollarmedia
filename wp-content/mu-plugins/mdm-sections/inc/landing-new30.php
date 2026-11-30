@@ -312,7 +312,7 @@ add_filter(
 			),
 			'steps'    => $steps,
 			'industries' => true,
-			'related'  => array( array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/video-ad-agency/', 'Video ad agency' ), array( '/video-ad-hooks/', 'Video ad hooks' ), array( '/video-ad-cost-calculator/', 'Video ad cost calculator' ) ),
+			'related'  => array( array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/video-ad-agency/', 'Video ad agency' ), array( '/video-ad-hooks/', 'Video ad hooks' ), array( '/video-ad-cost-calculator/', 'Video ad cost calculator' ), array( '/video-ad-agency-vs-freelancer/', 'Agency vs. freelancer' ), array( '/ai-video-marketing-strategies-and-tools/', 'AI video marketing strategies' ) ),
 			'faq'      => array(
 				array( 'How much do AI video ads cost?', 'With Million Dollar Media an AI video ad costs $44.97, or $349 for a pack of 10, which works out to $34.90 per video. There is no retainer. AI image ads start at $19.97 and AI GIF ads at $29.97. Your ad spend on the platforms is a separate budget.' ),
 				array( 'Do AI video ads work?', 'They work well for testing many hooks quickly, for explainers and for offer ads, because new versions take minutes instead of a filming day. They work less well for testimonials, where viewers expect a real person. We recommend testing AI versions against UGC versions on the same offer.' ),

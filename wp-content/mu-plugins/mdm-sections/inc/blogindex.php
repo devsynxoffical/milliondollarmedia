@@ -63,7 +63,7 @@ function mdm_blog_hub_topics() {
 		<h3>How are video ads made?</h3>
 		<?php echo $g( array( array( '/video-ad-production/', 'Video ad production: process, timeline and cost' ), array( '/video-ad-hooks/', 'Video ad hooks: 20 examples' ), array( '/what-is-a-vsl/', 'What is a VSL' ), array( '/tv-commercial-vs-social-video-ads/', 'TV commercial vs social video ads' ) ) ); // phpcs:ignore ?>
 		<h3>Which video ad format should I use?</h3>
-		<?php echo $g( array( array( '/ugc-ads-examples/', 'UGC ads examples' ), array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/ai-video-ads/', 'AI video ads' ), array( '/product-video-ads/', 'Product video ads' ) ) ); // phpcs:ignore ?>
+		<?php echo $g( array( array( '/ugc-ads-examples/', 'UGC ads examples' ), array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/ai-video-ads/', 'AI video ads' ), array( '/ai-video-marketing-strategies-and-tools/', 'AI video marketing strategies and tools' ), array( '/product-video-ads/', 'Product video ads' ) ) ); // phpcs:ignore ?>
 		<h3>Video ads by industry</h3>
 		<?php echo $g( array( array( '/ecommerce-video-ads/', 'Ecommerce video ads' ), array( '/skincare-video-ads/', 'Skincare video ads' ), array( '/supplement-video-ads/', 'Supplement video ads' ), array( '/med-spa-video-ads/', 'Med spa video ads' ), array( '/real-estate-video-marketing/', 'Real estate video marketing' ), array( '/hvac-facebook-ads/', 'HVAC video ads' ) ) ); // phpcs:ignore ?>
 		<h2 class="mdm-ic__h2">Questions about the blog</h2>

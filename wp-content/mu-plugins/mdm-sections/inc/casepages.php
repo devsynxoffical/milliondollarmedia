@@ -290,7 +290,11 @@ function mdm_case_page_html( $item ) {
 		$related[] = $same[ ( $pos + $i ) % $n ];
 	}
 	if ( count( $related ) < 4 ) {
-		foreach ( mdm_case_items( $item['cat'] ) as $x ) {
+		// Fill from other niches, starting at a point that depends on this case, so small niches get links too.
+		$pool = mdm_case_items( $item['cat'] );
+		$off  = $pool ? hexdec( substr( md5( mdm_case_key( $item ) ), 0, 6 ) ) % count( $pool ) : 0;
+		$pool = array_merge( array_slice( $pool, $off ), array_slice( $pool, 0, $off ) );
+		foreach ( $pool as $x ) {
 			if ( count( $related ) >= 4 ) {
 				break;
 			}

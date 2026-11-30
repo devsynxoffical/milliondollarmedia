@@ -403,6 +403,7 @@ function mdm_services_links_html( $guides = false ) {
 		array( '/skincare-video-ads/', 'Skincare video ads', 'for skincare and beauty brands' ),
 		array( '/supplement-video-ads/', 'Supplement video ads', 'for supplement brands' ),
 		array( '/video-ad-cost-calculator/', 'Video ad cost calculator', 'free tool: production plus ad spend' ),
+		array( '/video-ad-agency-vs-freelancer/', 'Agency vs freelancer', 'cost, speed and results compared' ),
 		array( '/facebook-ad-creatives-mastermind/', 'Creative Mastermind', '6 lessons on Facebook ad creatives' ),
 	);
 	if ( $guides ) { // guides newly indexed on 23 Nov 2026
