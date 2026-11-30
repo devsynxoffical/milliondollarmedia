@@ -144,3 +144,26 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
   - "Types of commercial videos" now opens with a sentence that names "advertising video production".
   - Data: "advertising video production" 4 impressions at position 66.
 - **`/video-ad-production/` (post 5015):** added a link to `/product-video-ads/`, which has 20 impressions at position 19.4 and needs internal links.
+
+## 30 Nov 2026: scheduled AEO items (trig_01Q6djWzBENzGwRtw4inqzVU)
+
+- **`/what-is-a-vsl/`:** the "In short" definition, Updated date and price table were already done on 29 Nov.
+  - The link to milliondollarfunnels.us/services/vsl-funnels is not added. That host can't be reached from this environment, so the URL could not be checked. Waiting for the owner to confirm it.
+- **`/hvac-facebook-ads/`** (post 4963), video-angle retitle (owner approved):
+
+| Field | Before | After |
+|---|---|---|
+| SEO title | "HVAC Facebook Ads: How to Get HVAC Leads (Real Data)" | "HVAC Video Ads: Facebook Ads That Get HVAC Leads" |
+| H1 | "HVAC Facebook Ads: How to Get HVAC Leads With Real Data" | "HVAC Video Ads: Facebook Ads That Get HVAC Leads (Real Funnel Numbers)" |
+| Intro | "With HVAC Facebook ads" | "With HVAC video ads on Facebook and Instagram" |
+
+  - The description is new. The URL is unchanged. The cost FAQ was already answered on 29 Nov.
+- **`/ugc-ads-examples/`:** added an "In short" answer and "Updated: November 2026" under the hero.
+  - The link to sevenfigurestudio.us is not added. The host can't be reached from here; asking the owner if the site is live.
+- **`/how-much-do-video-ads-cost/` (4998) and `/product-video-ads/` (4999):** "Updated November 2026" added to the short answer. Product post: the published prices were added to the short answer.
+- **`/best-video-production-agency-los-angeles/`** (post 1885), merged into `/video-production/los-angeles-ca/`:
+  - 301 redirect added in `inc/redirects.php`;
+  - post set to draft, so it drops out of the sitemap (backup in scratchpad);
+  - the LA page gets the guide's core advice as a new section, "How to choose a video production company in Los Angeles" (goal, relevant work, itemized quotes, FilmLA permits, union vs. non-union talent, usage rights, references).
+- **LA street address:** not received yet, so no address or LocalBusiness schema was added. Asking the owner again.
+- **Checks:** 200, 1 H1, title 60 characters or fewer, description 155 or fewer, FAQPage schema, no mobile overflow on all changed pages. The old URL returns a 301 to the LA page.

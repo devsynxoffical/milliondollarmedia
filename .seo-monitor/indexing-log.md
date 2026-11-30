@@ -56,3 +56,5 @@ Note: on a 429 stop the batch at the first rejection; every request counts towar
 - 2026-11-29 evening: IndexNow none sent (no changes since the 29 Nov afternoon submission).
 
 - 2026-11-30 morning: IndexNow for /video-production/los-angeles-ca/, /commercial-video-production/, /video-ad-production/.
+
+- 2026-11-30 07:0x: IndexNow (200) for /ugc-ads-examples/, /hvac-facebook-ads/, /how-much-do-video-ads-cost/, /product-video-ads/, /video-production/los-angeles-ca/, /best-video-production-agency-los-angeles/ (now 301).
