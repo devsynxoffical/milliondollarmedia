@@ -3496,3 +3496,4 @@ html .mdm-blog__topics { margin: 46px 0 10px; }
 html .mdm-blog__topics h3 { margin: 20px 0 8px !important; }
 html .mdm-blog__topics ul { columns: 2; column-gap: 28px; }
 @media (max-width: 700px) { html .mdm-blog__topics ul { columns: 1; } }
+html .mdm-calc__in select { height: auto; min-height: 50px; line-height: 1.4; padding-top: 12px; padding-bottom: 12px; }
