@@ -228,3 +228,41 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
 **Robots:** spoofed Bingbot requests get 403 and spoofed GPTBot requests get 429 from the Hostinger server layer, not WordPress. Googlebot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot and Google-Extended get 200 with full content. Real Bingbot and GPTBot access must be checked in Bing Webmaster Tools and Hostinger hPanel (owner).
 
 **Submitted:** 21 URLs to IndexNow (200). Sitemaps resubmitted in Search Console (sitemap_index, page, post, case-study: 204).
+
+## 2 Dec 2026: High Volume Keyword Plan (Semrush, US), stages 2 to 4
+
+**Built (11 new URLs):**
+
+| ID | URL | Main keyword |
+|---|---|---|
+| 5036 | `/content-creation-agency/` | content creation agency |
+| 5037 | `/video-editing-services/` | video editing services |
+| 5038 | `/sizzle-reel/` | sizzle reel |
+| 5039 | `/ad-creative-agency/` | creative agencies |
+| 5040 | `/animated-video-production/` | animated video production |
+| 5041 | `/social-media-video-production/` | social media video production |
+| 5042 | `/testimonial-video-ads/` | testimonial ads |
+| 5043 | `/ctv-ads/` | ctv ads |
+| 5033 | `/shot-list-template/` (post) | shot list template |
+| 5034 | `/creative-strategist/` (post) | creative strategist |
+| 5035 | `/creative-strategy/` (post) | creative strategy |
+
+- **Secondary keywords** are H2s on the matching pages: content creation services, content production, motion graphics services, 2d animation services, short form video.
+- **Links:**
+  - The services block (home, portfolio, our story) has 8 new entries.
+  - The blog hub has 2 new topic groups.
+  - llms.txt has 8 new lines; llms-full.txt now has 50 pages.
+- **Checks:**
+  - All 11 URLs: 200, 1 H1, titles 60 or fewer, descriptions 155 or fewer, FAQ schema matches the visible text, Service schema on the 8 service pages, breadcrumbs, 0 dashes, no mobile or desktop overflow, 0 JS errors.
+  - Full crawl of 228 URLs is clean. Links in to new pages: 5 to 18 each.
+- **Submitted:** IndexNow for 17 URLs (200).
+- **Not done:** sitemap resubmission and URL Inspection in Search Console. The service account key was lost when the session storage reset.
+
+**Waiting:**
+- **7-day rule:**
+  - `/what-is-a-vsl/` and `/video-marketing-agency/`: from 6 Dec.
+  - `/commercial-video-production/` (TV commercial sections), `/ugc-ad-agency/` (retarget to "ugc videos") and `/video-ad-hooks/` (retarget to "hook ideas"): from 7 Dec.
+- **Owner decisions:**
+  - `/corporate-video-production/` and `/event-video-production/` need on-site filming (decision 2).
+  - Tier C competitor pages need approval (decision 5).
+  - `/best-ugc-platforms/` needs competitor facts from their official sites, which this session cannot reach (network allowlist).
