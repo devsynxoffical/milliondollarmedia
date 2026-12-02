@@ -223,6 +223,14 @@ add_action(
 		$t .= '- [Supplement video ads](' . $u( '/supplement-video-ads/' ) . "): video ads for supplement brands\n";
 		$t .= '- [Video ad cost calculator](' . $u( '/video-ad-cost-calculator/' ) . "): free tool, production at published prices plus ad spend\n";
 		$t .= '- [Video ad agency vs freelancer](' . $u( '/video-ad-agency-vs-freelancer/' ) . "): cost, speed and results compared\n";
+		$t .= '- [Content creation agency](' . $u( '/content-creation-agency/' ) . "): video-first content creation services\n";
+		$t .= '- [Social media video production](' . $u( '/social-media-video-production/' ) . "): short-form videos for Reels, TikTok and Shorts\n";
+		$t .= '- [Video editing services](' . $u( '/video-editing-services/' ) . "): your footage edited into ads and social videos\n";
+		$t .= '- [Ad creative agency](' . $u( '/ad-creative-agency/' ) . "): video, UGC, AI, image and GIF ad creatives\n";
+		$t .= '- [Testimonial ads](' . $u( '/testimonial-video-ads/' ) . "): video testimonial ads from real customer and creator footage\n";
+		$t .= '- [Animated video production](' . $u( '/animated-video-production/' ) . "): motion graphics ads and animated explainers\n";
+		$t .= '- [CTV ads](' . $u( '/ctv-ads/' ) . "): 15 and 30 second connected TV ad videos\n";
+		$t .= '- [Sizzle reel](' . $u( '/sizzle-reel/' ) . "): what it is and editing from your footage\n";
 		$t .= '- [Full text of the main pages](' . $u( '/llms-full.txt' ) . ")\n";
 		$t .= '- [UGC ads examples](' . $u( '/ugc-ads-examples/' ) . "): 38 real UGC-style client ads with a breakdown of each hook\n";
 		$t .= '- [What is a VSL?](' . $u( '/what-is-a-vsl/' ) . "): video sales letter guide with real VSL examples\n";

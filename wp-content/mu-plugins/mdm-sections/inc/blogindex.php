@@ -64,6 +64,10 @@ function mdm_blog_hub_topics() {
 		<?php echo $g( array( array( '/video-ad-production/', 'Video ad production: process, timeline and cost' ), array( '/video-ad-hooks/', 'Video ad hooks: 20 examples' ), array( '/what-is-a-vsl/', 'What is a VSL' ), array( '/tv-commercial-vs-social-video-ads/', 'TV commercial vs social video ads' ) ) ); // phpcs:ignore ?>
 		<h3>Which video ad format should I use?</h3>
 		<?php echo $g( array( array( '/ugc-ads-examples/', 'UGC ads examples' ), array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/ai-video-ads/', 'AI video ads' ), array( '/ai-video-marketing-strategies-and-tools/', 'AI video marketing strategies and tools' ), array( '/product-video-ads/', 'Product video ads' ) ) ); // phpcs:ignore ?>
+		<h3>Video production services</h3>
+		<?php echo $g( array( array( '/content-creation-agency/', 'Content creation agency' ), array( '/social-media-video-production/', 'Social media video production' ), array( '/video-editing-services/', 'Video editing services' ), array( '/ad-creative-agency/', 'Ad creative agency' ), array( '/testimonial-video-ads/', 'Testimonial ads' ), array( '/animated-video-production/', 'Animated video production' ), array( '/ctv-ads/', 'CTV ads' ), array( '/sizzle-reel/', 'Sizzle reel' ) ) ); // phpcs:ignore ?>
+		<h3>Creative strategy and planning</h3>
+		<?php echo $g( array( array( '/creative-strategy/', 'Creative strategy' ), array( '/creative-strategist/', 'What a creative strategist does' ), array( '/shot-list-template/', 'Shot list template' ) ) ); // phpcs:ignore ?>
 		<h3>Video ads by industry</h3>
 		<?php echo $g( array( array( '/ecommerce-video-ads/', 'Ecommerce video ads' ), array( '/skincare-video-ads/', 'Skincare video ads' ), array( '/supplement-video-ads/', 'Supplement video ads' ), array( '/med-spa-video-ads/', 'Med spa video ads' ), array( '/real-estate-video-marketing/', 'Real estate video marketing' ), array( '/hvac-facebook-ads/', 'HVAC video ads' ) ) ); // phpcs:ignore ?>
 		<h2 class="mdm-ic__h2">Questions about the blog</h2>
