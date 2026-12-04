@@ -16,6 +16,11 @@ if ( ( $_SERVER['REQUEST_METHOD'] ?? 'GET' ) !== 'GET' ) {
 }
 
 $uri = $_SERVER['REQUEST_URI'] ?? '/';
+
+// Agents asking for Markdown (Accept: text/markdown or ?format=markdown) get it from WordPress, never cached HTML.
+if ( false !== stripos( $_SERVER['HTTP_ACCEPT'] ?? '', 'markdown' ) || false !== strpos( $uri, 'format=markdown' ) ) {
+	return;
+}
 $exclude = array( '/wp-admin', '/wp-login', '/cart', '/checkout', '/my-account', 'add-to-cart', '/wp-json' );
 
 foreach ( $exclude as $path ) {
@@ -42,6 +47,10 @@ $cache_ttl = 3600;
 if ( is_readable( $cache_file ) && ( time() - filemtime( $cache_file ) ) < $cache_ttl ) {
 	header( 'Content-Type: text/html; charset=UTF-8' );
 	header( 'X-Page-Cache: HIT' );
+	header( 'Vary: Accept' );
+	$mdm_host = 'https://' . ( $_SERVER['HTTP_HOST'] ?? 'milliondollarmedia.us' );
+	$mdm_path = strtok( $uri, '?' );
+	header( 'Link: <' . $mdm_host . '/llms.txt>; rel="describedby"; type="text/markdown", <' . $mdm_host . '/llms-full.txt>; rel="describedby"; type="text/plain", <' . $mdm_host . $mdm_path . '?format=markdown>; rel="alternate"; type="text/markdown"' );
 	readfile( $cache_file );
 	exit;
 }

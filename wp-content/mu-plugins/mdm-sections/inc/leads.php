@@ -177,7 +177,7 @@ function mdm_leadform_html( $source = 'page', $title = 'Get a free video ad plan
 				</ul>
 				<a class="mdm-lf__wa" href="<?php echo esc_url( MDM_Sections::whatsapp_url() ); ?>" target="_blank" rel="noopener">Prefer WhatsApp? Message us →</a>
 			</div>
-			<form class="mdm-lf__form" data-mdm-lf novalidate>
+			<form class="mdm-lf__form" data-mdm-lf novalidate toolname="request_free_video_ad_plan" tooldescription="Ask Million Dollar Media for a free video ad plan: send your name, email and a short description of your business and offer.">
 				<input type="hidden" name="source" value="<?php echo esc_attr( $source ); ?>">
 				<div class="mdm-lf__hp" aria-hidden="true"><label>Company website<input type="text" name="company_site" tabindex="-1" autocomplete="off"></label></div>
 				<div class="mdm-lf__bar"><i></i></div>
