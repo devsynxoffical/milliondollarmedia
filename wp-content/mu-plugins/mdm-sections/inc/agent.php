@@ -97,6 +97,16 @@ add_action(
 		if ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() || is_account_page() ) ) {
 			return;
 		}
+		// Close the page-cache and HTML-fix buffers (nothing has been output yet), so the Markdown
+		// response can never be written to the HTML page cache.
+		while ( ob_get_level() > 0 ) {
+			$handlers = ob_list_handlers();
+			$top      = end( $handlers );
+			if ( 'Closure::__invoke' !== $top && 'mdm_fix_html' !== $top ) {
+				break;
+			}
+			ob_end_clean();
+		}
 		$url = mdm_current_url();
 		header( 'Content-Type: text/markdown; charset=utf-8' );
 		header( 'Vary: Accept' );
