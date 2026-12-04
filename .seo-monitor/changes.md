@@ -266,3 +266,24 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
   - `/corporate-video-production/` and `/event-video-production/` need on-site filming (decision 2).
   - Tier C competitor pages need approval (decision 5).
   - `/best-ugc-platforms/` needs competitor facts from their official sites, which this session cannot reach (network allowlist).
+
+## 4 Dec 2026: agent readiness
+
+1. **WebMCP:**
+   - Read-only tools register on page load: get_video_ad_pricing, list_services, estimate_video_ad_cost, get_contact_info, find_case_studies.
+   - The lead form is annotated with toolname "request_free_video_ad_plan" and a tool description.
+2. **Markdown:**
+   - `Accept: text/markdown` or `?format=markdown` returns a Markdown version of any page (noindex, `Vary: Accept`).
+   - It is answered before the page cache starts, from an internal HTML fetch.
+   - An earlier version let the cache store Markdown for about 50 minutes during slow deploys. The cache was cleared after each test, and normal visits were HTML again after every clear.
+   - Fixed and verified on 4 pages, twice.
+3. **Link headers (RFC 8288):** on every page (cache hits and misses), pointing to llms.txt, llms-full.txt and the page's Markdown alternate.
+4. **About and contact:**
+   - New `/contact/` page with ContactPage schema.
+   - Footer now has "About Us" (`/our-story/`) and "Contact" (`/contact/`).
+   - Legal pages (privacy policy and refund policy, both drafts; no terms page yet) are waiting for the owner.
+5. **robots.txt:** "Content-Signal: search=yes, ai-input=yes, ai-train=no" added to every user-agent group.
+6. **Homepage H1:** already present ("VIDEO AD AGENCY FOR BRANDS."), not hidden. Verified with browser, curl and bot user agents.
+7. **Business schema:** telephone and address were already present. Added email and contactPoint.
+
+**Also:** a page cache guard (only full HTML documents are cached) and an admin-only cache-clear endpoint.
