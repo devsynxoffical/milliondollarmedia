@@ -88,6 +88,8 @@ function mdm_html_to_markdown( $html, $url ) {
 	return function_exists( 'mdm_fix_dashes_text' ) ? mdm_fix_dashes_text( $md ) : $md;
 }
 
+// Markdown requests are answered before the page cache starts (priority -1): the page's normal HTML is
+// fetched internally, converted and returned, then the request ends, so no cache code ever sees Markdown.
 add_action(
 	'template_redirect',
 	static function () {
@@ -97,29 +99,20 @@ add_action(
 		if ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() || is_account_page() ) ) {
 			return;
 		}
-		// Close the page-cache and HTML-fix buffers (nothing has been output yet), so the Markdown
-		// response can never be written to the HTML page cache.
-		while ( ob_get_level() > 0 ) {
-			$handlers = ob_list_handlers();
-			$top      = end( $handlers );
-			if ( 'Closure::__invoke' !== $top && 'mdm_fix_html' !== $top ) {
-				break;
-			}
-			ob_end_clean();
-		}
 		$url = mdm_current_url();
+		$r   = wp_remote_get( $url, array( 'timeout' => 20, 'headers' => array( 'Accept' => 'text/html' ), 'user-agent' => 'MDM markdown renderer' ) );
+		$ok  = ! is_wp_error( $r ) && 200 === (int) wp_remote_retrieve_response_code( $r ) && false !== stripos( wp_remote_retrieve_body( $r ), '<html' );
+		status_header( $ok ? 200 : 503 );
 		header( 'Content-Type: text/markdown; charset=utf-8' );
 		header( 'Vary: Accept' );
 		header( 'X-Robots-Tag: noindex' );
 		header( 'Cache-Control: private, max-age=0' );
+		header( 'X-MDM-Markdown: 2' );
 		header( 'Link: <' . $url . '>; rel="canonical"', false );
-		ob_start(
-			static function ( $html ) use ( $url ) {
-				return is_string( $html ) && false !== stripos( $html, '<html' ) ? mdm_html_to_markdown( $html, $url ) : $html;
-			}
-		);
+		echo $ok ? mdm_html_to_markdown( wp_remote_retrieve_body( $r ), $url ) : "# Temporarily unavailable\n\nSee " . home_url( '/llms.txt' ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+		exit;
 	},
-	3
+	-1
 );
 
 // Link headers (RFC 8288) on every HTML page; the page cache adds the same header on cache hits.
