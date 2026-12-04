@@ -71,8 +71,8 @@ add_action(
 
 		ob_start(
 			static function ( $html ) {
-				if ( http_response_code() !== 200 || strlen( $html ) < 500 ) {
-					return $html;
+				if ( http_response_code() !== 200 || strlen( $html ) < 500 || false === stripos( substr( $html, 0, 300 ), '<html' ) ) {
+					return $html; // only full HTML documents are cached (never Markdown or other formats)
 				}
 
 				$cache_dir = WP_CONTENT_DIR . '/cache/page-cache';

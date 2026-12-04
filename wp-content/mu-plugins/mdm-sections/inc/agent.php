@@ -283,3 +283,24 @@ add_action(
 	},
 	30
 );
+
+// Admins can clear the full-page cache (used after deploys that change page output).
+add_action(
+	'rest_api_init',
+	static function () {
+		register_rest_route(
+			'mdm/v1',
+			'/cache-clear',
+			array(
+				'methods'             => 'POST',
+				'permission_callback' => static function () { return current_user_can( 'manage_options' ); },
+				'callback'            => static function () {
+					if ( function_exists( 'mdm_clear_page_cache' ) ) {
+						mdm_clear_page_cache();
+					}
+					return array( 'cleared' => true );
+				},
+			)
+		);
+	}
+);
