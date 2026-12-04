@@ -56,6 +56,11 @@ add_action(
 			return;
 		}
 
+		// Markdown responses for agents are never written to the HTML page cache.
+		if ( false !== stripos( $_SERVER['HTTP_ACCEPT'] ?? '', 'markdown' ) || isset( $_GET['format'] ) ) { // phpcs:ignore
+			return;
+		}
+
 		if ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() || is_account_page() ) ) {
 			return;
 		}
