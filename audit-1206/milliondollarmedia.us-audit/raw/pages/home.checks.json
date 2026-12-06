@@ -1,0 +1,139 @@
+{
+  "url": "https://milliondollarmedia.us//",
+  "source": "file",
+  "status_code": null,
+  "headers_available": false,
+  "facts": {
+    "title": "Video Ad Agency for Brands and Local Businesses",
+    "title_length": 47,
+    "title_count": 1,
+    "meta_description": "Million Dollar Media is a video ad agency for brands and local businesses: UGC ads, VSLs and AI videos in 24 to 48 hours, with 247 published case studies.",
+    "meta_description_length": 154,
+    "h1": [
+      "VIDEO AD AGENCY FOR BRANDS."
+    ],
+    "h1_count": 1,
+    "heading_level_skips": 1,
+    "template_heading_level_skips": 0,
+    "canonical": "https://milliondollarmedia.us/",
+    "canonical_status": "self",
+    "canonical_note": "differs from the page URL only by a trailing slash, treated as self-referencing",
+    "meta_robots": "robots: follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+    "x_robots_tag": null,
+    "x_robots_other_agents": [],
+    "hreflang_count": 0,
+    "lang": "en-US",
+    "has_doctype": true,
+    "meta_charset": "utf-8",
+    "header_charset": null,
+    "has_viewport": true,
+    "images": {
+      "total": 65,
+      "missing_alt": 0,
+      "empty_alt": 1,
+      "missing_dimensions": 39,
+      "first_image_lazy": false
+    },
+    "links": {
+      "total": 105,
+      "without_text": 0,
+      "generic_anchor": 0,
+      "http_on_https": 0
+    },
+    "mixed_content": 0,
+    "url": {
+      "length": 31,
+      "query_params": []
+    },
+    "html_bytes": 328063,
+    "dom": {
+      "nodes": 2208,
+      "max_depth": 25,
+      "max_children": 137,
+      "widest_element": "head"
+    },
+    "open_graph": {
+      "og:locale": "en_US",
+      "og:type": "website",
+      "og:title": "Video Ad Agency for Brands and Local Businesses",
+      "og:description": "Million Dollar Media is a video ad agency for brands and local businesses: UGC ads, VSLs and AI videos in 24 to 48 hours, with 247 published case studies.",
+      "og:url": "https://milliondollarmedia.us/",
+      "og:site_name": "Million Dollar Media",
+      "og:updated_time": "2026-07-15T09:52:32+00:00",
+      "og:image": "https://milliondollarmedia.us/wp-content/uploads/2025/05/MillionDollar-Media-icon-only.png",
+      "og:image:secure_url": "https://milliondollarmedia.us/wp-content/uploads/2025/05/MillionDollar-Media-icon-only.png",
+      "og:image:width": "1084",
+      "og:image:height": "1000",
+      "og:image:alt": "video marketing agency",
+      "og:image:type": "image/png",
+      "og:video": "https://player.vimeo.com/video/1203105523?autoplay=1&playsinline=1&color&autopause=0&dnt=true&loop=1&muted=1&title=0&portrait=0&byline=0#t="
+    },
+    "jsonld_blocks": 1,
+    "jsonld_invalid": 0,
+    "word_count": 1794,
+    "words_measured": true,
+    "title_relevance": 1.0,
+    "description_relevance": 1.0
+  },
+  "findings": [
+    {
+      "id": "images-missing-dimensions",
+      "severity": "Medium",
+      "message": "Some images have no width and height attributes, which lets the layout shift while they load.",
+      "evidence": "39 of 65 images: https://milliondollarmedia.us/wp-content/mu-plugins/mdm-s..., https://milliondollarmedia.us/wp-content/uploads/2025/10/..., https://milliondollarmedia.us/wp-content/uploads/2025/10...",
+      "count": 39
+    },
+    {
+      "id": "heading-level-skip",
+      "severity": "Low",
+      "message": "Heading levels skip inside the main content, for example from H2 to H4. Google Search does not mind heading order, but screen reader users move through a page by heading level.",
+      "evidence": "1 skipped heading level(s) in the main content",
+      "count": 1
+    },
+    {
+      "id": "url-double-slash",
+      "severity": "Low",
+      "message": "The URL path has a double slash, which often creates accidental duplicate URLs.",
+      "evidence": "path //"
+    },
+    {
+      "id": "wide-dom-node",
+      "severity": "Low",
+      "message": "One element has more than 60 direct children, which is slow to lay out (Lighthouse guidance).",
+      "evidence": "<head> has 137 direct children"
+    }
+  ],
+  "not_checked": [
+    {
+      "id": "noindex-header",
+      "reason": "no response headers were supplied"
+    },
+    {
+      "id": "charset-mismatch",
+      "reason": "no response headers were supplied"
+    }
+  ],
+  "thresholds": {
+    "title_min_chars": 30,
+    "title_max_chars": 60,
+    "meta_description_min_chars": 120,
+    "meta_description_max_chars": 160,
+    "url_max_chars": 100,
+    "html_max_bytes": 2000000,
+    "thin_content_min_words": 200,
+    "dom_max_depth": 32,
+    "dom_max_children": 60,
+    "title_relevance_min": 0.3,
+    "description_relevance_min": 0.2,
+    "relevance_min_words": 50,
+    "evidence_max_chars": 200
+  },
+  "summary": {
+    "Critical": 0,
+    "High": 0,
+    "Medium": 1,
+    "Low": 3,
+    "total": 4,
+    "checks_run": 45
+  }
+}
