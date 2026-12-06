@@ -118,7 +118,7 @@ function mdm_shortcode_footer( $atts ) {
 				<h3><?php echo esc_html( $atts['loop_title'] ); ?></h3>
 				<p class="mdm-ft__looptext"><?php echo esc_html( $atts['loop_text'] ); ?></p>
 				<p class="mdm-ft__loopnote"><?php echo esc_html( $atts['loop_note'] ); ?></p>
-				<form class="mdm-ft__form" action="<?php echo esc_url( $atts['loop_action'] ); ?>" method="get">
+				<form class="mdm-ft__form" action="<?php echo esc_url( $atts['loop_action'] ); ?>" method="get" toolname="start_strategy_call_booking" tooldescription="Open the Million Dollar Media free strategy call booking page with the visitor's email filled in.">
 					<label class="screen-reader-text" for="mdm-ft-email">Your email</label>
 					<input id="mdm-ft-email" type="email" name="email" placeholder="Your email" required autocomplete="email">
 					<button type="submit" aria-label="Subscribe"><?php echo $chev; // phpcs:ignore ?></button>

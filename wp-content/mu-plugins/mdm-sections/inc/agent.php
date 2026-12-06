@@ -265,7 +265,7 @@ add_action(
 		?>
 <script id="mdm-webmcp">
 (function () {
-	var mc = navigator.modelContext;
+	var mc = document.modelContext || navigator.modelContext;
 	if (!mc || typeof mc.registerTool !== 'function') { return; }
 	var D = <?php echo wp_json_encode( $data ); ?>;
 	var out = function (obj) { return { content: [{ type: 'text', text: JSON.stringify(obj) }] }; };
