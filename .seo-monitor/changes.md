@@ -287,3 +287,23 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
 7. **Business schema:** telephone and address were already present. Added email and contactPoint.
 
 **Also:** a page cache guard (only full HTML documents are cached) and an admin-only cache-clear endpoint.
+
+## 6 Dec 2026: official social profiles
+
+**Profiles added:**
+- Facebook page: https://www.facebook.com/profile.php?id=61583427835259
+- LinkedIn company page: https://www.linkedin.com/company/milliondollarmedia
+- Instagram: https://www.instagram.com/milliondollarmediaofficial/
+- YouTube: https://www.youtube.com/@milliondollarmediaofficial
+- Facebook community: https://www.facebook.com/groups/milliondollarmedia
+
+**Where:**
+- **Business schema `sameAs`:** before, 3 profiles (old Facebook people URL, YouTube, Instagram); after, all 5.
+- **Footer and menu social links:**
+  - before: Instagram, plus Vaishali's personal Facebook and personal LinkedIn;
+  - after: Instagram, Facebook page, LinkedIn company page, YouTube and the Facebook group.
+- **Elementor social icon widget:** its personal Facebook and LinkedIn links are now rewritten to the company pages on output.
+- **Contact page:** new "Follow us" line.
+- **llms.txt:** new "Official profiles" line.
+
+**Verified:** 5 pages, all 200, every page links the 5 company profiles, 0 personal profile links left.
