@@ -47,7 +47,7 @@ function mdm_shortcode_footer( $atts ) {
 		if ( 'WhatsApp' === $s[0] ) {
 			continue;
 		}
-		$short     = array( 'Instagram' => 'IG', 'Facebook' => 'FB', 'YouTube' => 'YT', 'LinkedIn' => 'LI', 'X' => 'X', 'TikTok' => 'TT' );
+		$short     = array( 'Instagram' => 'IG', 'Facebook' => 'FB', 'YouTube' => 'YT', 'LinkedIn' => 'LI', 'X' => 'X', 'TikTok' => 'TT', 'Facebook Group' => 'GROUP' );
 		$socials[] = array( isset( $short[ $s[0] ] ) ? $short[ $s[0] ] : $s[0], $s[0], $s[1] );
 	}
 	$socials[] = array( 'EMAIL', 'Email', 'mailto:' . $atts['email'] );

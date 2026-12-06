@@ -43,8 +43,10 @@ function mdm_socials() {
 		'mdm_socials',
 		array(
 			array( 'Instagram', 'https://www.instagram.com/milliondollarmediaofficial/' ),
-			array( 'Facebook', 'https://www.facebook.com/vaishali.joshi.658637' ),
-			array( 'LinkedIn', 'https://www.linkedin.com/in/vaishali-joshi-milliondollarmedia' ),
+			array( 'Facebook', 'https://www.facebook.com/profile.php?id=61583427835259' ),
+			array( 'LinkedIn', 'https://www.linkedin.com/company/milliondollarmedia' ),
+			array( 'YouTube', 'https://www.youtube.com/@milliondollarmediaofficial' ),
+			array( 'Facebook Group', 'https://www.facebook.com/groups/milliondollarmedia' ),
 			array( 'WhatsApp', MDM_Sections::whatsapp_url() ),
 		)
 	);
