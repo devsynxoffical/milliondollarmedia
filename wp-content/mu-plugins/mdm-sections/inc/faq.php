@@ -139,8 +139,8 @@ function mdm_shortcode_faq( $atts, $items = null ) {
 				</header>
 				<div class="mdm-faq__log" aria-live="polite" data-faq-log></div>
 				<div class="mdm-faq__suggest" data-faq-suggest></div>
-				<form class="mdm-faq__ask" data-faq-form>
-					<input type="text" placeholder="Ask your own question…" aria-label="Ask your own question" data-faq-input>
+				<form class="mdm-faq__ask" data-faq-form toolname="ask_faq_question" tooldescription="Ask a question about Million Dollar Media video ads, pricing or process and get the matching answer from the FAQ.">
+					<input type="text" name="question" placeholder="Ask your own question…" aria-label="Ask your own question" data-faq-input>
 					<button type="submit">Send <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
 				</form>
 			</div>
