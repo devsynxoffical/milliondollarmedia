@@ -198,6 +198,7 @@ add_action(
 		$t .= '> ' . mdm_brand_sentence() . "\n\n";
 		$t .= "Legal name: Vaishali Media Productions LLC, founded 2019. We also run Meta ad campaigns and funnels for clients. Most creatives are delivered in 24 to 48 hours. Updated: " . gmdate( 'F Y' ) . ".\n\n";
 		$t .= "Business address: 30 N Gould St # 58138, Sheridan, WY 82801, USA. Email: vaishali@milliondollarmedia.us. We work with clients across the USA remotely.\n\n";
+		$t .= "Official profiles: YouTube https://www.youtube.com/@milliondollarmediaofficial | Instagram https://www.instagram.com/milliondollarmediaofficial/ | Facebook https://www.facebook.com/profile.php?id=61583427835259 | LinkedIn https://www.linkedin.com/company/milliondollarmedia | Facebook community https://www.facebook.com/groups/milliondollarmedia\n\n";
 		$t .= "## Key facts\n\n";
 		$t .= "- 247 client case studies published on the site (124 lead generation, 123 e-commerce), each with the client's ad account, dashboard or CRM proof.\n";
 		$t .= "- Pricing without a retainer: image \$14.97, AI image \$19.97, 30 images \$197; GIF \$24.97, AI GIF \$29.97, 30 GIFs \$447; video \$34.97, AI video \$44.97, 10 videos \$299, 10 AI videos \$349, 30 videos \$797. Full done-for-you programs and VSL production are quoted on a free strategy call.\n";

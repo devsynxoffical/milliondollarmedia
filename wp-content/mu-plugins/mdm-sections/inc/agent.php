@@ -172,6 +172,7 @@ add_filter(
 		foreach ( $data as $k => $node ) {
 			if ( is_array( $node ) && 'MarketingAgency' === ( $node['@type'] ?? '' ) ) {
 				$data[ $k ]['email']        = 'vaishali@milliondollarmedia.us';
+				$data[ $k ]['sameAs']       = array( 'https://www.facebook.com/profile.php?id=61583427835259', 'https://www.linkedin.com/company/milliondollarmedia', 'https://www.instagram.com/milliondollarmediaofficial/', 'https://www.youtube.com/@milliondollarmediaofficial', 'https://www.facebook.com/groups/milliondollarmedia' );
 				$data[ $k ]['telephone']    = '+91 82877 82334';
 				if ( empty( $node['address'] ) ) {
 					$data[ $k ]['address'] = array( '@type' => 'PostalAddress', 'streetAddress' => '30 N Gould St # 58138', 'addressLocality' => 'Sheridan', 'addressRegion' => 'WY', 'postalCode' => '82801', 'addressCountry' => 'US' );
@@ -220,6 +221,7 @@ add_shortcode(
 						<li><b>Strategy call:</b> <a href="<?php echo esc_url( $book ); ?>">book a free call</a> to review your offer and see case studies from your industry.</li>
 						<li><b>Email:</b> <a href="mailto:vaishali@milliondollarmedia.us">vaishali@milliondollarmedia.us</a></li>
 						<li><b>WhatsApp:</b> <a href="https://wa.me/918287782334">+91 82877 82334</a></li>
+						<li><b>Follow us:</b> <a href="https://www.youtube.com/@milliondollarmediaofficial">YouTube</a>, <a href="https://www.instagram.com/milliondollarmediaofficial/">Instagram</a>, <a href="https://www.facebook.com/profile.php?id=61583427835259">Facebook</a>, <a href="https://www.linkedin.com/company/milliondollarmedia">LinkedIn</a> and our <a href="https://www.facebook.com/groups/milliondollarmedia">Facebook community</a></li>
 						<li><b>Business address:</b> 30 N Gould St # 58138, Sheridan, WY 82801, USA</li>
 						<li><b>Company:</b> Million Dollar Media (Vaishali Media Productions LLC)</li>
 					</ul>
