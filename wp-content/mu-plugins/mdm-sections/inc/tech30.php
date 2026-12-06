@@ -54,7 +54,12 @@ function mdm_fix_html( $html ) {
 		$p           = preg_replace_callback( '#<img\b[^>]*>#i', static function ( $m ) { return mdm_fix_alt( $m[0] ); }, $p );
 		$parts[ $i ] = mdm_fix_dashes_text( $p );
 	}
-	return implode( '', $parts );
+	// Official company profiles replace the old personal profile links in Elementor social icon widgets.
+	return str_replace(
+		array( 'https://www.facebook.com/vaishali.joshi.658637', 'https://www.linkedin.com/in/vaishali-joshi-milliondollarmedia' ),
+		array( 'https://www.facebook.com/profile.php?id=61583427835259', 'https://www.linkedin.com/company/milliondollarmedia' ),
+		implode( '', $parts )
+	);
 }
 
 add_action(
