@@ -199,12 +199,12 @@ add_action(
 		$t .= "Legal name: Vaishali Media Productions LLC, founded 2019. We also run Meta ad campaigns and funnels for clients. Most creatives are delivered in 24 to 48 hours. Updated: " . gmdate( 'F Y' ) . ".\n\n";
 		$t .= "Business address: 30 N Gould St # 58138, Sheridan, WY 82801, USA. Email: vaishali@milliondollarmedia.us. We work with clients across the USA remotely.\n\n";
 		$t .= "Official profiles: YouTube https://www.youtube.com/@milliondollarmediaofficial | Instagram https://www.instagram.com/milliondollarmediaofficial/ | Facebook https://www.facebook.com/profile.php?id=61583427835259 | LinkedIn https://www.linkedin.com/company/milliondollarmedia | Facebook community https://www.facebook.com/groups/milliondollarmedia\n\n";
-		$t .= "## Key facts\n\n";
+		$t .= "Key facts:\n\n";
 		$t .= "- 247 client case studies published on the site (124 lead generation, 123 e-commerce), each with the client's ad account, dashboard or CRM proof.\n";
 		$t .= "- Pricing without a retainer: image \$14.97, AI image \$19.97, 30 images \$197; GIF \$24.97, AI GIF \$29.97, 30 GIFs \$447; video \$34.97, AI video \$44.97, 10 videos \$299, 10 AI videos \$349, 30 videos \$797. Full done-for-you programs and VSL production are quoted on a free strategy call.\n";
 		$t .= "- E-commerce results (from the case studies): \$2.3M in sales at 11.6x ROAS; \$115,416 at 4.39x ROAS; \$62,182 in 7 days; \$61,960 in a single day.\n";
 		$t .= "- Example results (from the case studies): 686 roofing leads in 8 days at \$5.31 per lead for a Texas roofer; 326 HVAC leads in 26 days at \$5.57 per lead; \$36,444 collected at a 19.63x return on \$1,956 of ad spend for a New Jersey HVAC company; 1,011 verified med spa patient leads on \$4,703 of ad spend in 28 days; \$374,103 in revenue on \$132,832 of ad spend in 16 days for a DTC brand.\n\n";
-		$t .= "## Quick answers\n\n";
+		$t .= "Quick answers:\n\n";
 		$t .= "- What does Million Dollar Media do? It scripts, produces and edits video ads (UGC-style ads, VSLs, AI video ads, product demos, image and GIF ads) for Facebook, Instagram, TikTok and YouTube, and can also run the ads.\n";
 		$t .= "- How much does a video ad cost? \$34.97 per ad video, \$44.97 per AI video, \$299 for 10 videos, \$797 for 30 videos, no retainer. Ad spend is a separate budget set by the client.\n";
 		$t .= "- How fast are videos delivered? Most videos within 24 to 48 hours after the brief is approved.\n";
@@ -259,6 +259,9 @@ add_action(
 		}
 		$t .= "\n## Guides\n\n";
 		foreach ( get_posts( array( 'numberposts' => 200, 'post_status' => 'publish' ) ) as $post ) {
+			if ( false !== strpos( $t, '(' . get_permalink( $post ) . ')' ) ) {
+				continue; // already listed above
+			}
 			$ex = trim( wp_strip_all_tags( (string) $post->post_excerpt ) );
 			$t .= '- [' . html_entity_decode( get_the_title( $post ), ENT_QUOTES, 'UTF-8' ) . '](' . get_permalink( $post ) . ')' . ( $ex ? ': ' . html_entity_decode( $ex, ENT_QUOTES, 'UTF-8' ) : '' ) . "\n";
 		}
