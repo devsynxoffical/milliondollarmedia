@@ -1,0 +1,384 @@
+{
+ "meta": {
+  "domain": "milliondollarmedia.us",
+  "url": "https://milliondollarmedia.us/",
+  "audit_date": "2026-12-06",
+  "pages_crawled": 250,
+  "html_pages": 250,
+  "sitemap_urls": 230,
+  "data_sources": [
+   "crawl_site",
+   "render_page (raw)",
+   "transport_check",
+   "agentic_check",
+   "page_checks",
+   "content_quality",
+   "google search console (snapshot 22 to 28 Nov 2026)",
+   "lighthouse (29 Nov 2026)"
+  ],
+  "unavailable": [
+   "CrUX",
+   "GA4",
+   "DataForSEO",
+   "live SERP checks"
+  ]
+ },
+ "summary": {
+  "health_score": 85.1,
+  "business_type": "Agency (video ad production, remote, US clients)",
+  "top_findings": [
+   "Mobile performance is the weakest area (Lighthouse 54, LCP 8.0 s)",
+   "Security headers (HSTS and others) not sent",
+   "Images missing width and height"
+  ],
+  "quick_wins": [
+   "WebMCP feature detection and form annotations (done 6 Dec)",
+   "llms.txt structure fixes (done 6 Dec)"
+  ]
+ },
+ "categories": [
+  {
+   "name": "Technical SEO",
+   "score": 85,
+   "weight": 22,
+   "what_works": [
+    "250 crawled pages all return 200; no broken internal links, no redirect chains",
+    "HTTP and www both 301 to https://milliondollarmedia.us/ in one hop",
+    "Self-referencing canonicals; unknown URLs return a real 404",
+    "robots.txt reachable with deliberate AI crawler groups and Content-Signal"
+   ],
+   "findings": [
+    {
+     "title": "HSTS header missing",
+     "severity": "Medium",
+     "description": "The HTTPS response sends no Strict-Transport-Security header (transport_check).",
+     "recommendation": "Send Strict-Transport-Security: max-age=31536000 after confirming every subdomain serves HTTPS. Owner approval needed (security setting).",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "curl -I https://milliondollarmedia.us shows Strict-Transport-Security"
+    },
+    {
+     "title": "Security headers missing",
+     "severity": "Low",
+     "description": "No X-Content-Type-Options, Referrer-Policy or frame protection; CSP has no default-src or object-src.",
+     "recommendation": "Add X-Content-Type-Options: nosniff, Referrer-Policy: strict-origin-when-cross-origin and X-Frame-Options: SAMEORIGIN after owner approval.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "transport_check.py reports the headers present"
+    },
+    {
+     "title": "Crawl partial",
+     "severity": "Info",
+     "description": "The bounded crawl stopped at 250 pages because of its time limit (the sitemap lists 230 URLs plus linked pages); 21 case study URLs were not crawled in this run. A separate full crawl on 2 Dec covered all 228 sitemap URLs with no errors.",
+     "recommendation": "None needed.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Re-run crawl_site.py with a longer limit"
+    }
+   ]
+  },
+  {
+   "name": "Content Quality",
+   "score": 86,
+   "weight": 23,
+   "what_works": [
+    "content_quality.py: filler score 0 and AI-pattern score 0 on all 10 key pages",
+    "No thin indexable pages; thin case studies are noindex",
+    "Every service page uses published prices and linked case study proof"
+   ],
+   "findings": [
+    {
+     "title": "Duplicate H1 on two noindex case studies",
+     "severity": "Low",
+     "description": "\"One of the biggest achievement for this month\" appears as H1 on two case study URLs; both are noindex.",
+     "recommendation": "Optional: give each a unique H1 from its metric line.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "crawl summary duplicate_h1s is empty"
+    }
+   ]
+  },
+  {
+   "name": "On-Page SEO",
+   "score": 90,
+   "weight": 20,
+   "what_works": [
+    "0 missing or duplicate titles and descriptions across the crawl",
+    "Exactly one H1 on every crawled page",
+    "Keyword-first titles on service pages"
+   ],
+   "findings": [
+    {
+     "title": "Heading level skip on homepage",
+     "severity": "Low",
+     "description": "One H2 to H4 skip in the homepage main content (page_checks).",
+     "recommendation": "Change the skipped heading to H3 in the Elementor widget.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "page_checks.py shows no heading-level-skip"
+    }
+   ]
+  },
+  {
+   "name": "Schema / Structured Data",
+   "score": 95,
+   "weight": 10,
+   "what_works": [
+    "Organization (MarketingAgency) with address, telephone, email, contactPoint and 5 sameAs profiles",
+    "BreadcrumbList on 248 pages, FAQPage on 215, Service on 28, OfferCatalog on 20",
+    "ContactPage and WebApplication schema where relevant"
+   ],
+   "findings": []
+  },
+  {
+   "name": "Performance (CWV)",
+   "score": 55,
+   "weight": 10,
+   "what_works": [
+    "CLS measured 0.07 on the homepage (lab)"
+   ],
+   "findings": [
+    {
+     "title": "Mobile Lighthouse performance 54 on homepage",
+     "severity": "High",
+     "description": "Lab LCP 8.0 s (after the 29 Nov fix from 12.6 s); render-blocking CSS and jQuery remain.",
+     "recommendation": "Defer non-critical CSS and scripts in a tested staging change; consider fewer font files.",
+     "effort": "High",
+     "surface": "Codebase/CMS",
+     "verify_check": "Lighthouse mobile performance score and LCP"
+    },
+    {
+     "title": "Images without width and height",
+     "severity": "Medium",
+     "description": "39 of 65 homepage images have no width/height attributes (page_checks).",
+     "recommendation": "Add intrinsic dimensions in the templates that output card and logo images.",
+     "effort": "Medium",
+     "surface": "Codebase/CMS",
+     "verify_check": "page_checks.py images-missing-dimensions count"
+    }
+   ]
+  },
+  {
+   "name": "AI Search Readiness",
+   "score": 96,
+   "weight": 10,
+   "what_works": [
+    "agentic_check: all P0, P1 and P2 checks pass",
+    "llms.txt passes the Lighthouse rules; llms-full.txt live",
+    "Markdown via Accept: text/markdown and ?format=markdown, Link headers, WebMCP tools and annotated forms"
+   ],
+   "findings": []
+  },
+  {
+   "name": "Images",
+   "score": 80,
+   "weight": 5,
+   "what_works": [
+    "Alt text on every meaningful image (only the hidden Meta pixel image has empty alt)",
+    "Logo carousel uses 300px lazy-loaded images"
+   ],
+   "findings": [
+    {
+     "title": "Image dimensions missing",
+     "severity": "Medium",
+     "description": "See Performance.",
+     "recommendation": "Add width and height attributes.",
+     "effort": "Medium",
+     "surface": "Codebase/CMS",
+     "verify_check": "page_checks.py"
+    }
+   ]
+  }
+ ],
+ "keyword_opportunities": {
+  "data_source": "google search console",
+  "note": "Impressions and positions from Google Search Console for 22 to 28 Nov 2026. Search volume not measured in this run.",
+  "items": [
+   {
+    "keyword": "commercial video production",
+    "cluster": "Video production and ads",
+    "intent": "Commercial",
+    "est_difficulty": null,
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": 42.0,
+    "impressions_7d": 192,
+    "current_ranking": "GSC avg position 42.0 (22 to 28 Nov 2026)",
+    "serp_features": [],
+    "recommended_action": "Optimize existing URL",
+    "target_url": "https://milliondollarmedia.us/commercial-video-production/"
+   },
+   {
+    "keyword": "video ad production",
+    "cluster": "Video production and ads",
+    "intent": "Commercial",
+    "est_difficulty": null,
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": 38.6,
+    "impressions_7d": 15,
+    "current_ranking": "GSC avg position 38.6 (22 to 28 Nov 2026)",
+    "serp_features": [],
+    "recommended_action": "Optimize existing URL",
+    "target_url": "https://milliondollarmedia.us/video-ad-production/"
+   },
+   {
+    "keyword": "vsl",
+    "cluster": "Video production and ads",
+    "intent": "Informational",
+    "est_difficulty": null,
+    "opportunity": "High",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": 17.9,
+    "impressions_7d": 12,
+    "current_ranking": "GSC avg position 17.9 (22 to 28 Nov 2026)",
+    "serp_features": [],
+    "recommended_action": "Optimize existing URL",
+    "target_url": "https://milliondollarmedia.us/what-is-a-vsl/"
+   },
+   {
+    "keyword": "vsl price",
+    "cluster": "Video production and ads",
+    "intent": "Commercial",
+    "est_difficulty": null,
+    "opportunity": "High",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": 14.0,
+    "impressions_7d": 5,
+    "current_ranking": "GSC avg position 14.0 (22 to 28 Nov 2026)",
+    "serp_features": [],
+    "recommended_action": "Optimize existing URL",
+    "target_url": "https://milliondollarmedia.us/what-is-a-vsl/"
+   },
+   {
+    "keyword": "product video ads",
+    "cluster": "Video production and ads",
+    "intent": "Commercial",
+    "est_difficulty": null,
+    "opportunity": "High",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": 14.0,
+    "impressions_7d": 4,
+    "current_ranking": "GSC avg position 14.0 (22 to 28 Nov 2026)",
+    "serp_features": [],
+    "recommended_action": "Optimize existing URL",
+    "target_url": "https://milliondollarmedia.us/product-video-ads/"
+   },
+   {
+    "keyword": "online retail video ads",
+    "cluster": "Video production and ads",
+    "intent": "Commercial",
+    "est_difficulty": null,
+    "opportunity": "High",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": 9.3,
+    "impressions_7d": 3,
+    "current_ranking": "GSC avg position 9.3 (22 to 28 Nov 2026)",
+    "serp_features": [],
+    "recommended_action": "Optimize existing URL",
+    "target_url": "https://milliondollarmedia.us/product-video-ads/"
+   },
+   {
+    "keyword": "commercial media production",
+    "cluster": "Video production and ads",
+    "intent": "Commercial",
+    "est_difficulty": null,
+    "opportunity": "High",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": 9.7,
+    "impressions_7d": 3,
+    "current_ranking": "GSC avg position 9.7 (22 to 28 Nov 2026)",
+    "serp_features": [],
+    "recommended_action": "Optimize existing URL",
+    "target_url": "https://milliondollarmedia.us/commercial-video-production/"
+   },
+   {
+    "keyword": "hvac facebook ads cost",
+    "cluster": "Video production and ads",
+    "intent": "Commercial",
+    "est_difficulty": null,
+    "opportunity": "High",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": 18.2,
+    "impressions_7d": 5,
+    "current_ranking": "GSC avg position 18.2 (22 to 28 Nov 2026)",
+    "serp_features": [],
+    "recommended_action": "Optimize existing URL",
+    "target_url": "https://milliondollarmedia.us/hvac-facebook-ads/"
+   },
+   {
+    "keyword": "ugc ads examples",
+    "cluster": "Video production and ads",
+    "intent": "Informational",
+    "est_difficulty": null,
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": 25.2,
+    "impressions_7d": 4,
+    "current_ranking": "GSC avg position 25.2 (22 to 28 Nov 2026)",
+    "serp_features": [],
+    "recommended_action": "Optimize existing URL",
+    "target_url": "https://milliondollarmedia.us/ugc-ads-examples/"
+   },
+   {
+    "keyword": "tv commercial video production",
+    "cluster": "Video production and ads",
+    "intent": "Commercial",
+    "est_difficulty": null,
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": 54.3,
+    "impressions_7d": 6,
+    "current_ranking": "GSC avg position 54.3 (22 to 28 Nov 2026)",
+    "serp_features": [],
+    "recommended_action": "Optimize existing URL",
+    "target_url": "https://milliondollarmedia.us/commercial-video-production/"
+   },
+   {
+    "keyword": "business video production los angeles",
+    "cluster": "Video production and ads",
+    "intent": "Commercial",
+    "est_difficulty": null,
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": 58.0,
+    "impressions_7d": 5,
+    "current_ranking": "GSC avg position 58.0 (22 to 28 Nov 2026)",
+    "serp_features": [],
+    "recommended_action": "Optimize existing URL",
+    "target_url": "https://milliondollarmedia.us/video-production/los-angeles-ca/"
+   },
+   {
+    "keyword": "cost of online video advertising",
+    "cluster": "Video production and ads",
+    "intent": "Commercial",
+    "est_difficulty": null,
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": 23.7,
+    "impressions_7d": 3,
+    "current_ranking": "GSC avg position 23.7 (22 to 28 Nov 2026)",
+    "serp_features": [],
+    "recommended_action": "Optimize existing URL",
+    "target_url": "https://milliondollarmedia.us/how-much-do-video-ads-cost/"
+   }
+  ]
+ },
+ "limitations": [
+  "Chromium could not be downloaded in this environment, so pages were checked from raw HTML; the site is server-rendered (2,054 words without JavaScript on the homepage).",
+  "Crawl stopped at 250 pages (time limit).",
+  "TLS certificate check skipped behind the network proxy."
+ ]
+}

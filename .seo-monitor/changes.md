@@ -307,3 +307,23 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
 - **llms.txt:** new "Official profiles" line.
 
 **Verified:** 5 pages, all 200, every page links the 5 company profiles, 0 personal profile links left.
+
+## 6 Dec 2026: full audit with the claude-seo toolkit (v2.7.1)
+
+**Toolkit runs:** crawl of 250 pages, transport and security headers, agent readiness, page checks and content quality on 10 key pages.
+**Health score:** 85.1 / 100.
+
+**Fixed and deployed:**
+- WebMCP now detects document.modelContext as well as navigator.modelContext.
+- Footer form annotated as "start_strategy_call_booking".
+- FAQ chat form annotated as "ask_faq_question", with a named input.
+- llms.txt:
+  - key facts and quick answers moved into the intro (were H2 sections without links);
+  - duplicate guide links removed.
+
+**Result:** agent readiness passes every P0 to P3 check; all 3 forms annotated.
+
+**Open, needs the owner:**
+- Security headers: HSTS, nosniff, Referrer-Policy, frame protection.
+- Mobile performance: Lighthouse 54 on the homepage.
+- Width and height on template images.
