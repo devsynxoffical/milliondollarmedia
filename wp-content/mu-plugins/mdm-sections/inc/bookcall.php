@@ -29,7 +29,7 @@ function mdm_shortcode_bookcall( $atts ) {
 	$points = array(
 		array( '💸', 'Volume pricing', 'Bigger monthly orders get a lower price per creative.' ),
 		array( '🎯', 'A plan for your niche', 'Creative angles and case studies from businesses like yours.' ),
-		array( '⚡', '24–48h delivery', 'Fully done-for-you, at half the cost of most agencies.' ),
+		array( '⚡', '24 to 48h delivery', 'Fully done-for-you, at half the cost of most agencies.' ),
 		array( '🤝', 'No pressure', 'Honest advice, even if we are not the right fit.' ),
 	);
 	$id = 'mdm-cal-' . wp_rand( 1000, 9999 );
@@ -59,6 +59,10 @@ function mdm_shortcode_bookcall( $atts ) {
 			<div class="mdm-book__cal">
 				<div class="mdm-book__cal-head"><span class="mdm-book__live"><i></i>Free 15-minute call</span><b>Pick a time that suits you</b></div>
 				<iframe src="<?php echo esc_url( $atts['calendar'] ); ?>" id="<?php echo esc_attr( $id ); ?>" class="skip-lazy" data-no-lazy="1" title="Book a call" style="width:100%;border:0;min-height:800px" height="800"></iframe>
+				<div class="mdm-book__done">
+					<span>Picked a time and confirmed it?</span>
+					<a href="<?php echo esc_url( home_url( '/bookingconfirmed/' ) ); ?>">I have booked my call <em aria-hidden="true">&rarr;</em></a>
+				</div>
 			</div>
 		</div>
 	</section>

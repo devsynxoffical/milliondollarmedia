@@ -415,7 +415,11 @@ class MDM_Funnel_Engine {
 			$this->queue[] = array( 'schedule_listener', '', array(), '', false );
 			return;
 		}
-		if ( is_page( 'booking-confirmed' ) ) {
+		if ( is_page( 'bookcall' ) ) { // custom pricing call: same booking listener, confirmation at /bookingconfirmed/
+			$this->queue[] = array( 'schedule_listener', '', array(), '', false );
+			return;
+		}
+		if ( is_page( array( 'booking-confirmed', 'bookingconfirmed' ) ) ) {
 			$b = self::beacon_events()['CompleteRegistration'];
 			$this->page_event( 'CompleteRegistration', $b[0], $b[1], $b[2], $b[3], true );
 		}
@@ -503,7 +507,7 @@ fbq('init','<?php echo esc_js( self::PIXEL_ID ); ?>');fbq('track','PageView');
 	 */
 	private function schedule_listener_js() {
 		$api  = esc_url_raw( rest_url( 'mdm/v1/track-schedule' ) );
-		$done = esc_url_raw( home_url( '/booking-confirmed/' ) );
+		$done = esc_url_raw( home_url( is_page( 'bookcall' ) ? '/bookingconfirmed/' : '/booking-confirmed/' ) );
 		return 'var mdmBooked=false;function mdmOnBooked(){if(mdmBooked)return;mdmBooked=true;var id="schedule_"+Date.now()+"_"+Math.random().toString(36).slice(2,10);'
 			. 'if(window.fbq){fbq("track","Schedule",{content_name:"Strategy Call"},{eventID:id});}'
 			. 'if(window.oaiq){oaiq("measure","appointment_scheduled",{type:"customer_action"});}'
@@ -547,7 +551,7 @@ fbq('init','<?php echo esc_js( self::PIXEL_ID ); ?>');fbq('track','PageView');
 					$url = esc_url_raw( (string) $req->get_param( 'url' ) );
 					$ip  = self::client_ip();
 					$k   = 'mdm_sched_' . md5( $ip );
-					if ( ! $id || 0 !== strpos( $id, 'schedule_' ) || get_transient( $k ) || 0 !== strpos( $url, home_url( '/book-your-call' ) ) ) {
+					if ( ! $id || 0 !== strpos( $id, 'schedule_' ) || get_transient( $k ) || ( 0 !== strpos( $url, home_url( '/book-your-call' ) ) && 0 !== strpos( $url, home_url( '/bookcall' ) ) ) ) {
 						return new WP_REST_Response( array( 'ok' => false ), 200 );
 					}
 					set_transient( $k, 1, 10 * MINUTE_IN_SECONDS );
