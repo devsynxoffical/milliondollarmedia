@@ -3500,3 +3500,5 @@ html body.page-id-4939 .elementor-element.elementor-element-ba55ff9 { margin-top
 html body.page-id-4939 .entry-content[data-ast-blocks-layout] > .elementor { max-width: none !important; width: 100%; }
 html body.page-id-4939 .mdm-book, html body.page-id-4939 .mdm-mmx-creators { background: #fff !important; }
 html body.page-id-4939 .mdm-book { border-bottom: 0 !important; }
+html body.page-id-4939 .elementor-element-ba55ff9 > .e-con-inner, html body.page-id-4939 .elementor-element-4bb105b > .e-con-inner, html body.page-id-4939 .elementor-element-6d15fa4 > .e-con-inner { max-width: none !important; width: 100%; padding-left: 0; padding-right: 0; }
+html body.page-id-4939 .elementor-element-ba55ff9 { padding-left: 0 !important; padding-right: 0 !important; }
