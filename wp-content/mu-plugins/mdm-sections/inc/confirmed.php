@@ -16,6 +16,11 @@ function mdm_confirmed_slug() {
 	return 'confirmedbooking';
 }
 
+/** Every confirmation page that uses [mdm_confirmed]: /confirmedbooking/ and /bookingconfirmed/ (after /bookcall/). */
+function mdm_confirmed_slugs() {
+	return array( 'confirmedbooking', 'bookingconfirmed' );
+}
+
 function mdm_shortcode_confirmed( $atts ) {
 	$atts = shortcode_atts(
 		array(
@@ -126,7 +131,7 @@ function mdm_shortcode_confirmed( $atts ) {
 add_filter(
 	'rank_math/frontend/robots',
 	static function ( $robots ) {
-		if ( is_page( mdm_confirmed_slug() ) ) {
+		if ( is_page( mdm_confirmed_slugs() ) ) {
 			$robots['index']  = 'noindex';
 			$robots['follow'] = 'nofollow';
 		}
@@ -137,10 +142,15 @@ add_filter(
 add_filter(
 	'rank_math/sitemap/posts_to_exclude',
 	static function ( $ids ) {
-		$p = get_page_by_path( mdm_confirmed_slug() );
-		return $p ? array_merge( (array) $ids, array( (int) $p->ID ) ) : $ids;
+		foreach ( mdm_confirmed_slugs() as $slug ) {
+			$p = get_page_by_path( $slug );
+			if ( $p ) {
+				$ids = array_merge( (array) $ids, array( (int) $p->ID ) );
+			}
+		}
+		return $ids;
 	},
 	25
 );
-add_filter( 'astra_the_title_enabled', static function ( $on ) { return is_page( mdm_confirmed_slug() ) ? false : $on; }, 25 );
-add_filter( 'mdm_floating_cta', static function ( $on ) { return is_page( mdm_confirmed_slug() ) ? false : $on; } );
+add_filter( 'astra_the_title_enabled', static function ( $on ) { return is_page( mdm_confirmed_slugs() ) ? false : $on; }, 25 );
+add_filter( 'mdm_floating_cta', static function ( $on ) { return is_page( mdm_confirmed_slugs() ) ? false : $on; } );
