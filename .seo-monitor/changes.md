@@ -327,3 +327,8 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
 - Security headers: HSTS, nosniff, Referrer-Policy, frame protection.
 - Mobile performance: Lighthouse 54 on the homepage.
 - Width and height on template images.
+
+## 2026-12-07 /bookcall redesign
+- /bookcall (4939) rebuilt in Elementor: booking section, creators heading, clients carousel, Trusted By, services bar, creatives heading plus video grid ([mdm_reels_showcase]), case study category cards ([mdm_impact_cards]), then the sitewide live-calls section and footer.
+- Removed the stray homepage "#pricing" button section from /bookcall; clients carousel placed in normal flow (CSS scoped to page-id-4939).
+- "I have booked my call" button and booking listener send visitors to /bookingconfirmed/ (5045, noindex).
