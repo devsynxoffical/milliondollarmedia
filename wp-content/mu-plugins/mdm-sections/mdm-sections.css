@@ -3496,3 +3496,7 @@ html .mdm-book__done em { font-style: normal; }
 html body.page-id-4939 .mdm-mmx-creators { padding-bottom: 28px; }
 html body.page-id-4939 .elementor-element-cadb38d > .elementor-widget-container { margin-top: 0 !important; }
 html body.page-id-4939 .elementor-element.elementor-element-ba55ff9 { margin-top: 0 !important; padding-top: 24px !important; }
+/* /bookcall: full-width sections (theme capped content at 1200px) and pure white booking background */
+html body.page-id-4939 .entry-content[data-ast-blocks-layout] > .elementor { max-width: none !important; width: 100%; }
+html body.page-id-4939 .mdm-book, html body.page-id-4939 .mdm-mmx-creators { background: #fff !important; }
+html body.page-id-4939 .mdm-book { border-bottom: 0 !important; }
