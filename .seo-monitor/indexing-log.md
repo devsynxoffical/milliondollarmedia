@@ -60,3 +60,6 @@ Note: on a 429 stop the batch at the first rejection; every request counts towar
 - 2026-11-30 07:0x: IndexNow (200) for /ugc-ads-examples/, /hvac-facebook-ads/, /how-much-do-video-ads-cost/, /product-video-ads/, /video-production/los-angeles-ca/, /best-video-production-agency-los-angeles/ (now 301).
 
 - 2026-11-30 daily blog: IndexNow (200) for /video-ad-hooks/, /product-video-ads/, /blogs/, /llms.txt; sitemap_index resubmitted (204). URL Inspection: /video-ad-production/ and /tv-commercial-vs-social-video-ads/ "Submitted and indexed" (crawled 29 Nov, same day as published); /video-ad-hooks/ "URL is unknown to Google" (published today). No post from 3 days ago (27 Nov).
+
+## 2026-12-08
+- IndexNow (200 accepted): /international/, 5 country pages, 10 city pages, /bookcall/

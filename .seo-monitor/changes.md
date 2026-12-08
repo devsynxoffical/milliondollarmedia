@@ -332,3 +332,9 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
 - /bookcall (4939) rebuilt in Elementor: booking section, creators heading, clients carousel, Trusted By, services bar, creatives heading plus video grid ([mdm_reels_showcase]), case study category cards ([mdm_impact_cards]), then the sitewide live-calls section and footer.
 - Removed the stray homepage "#pricing" button section from /bookcall; clients carousel placed in normal flow (CSS scoped to page-id-4939).
 - "I have booked my call" button and booking listener send visitors to /bookingconfirmed/ (5045, noindex).
+
+## 2026-12-08 International expansion (owner request after Zoom call; USA stays primary)
+- New module inc/landing-intl.php: hub /international/ (5046), country pages under /video-ad-agency/: uk 5047, australia 5050, canada 5053, germany 5056, uae 5059; city pages: london 5048, manchester 5049, sydney 5051, melbourne 5052, toronto 5054, vancouver 5055, berlin 5057, munich 5058, dubai 5060, abu-dhabi 5061.
+- Unique market content per page (ad rules, shopping calendar, regions, time zones, platforms). Proof only from published case studies (UK skincare, German med spa, Canadian car dealership, Canadian med spa via DWY program). No local offices claimed; prices in USD.
+- Meta titles/descriptions via mdm_seo_meta_map filter; Service schema with areaServed; llms.txt and llms-full.txt entries; footer link "International (UK, AU, CA, DE, UAE)".
+- Report: reports/MillionDollarMedia_International_SEO_Report_08-Dec-2026.pdf
