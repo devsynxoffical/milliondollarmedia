@@ -27,7 +27,7 @@ function mdm_shortcode_footer( $atts ) {
 			'tz_label'     => 'Timezone (EST)',
 			'col1_links'   => 'Home:/|About Us:/our-story/|Services:/#reel|Case Studies:/case-studies/|Pricing:/#pricing|FAQ:/#faq|Contact:/contact/',
 			'col2_links'   => 'Portfolio:/portfolio/|Video Ad Agency:/video-ad-agency/|Video Marketing Agency:/video-marketing-agency/|Commercial Video Production:/commercial-video-production/|E-commerce Video Ads:/ecommerce-video-ads/|Blogs:/blogs/|UGC Ad Examples:/ugc-ads-examples/|What Is a VSL?:/what-is-a-vsl/|Book a Free Call:/book-your-call/',
-			'col3_links'   => 'Video Production Los Angeles:/video-production/los-angeles-ca/|Roofing Video Marketing:/roofing-video-marketing-services/|HVAC Advertising:/hvac-video-marketing-services/|Plumbing Videos:/plumbing-video-production/|Home Services:/home-service-business/|MVA & Law Firms:/mva/|Real Estate:/real-estate-video-marketing/|Solar Ads:/solar/|SaaS Video:/saas/|Coaches:/strategic-video-marketing-for-coaches/|Agencies (White Label):/agency-owners/',
+			'col3_links'   => 'Video Production Los Angeles:/video-production/los-angeles-ca/|International (UK, AU, CA, DE, UAE):/international/|Roofing Video Marketing:/roofing-video-marketing-services/|HVAC Advertising:/hvac-video-marketing-services/|Plumbing Videos:/plumbing-video-production/|Home Services:/home-service-business/|MVA & Law Firms:/mva/|Real Estate:/real-estate-video-marketing/|Solar Ads:/solar/|SaaS Video:/saas/|Coaches:/strategic-video-marketing-for-coaches/|Agencies (White Label):/agency-owners/',
 			'loop_title'   => 'Stay in the loop',
 			'loop_text'    => 'Winning hooks, ad breakdowns and case studies, straight to your inbox.',
 			'loop_note'    => 'We respect your inbox. No spam, just valuable updates.',

@@ -216,6 +216,12 @@ add_action(
 		$t .= '- [Video marketing agency](' . $u( '/video-marketing-agency/' ) . "): strategy, video production and ads in one team\n";
 		$t .= '- [Commercial video production](' . $u( '/commercial-video-production/' ) . "): ad commercials, product demos, UGC-style spots and VSLs\n";
 		$t .= '- [Video production in Los Angeles](' . $u( '/video-production/los-angeles-ca/' ) . "): video ads and marketing videos for Los Angeles businesses\n";
+		$t .= '- [International video ad agency](' . $u( '/international/' ) . "): video ads for brands in the UK, Australia, Canada, Germany and the UAE, same USD prices\n";
+		$t .= '- [Video ad agency UK](' . $u( '/video-ad-agency/uk/' ) . "): video ads for brands in the UK\n";
+		$t .= '- [Video ad agency Australia](' . $u( '/video-ad-agency/australia/' ) . "): video ads for brands in Australia\n";
+		$t .= '- [Video ad agency Canada](' . $u( '/video-ad-agency/canada/' ) . "): video ads for brands in Canada\n";
+		$t .= '- [Video ad agency Germany](' . $u( '/video-ad-agency/germany/' ) . "): video ads for brands in Germany\n";
+		$t .= '- [Video ad agency UAE](' . $u( '/video-ad-agency/uae/' ) . "): video ads for brands in the UAE\n";
 		$t .= '- [Ecommerce video ads](' . $u( '/ecommerce-video-ads/' ) . "): video ads for Shopify and DTC brands, 123 e-commerce case studies\n";
 		$t .= '- [UGC ad agency](' . $u( '/ugc-ad-agency/' ) . "): creator-style video ads, scripted, produced and edited for testing\n";
 		$t .= '- [AI video ads](' . $u( '/ai-video-ads/' ) . "): AI avatar and AI voice-over ads, \$44.97 per video or \$349 for 10\n";
