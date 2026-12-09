@@ -3502,3 +3502,9 @@ html body.page-id-4939 .mdm-book, html body.page-id-4939 .mdm-mmx-creators { bac
 html body.page-id-4939 .mdm-book { border-bottom: 0 !important; }
 html body.page-id-4939 .elementor-element-ba55ff9 > .e-con-inner, html body.page-id-4939 .elementor-element-4bb105b > .e-con-inner, html body.page-id-4939 .elementor-element-6d15fa4 > .e-con-inner { max-width: none !important; width: 100%; padding-left: 0; padding-right: 0; }
 html body.page-id-4939 .elementor-element-ba55ff9 { padding-left: 0 !important; padding-right: 0 !important; }
+/* Case pages: original case summary facts (9 Dec 2026) */
+html .mdm-casepage__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 0 0 22px; }
+html .mdm-casepage__facts > div { background: #F7F7F5; border: 1px solid rgba(17,17,20,.08); border-radius: 12px; padding: 12px 14px; }
+html .mdm-casepage__facts dt { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #E31B23; font-weight: 700; margin: 0 0 4px; }
+html .mdm-casepage__facts dd { margin: 0; font-weight: 600; color: #111114; line-height: 1.4; }
+html .mdm-casepage__story h3 { font-size: 18px; margin: 20px 0 6px; }
