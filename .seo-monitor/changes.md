@@ -338,3 +338,12 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
 - Unique market content per page (ad rules, shopping calendar, regions, time zones, platforms). Proof only from published case studies (UK skincare, German med spa, Canadian car dealership, Canadian med spa via DWY program). No local offices claimed; prices in USD.
 - Meta titles/descriptions via mdm_seo_meta_map filter; Service schema with areaServed; llms.txt and llms-full.txt entries; footer link "International (UK, AU, CA, DE, UAE)".
 - Report: reports/MillionDollarMedia_International_SEO_Report_08-Dec-2026.pdf
+
+## 2026-12-09 SEO fix plan (Million_Dollar_Media_SEO_Fix_Plan_09-Dec-2026.pdf)
+- Case studies (246 pages, 171 indexable): new original summary per page (facts box, The challenge, What we did, The result, What other businesses can take from it), number-led H1s, unique titles (max 59 chars) and descriptions (115 to 158 chars); schema, breadcrumb and related cards use the new titles. Case pages without numbers get whole-phrase titles. Slugs unchanged.
+- /commercial-video-production/: "Commercial video projects we produced" with 8 real client projects (Chiro, Electrician, Events, HVAC, Roofing, SaaS, Windows and Doors, Finance); longer FAQ answers.
+- /video-ad-production/ (post 5015): 8 real ad examples, new section on ad production terms, new FAQ "What does an ad production company do?", longer answers, updated December 2026.
+- /what-is-a-vsl/ (post 4958): new title "What Is a VSL? Meaning, Examples and VSL Price", VSL price list from our real prices, corrected the 2,064 result attribution (Canadian med spa via agency program), new FAQs, updated December 2026.
+- Home page: "Popular" links to commercial video production, ad production, what is a VSL, UGC ads examples and video ad cost.
+- IndexNow: 5 main pages plus 171 case pages (200).
+- Backups: .seo-monitor/backups/post-4958-2026-12-09.html, post-5015-2026-12-09.html
