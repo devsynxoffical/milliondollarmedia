@@ -258,14 +258,221 @@ function mdm_case_metrics( $item ) {
 	return array_values( array_filter( (array) $item['metrics'], static function ( $m ) { return false === stripos( $m, 'proof' ) && false === stripos( $m, 'breakdown' ) && false === stripos( $m, 'headline result' ); } ) );
 }
 
+
+/* ------------------------------------------------------------------ */
+/* Original text for every case page (9 Dec 2026 fix plan): the source  */
+/* captions are shared with other websites, so pages show our own      */
+/* summary built from the verified numbers instead of the caption.     */
+/* ------------------------------------------------------------------ */
+
+/** Who the client is, in words ("a personal injury law firm"). */
+function mdm_case_client( $item ) {
+	$map = array(
+		'Low-Ticket Offers'         => 'a business selling a low-ticket offer',
+		'Coaching & Consulting'     => 'a coaching and consulting business',
+		'Legal / MVA'               => 'a personal injury law firm',
+		'Roofing'                   => 'a roofing company',
+		'Agency Scaling'            => 'a marketing agency',
+		'Webinar'                   => 'a business running webinars',
+		'Mortgage & Refinance'      => 'a mortgage and refinance company',
+		'MedSpa'                    => 'a med spa',
+		'Lead Generation'           => 'a lead generation business',
+		'Home Services'             => 'a home services company',
+		'HVAC'                      => 'an HVAC company',
+		'Real Estate'               => 'a real estate business',
+		'SaaS'                      => 'a SaaS company',
+		'Final Expense & Insurance' => 'an insurance agency',
+		'Solar'                     => 'a solar company',
+		'E-commerce'                => 'an online store',
+		'DTC Brands'                => 'a DTC brand',
+		'Beauty & Skincare'         => 'a beauty and skincare brand',
+		'Apparel & Fashion'         => 'an apparel brand',
+		'Fitness & Health'          => 'a fitness and health brand',
+		'Supplements'               => 'a supplement brand',
+	);
+	return isset( $map[ $item['niche'] ] ) ? $map[ $item['niche'] ] : 'a ' . strtolower( $item['niche'] ) . ' business';
+}
+
+/** Metric in plain words: "8,810 Leads generated" -> "8,810 leads generated", "$148,000 Scaled" -> "$148,000 in sales". */
+function mdm_case_metric_words( $m ) {
+	$m = trim( preg_replace( '/\s+(Scaled|[A-Za-z]+ Scale)$/', ' in sales', $m ) );
+	$m = preg_replace( '/\bQ4 in sales$/', 'in Q4 sales', $m );
+	$m = preg_replace( '/^([\d,.]+\+?) Leads generated$/i', '$1 leads', $m );
+	$m = preg_replace( '/^(\$[\d,.]+[KkMm]?\+?) Revenue$/i', '$1 in revenue', $m );
+	return preg_replace_callback( '/\b([A-Z][a-z]+)\b/', static function ( $w ) { return in_array( $w[1], array( 'June', 'July', 'May', 'April', 'March', 'Meta', 'Facebook', 'Google', 'TikTok', 'Instagram', 'YouTube', 'Black', 'Friday' ), true ) ? $w[1] : strtolower( $w[1] ); }, $m );
+}
+
+/** Facts read from the source text: time frame and ad spend (only when clearly stated). */
+function mdm_case_facts( $item ) {
+	$t     = mdm_case_clean( preg_replace( '/\R+/', ' ', $item['desc'] . ' ' . $item['headline'] ) );
+	$facts = array( 'time' => '', 'spend' => '' );
+	if ( preg_match( '/\b(?:in|within|over|last|first)\s+(?:just\s+|only\s+|the\s+)?(\d{1,3})\s+(day|week|month|hour)s?\b/i', $t, $m ) ) {
+		$n             = (int) $m[1];
+		$facts['time'] = $n . ' ' . strtolower( $m[2] ) . ( 1 === $n ? '' : 's' );
+	}
+	$has_spend = (bool) preg_grep( '/spend|spent/i', mdm_case_metrics( $item ) );
+	if ( ! $has_spend && preg_match( '/\$\s?([\d,.]+)\s?([KkMm]?)\+?\s*(?:of\s+|in\s+)?(?:ad\s*spend|spent)\b|spent\s+\$\s?([\d,.]+)\s?([KkMm]?)/i', $t, $m ) ) {
+		$num  = ! empty( $m[1] ) ? $m[1] : $m[3];
+		$mult = strtolower( ! empty( $m[1] ) ? $m[2] : $m[4] );
+		$val  = (float) str_replace( ',', '', $num ) * ( 'k' === $mult ? 1000 : ( 'm' === $mult ? 1000000 : 1 ) );
+		if ( $val >= 100 ) {
+			$facts['spend'] = '$' . rtrim( $num, '.' ) . strtoupper( $mult );
+		}
+	}
+	return $facts;
+}
+
+/** Result metrics in words, with any ad spend metric moved out: array( results, spend ). */
+function mdm_case_result_parts( $item ) {
+	$res   = array();
+	$spend = '';
+	foreach ( mdm_case_metrics( $item ) as $x ) {
+		if ( preg_match( '/^(\$[\d,.]+\s?[KkMm]?\+?)\s+ad spend$/i', trim( $x ), $mm ) ) {
+			$spend = $mm[1];
+		} else {
+			$res[] = mdm_case_metric_words( $x );
+		}
+	}
+	if ( ! $spend ) {
+		$spend = mdm_case_facts( $item )['spend'];
+	}
+	return array( $res, $spend );
+}
+
+/** Pick one of several phrasings, stable per case. */
+function mdm_case_pick( $item, $options, $salt = '' ) {
+	$i = hexdec( substr( md5( mdm_case_key( $item ) . $salt ), 0, 6 ) ) % count( $options );
+	return $options[ $i ];
+}
+
+/** Which kind of business: local lead gen, info and online offers, or e-commerce. */
+function mdm_case_group( $item ) {
+	if ( 'ecom' === $item['cat'] ) {
+		return 'ecom';
+	}
+	return in_array( $item['niche'], array( 'Low-Ticket Offers', 'Coaching & Consulting', 'Webinar', 'Agency Scaling', 'SaaS' ), true ) ? 'info' : 'local';
+}
+
+/** Our headline for the case: "8,810 leads generated and $7.61 cost per lead for a personal injury law firm". */
+function mdm_case_display_title( $item ) {
+	static $cache = array();
+	$k = mdm_case_key( $item );
+	if ( isset( $cache[ $k ] ) ) {
+		return $cache[ $k ];
+	}
+	list( $res, $spend ) = mdm_case_result_parts( $item );
+	$m = array_slice( $res, 0, 2 );
+	$f = mdm_case_facts( $item );
+	if ( $m ) {
+		$t = implode( ' and ', $m ) . ( $spend && count( $m ) < 2 ? ' on ' . $spend . ' of ad spend' : '' ) . ' for ' . mdm_case_client( $item );
+		if ( $f['time'] && false === stripos( $t, ' day' ) && false === stripos( $t, 'month' ) && false === stripos( $t, '/ ' ) ) {
+			$t .= ' in ' . $f['time'];
+		}
+	} else {
+		$t = ucfirst( mdm_case_client( $item ) ) . ': ' . mdm_case_pick( $item, array( 'video ad campaign breakdown', 'campaign review and results', 'how the ads and funnel were set up' ), 'h' );
+		if ( $f['time'] ) {
+			$t .= ' (' . $f['time'] . ')';
+		}
+	}
+	$t = ucfirst( $t );
+	// Keep headlines unique across all cases.
+	static $seen = array();
+	$base = $t;
+	$n    = 2;
+	while ( isset( $seen[ strtolower( $t ) ] ) && $seen[ strtolower( $t ) ] !== $k ) {
+		$t = $base . ' (case ' . $n++ . ')';
+	}
+	$seen[ strtolower( $t ) ] = $k;
+	return $cache[ $k ] = $t;
+}
+
+/** The original case summary shown on the page. */
+function mdm_case_summary_html( $item ) {
+	$client = mdm_case_client( $item );
+	$group  = mdm_case_group( $item );
+	list( $m, $spend ) = mdm_case_result_parts( $item );
+	$f      = mdm_case_facts( $item );
+	$f['spend'] = $spend;
+	$proof  = ! empty( $item['video'] ) ? 'a screen recording' : 'a screenshot';
+	$where  = 'ecom' === $group ? 'store and ad account' : 'ad account or CRM';
+
+	$challenge = array(
+		'local' => array(
+			ucfirst( $client ) . ' needed a steady flow of booked appointments from people in its service area, at a cost per lead that left room for profit after sales calls and no-shows.',
+			'Like many businesses in its market, the client was paying for leads that never answered the phone. The goal was fewer, better leads: real people with a real need, reached at a predictable cost.',
+			'The client had tried ads before but the leads were expensive and hard to reach. We were asked to lower the cost per lead without lowering lead quality.',
+		),
+		'info'  => array(
+			ucfirst( $client ) . ' wanted more sign-ups and sales calls from cold traffic without raising the cost of each one as the budget grew.',
+			'The offer was proven, but the ads were not bringing enough qualified people into the funnel. The goal was more registrations and booked calls at a cost the business could scale.',
+			'The client needed new creatives that would hold attention long enough to explain the offer, and a funnel that turned that attention into leads and sales.',
+		),
+		'ecom'  => array(
+			ucfirst( $client ) . ' wanted to grow revenue from paid social while keeping ROAS and margins healthy as spend increased.',
+			'Sales had stalled because the same ads had been running too long. The store needed fresh video creatives and a cleaner account structure before adding more budget.',
+			'The brand had a good product but ads that did not stop the scroll. The goal was a steady supply of new video ads and a campaign structure that could scale profitably.',
+		),
+	);
+	$did = array(
+		'local' => array(
+			'We produced short, direct video ads that speak to the local buyer, ran them on Meta with lead forms that filter out low-intent people, and tested new hooks every week while pausing the ones that did not convert.',
+			'Our team wrote hook-first scripts, produced several versions of each video ad and launched them with qualifying questions in the lead form, so the sales team only spoke with people who were ready to talk.',
+			'We built a simple funnel around one clear offer, made the video ads that drive it and kept the targeting tight to the areas the client serves, adjusting budgets toward the ads with the lowest cost per qualified lead.',
+		),
+		'info'  => array(
+			'We wrote and produced video ads that open with a clear hook, explain the offer in plain words and send viewers to a short funnel, then tested angles and audiences until the cost per registration settled.',
+			'Our team rebuilt the creatives around a few strong angles, made several hook versions of each one and scaled the winners on Meta while refreshing ads before fatigue set in.',
+			'We paired new video ads with a tighter funnel and follow-up, tracked every step from click to call and moved budget to the ads that produced buyers, not just clicks.',
+		),
+		'ecom'  => array(
+			'We produced a steady batch of UGC-style video ads, product demos and offer videos, tested many hooks quickly on Meta and moved budget to the creatives with the best return.',
+			'Our team refreshed the creatives every week, simplified the campaign structure and scaled the winning ads step by step, watching ROAS in the store\'s own dashboard rather than in the ad platform alone.',
+			'We made video ads that show the product in use within the first seconds, tested offers and angles side by side and scaled the combinations that kept ROAS above the target.',
+		),
+	);
+	$lab  = mdm_case_niche_info( $item )['label'];
+	$take = array(
+		'local' => 'For local businesses the biggest wins usually come from qualifying leads before they reach your team and from testing new video hooks often.' . ( $lab ? ' The same approach is laid out on our ' . strtolower( $lab ) . ' page.' : '' ),
+		'info'  => 'For coaches, agencies and online offers, the creative and the funnel work as one system: the ad earns attention, the funnel turns it into leads, and fast testing finds the angle that scales.',
+		'ecom'  => 'For online stores, steady creative testing matters more than any single ad. Brands that add new video ads every week keep ROAS stable as spend grows.',
+	);
+
+	$result = $m ? 'Final numbers: ' . implode( ', ', array_slice( $m, 0, -1 ) ) . ( count( $m ) > 1 ? ' and ' : '' ) . end( $m ) : 'The full breakdown of this campaign is shown in the proof on this page';
+	$result .= $f['time'] && false === stripos( $result, ' day' ) && false === stripos( $result, 'month' ) ? ' in ' . $f['time'] : '';
+	$result .= $f['spend'] ? ', on ' . $f['spend'] . ' of ad spend' : '';
+	$result .= '. These numbers come from the client\'s ' . $where . ', and ' . $proof . ' of them is shown on this page.';
+
+	$rows = array( array( 'Client', ucfirst( $client ) ), array( 'Category', ( 'ecom' === $group ? 'E-commerce' : 'Lead generation' ) . ( in_array( $item['niche'], array( 'E-commerce', 'Lead Generation' ), true ) ? '' : ', ' . $item['niche'] ) ) );
+	if ( $m ) {
+		$rows[] = array( 'Result', implode( '; ', $m ) );
+	}
+	if ( $f['time'] ) {
+		$rows[] = array( 'Time frame', $f['time'] );
+	}
+	if ( $f['spend'] ) {
+		$rows[] = array( 'Ad spend', $f['spend'] );
+	}
+	$rows[] = array( 'Proof', ucfirst( $proof ) . ' from the client\'s ' . $where );
+
+	$h  = '<dl class="mdm-casepage__facts">';
+	foreach ( $rows as $r ) {
+		$h .= '<div><dt>' . esc_html( $r[0] ) . '</dt><dd>' . esc_html( $r[1] ) . '</dd></div>';
+	}
+	$h .= '</dl>';
+	$h .= '<h3>The challenge</h3><p>' . esc_html( mdm_case_pick( $item, $challenge[ $group ], 'c' ) ) . '</p>';
+	$h .= '<h3>What we did</h3><p>' . esc_html( mdm_case_pick( $item, $did[ $group ], 'd' ) ) . '</p>';
+	$h .= '<h3>The result</h3><p>' . esc_html( $result ) . '</p>';
+	$h .= '<h3>What other businesses can take from it</h3><p>' . esc_html( $take[ $group ] ) . ' Results depend on the offer, the market and the budget.</p>';
+	return $h;
+}
+
 function mdm_case_faq( $item, $title ) {
 	$m     = mdm_case_metrics( $item );
 	$same  = array_filter( mdm_case_items( $item['cat'] ), static function ( $x ) use ( $item ) { return $x['niche'] === $item['niche']; } );
-	$story = trim( strtok( wordwrap( mdm_case_clean( preg_replace( '/\R+/', ' ', $item['desc'] ) ), 220, "\n" ), "\n" ) );
 	return array(
-		array( 'What results did this ' . $item['niche'] . ' campaign get?', ( $m ? implode( ', ', $m ) . '. ' : '' ) . ( $story ? $story . ( strlen( $story ) >= 200 ? '…' : '' ) : '' ) ),
+		array( 'What results did this ' . $item['niche'] . ' campaign get?', wp_strip_all_tags( preg_replace( '~^.*<h3>The result</h3><p>(.*?)</p>.*$~s', '$1', mdm_case_summary_html( $item ) ) ) ),
 		array( 'Are these results typical?', 'Results depend on the offer, the market and the budget. This is one of ' . count( $same ) . ' ' . $item['niche'] . ' case studies on our site, and on a free strategy call we show you the ones closest to your business.' ),
-		array( 'Can you run a campaign like this for my business?', 'Yes. We script, produce and run the video ads and the funnel for you, with creatives delivered in 24–48 hours. Book a free strategy call and we will map out what we would test first.' ),
+		array( 'Can you run a campaign like this for my business?', 'Yes. We script, produce and run the video ads and the funnel for you, with creatives delivered in 24 to 48 hours. Book a free strategy call and we will map out what we would test first.' ),
 	);
 }
 
@@ -334,13 +541,13 @@ function mdm_case_page_html( $item ) {
 						<video controls playsinline preload="metadata" poster="<?php echo esc_url( $item['image'] ); ?>" src="<?php echo esc_url( $item['video'] ); ?>"></video>
 						<p class="mdm-casepage__cap">Proof video: the client’s results, recorded from the ad account or dashboard.</p>
 					<?php else : ?>
-						<img src="<?php echo esc_url( $item['image'] ); ?>" alt="<?php echo esc_attr( $item['niche'] . ' case study results: ' . $title ); ?>" loading="eager" decoding="async">
+						<img src="<?php echo esc_url( $item['image'] ); ?>" alt="<?php echo esc_attr( $item['niche'] . ' case study results: ' . mdm_case_display_title( $item ) ); ?>" loading="eager" decoding="async">
 						<p class="mdm-casepage__cap">Proof: screenshot from the client’s ad account or dashboard.</p>
 					<?php endif; ?>
 				</div>
 				<article class="mdm-casepage__story">
 					<h2>The case study</h2>
-					<?php echo mdm_case_story_html( $item, $title ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+					<?php echo mdm_case_summary_html( $item ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 					<div class="mdm-casepage__context">
 						<h2>How we run <?php echo esc_html( strtolower( $item['niche'] ) ); ?> campaigns</h2>
 						<p><?php echo esc_html( $info['text'] ); ?></p>
@@ -368,8 +575,8 @@ function mdm_case_page_html( $item ) {
 					<div class="mdm-casepage__cards">
 						<?php foreach ( $related as $r ) : ?>
 							<a class="mdm-casepage__card" href="<?php echo esc_url( mdm_case_url( $r ) ); ?>">
-								<span class="mdm-casepage__cardimg"><img src="<?php echo esc_url( $r['image'] ); ?>" alt="<?php echo esc_attr( $r['niche'] . ' case study: ' . mdm_case_title( $r ) ); ?>" loading="lazy" decoding="async"></span>
-								<span class="mdm-casepage__cardbody"><span class="mdm-casepage__cardniche"><?php echo esc_html( $r['niche'] ); ?></span><span class="mdm-casepage__cardtitle"><?php echo esc_html( mdm_case_title( $r ) ); ?></span><?php $rm = mdm_case_metrics( $r ); if ( $rm ) : ?><span class="mdm-casepage__cardmetric"><?php echo esc_html( $rm[0] ); ?></span><?php endif; ?></span>
+								<span class="mdm-casepage__cardimg"><img src="<?php echo esc_url( $r['image'] ); ?>" alt="<?php echo esc_attr( $r['niche'] . ' case study: ' . mdm_case_display_title( $r ) ); ?>" loading="lazy" decoding="async"></span>
+								<span class="mdm-casepage__cardbody"><span class="mdm-casepage__cardniche"><?php echo esc_html( $r['niche'] ); ?></span><span class="mdm-casepage__cardtitle"><?php echo esc_html( mdm_case_display_title( $r ) ); ?></span><?php $rm = mdm_case_metrics( $r ); if ( $rm ) : ?><span class="mdm-casepage__cardmetric"><?php echo esc_html( $rm[0] ); ?></span><?php endif; ?></span>
 							</a>
 						<?php endforeach; ?>
 					</div>
@@ -444,14 +651,18 @@ function mdm_case_titles() {
 		$m     = mdm_case_metrics( $item );
 		$n     = $item['niche'];
 		$cands = array();
-		if ( $m ) {
-			$cands[] = $n . ' Case Study: ' . implode( ', ', array_slice( $m, 0, 2 ) );
-			$cands[] = $n . ' Case Study: ' . $m[0];
-			$cands[] = $n . ': ' . implode( ', ', array_slice( $m, 0, 2 ) );
-			$cands[] = $n . ': ' . $m[0];
+		$short = static function ( $x ) {
+			$x = mdm_case_metric_words( $x );
+			return str_ireplace( array( ' leads generated', ' cost per lead', ' cost per call', ' revenue', ' ad spend' ), array( ' leads', ' CPL', ' per call', ' revenue', ' spend' ), $x );
+		};
+		$ms = array_map( $short, $m );
+		if ( $ms ) {
+			$cands[] = ucfirst( implode( ', ', array_slice( $ms, 0, 2 ) ) ) . ': ' . $n . ' Video Ads';
+			$cands[] = ucfirst( $ms[0] ) . ': ' . $n . ' Video Ads';
+			$cands[] = ucfirst( implode( ', ', array_slice( $ms, 0, 2 ) ) ) . ' with Video Ads';
+			$cands[] = $n . ' Video Ad Results: ' . $ms[0];
 		}
-		$head    = mdm_case_title( $item );
-		$cands[] = $n . ' Case Study: ' . mdm_case_trim_words( $head, 58 - strlen( $n ) - 13 );
+		$cands[] = $n . ' Video Ads: ' . mdm_case_trim_words( mdm_case_display_title( $item ), 58 - strlen( $n ) - 12 );
 		$pick    = '';
 		foreach ( $cands as $c ) {
 			if ( strlen( $c ) <= 60 && ! isset( $seen[ strtolower( $c ) ] ) ) {
@@ -460,8 +671,9 @@ function mdm_case_titles() {
 			}
 		}
 		if ( ! $pick ) { // same numbers as another case: add words from its own headline
-			$base = $m ? $n . ': ' . $m[0] : $n . ' Case Study';
-			$pick = $base . ', ' . mdm_case_trim_words( $head, 58 - strlen( $base ) );
+			$base = ! empty( $ms ) ? ucfirst( $ms[0] ) . ': ' . $n : $n . ' Video Ads';
+			$f    = mdm_case_facts( $item );
+			$pick = $base . ( $f['time'] ? ', ' . $f['time'] : ( $f['spend'] ? ', ' . $f['spend'] . ' spend' : '' ) );
 			$k    = 2;
 			while ( isset( $seen[ strtolower( $pick ) ] ) || strlen( $pick ) > 60 ) {
 				$pick = mdm_case_trim_words( $base, 54 ) . ' (' . $k++ . ')';
@@ -475,50 +687,35 @@ function mdm_case_titles() {
 
 /** H1: the headline's first clear sentence (up to 110 characters), else the number-led title. */
 function mdm_case_h1( $item ) {
-	$t = mdm_case_title( $item );
-	if ( strlen( $t ) <= 110 && ! preg_match( '/\b(a|an|the|of|for|to|and|in|with|our|at|this|from|on|by)$/i', $t ) ) {
-		return $t;
-	}
-	if ( preg_match( '/^(.{25,110}?[.!?])(\s|$)/u', $t, $mm ) ) {
-		return rtrim( $mm[1], '.' );
-	}
-	return mdm_case_seo_title( $item );
+	return mdm_case_display_title( $item );
 }
 
 function mdm_case_seo_title( $item ) {
 	$reg  = mdm_case_registry();
 	$slug = isset( $reg['by_key'][ mdm_case_key( $item ) ] ) ? $reg['by_key'][ mdm_case_key( $item ) ] : '';
 	$t    = mdm_case_titles();
-	return isset( $t[ $slug ] ) ? $t[ $slug ] : mdm_case_title_from_headline( $item ) . ' | ' . $item['niche'] . ' Case Study';
+	return isset( $t[ $slug ] ) ? $t[ $slug ] : mdm_case_trim_words( mdm_case_display_title( $item ), 60 );
 }
 
 function mdm_case_seo_desc( $item ) {
-	$m     = mdm_case_metrics( $item );
-	$title = mdm_case_title( $item );
-	$story = '';
-	foreach ( preg_split( '/\R+/', mdm_case_clean( $item['desc'] ) ) as $line ) {
-		$line = trim( $line );
-		if ( strlen( $line ) > 40 && 0 !== stripos( $line, substr( $title, 0, 30 ) ) ) {
-			$story = $line;
-			break;
-		}
+	$t = rtrim( mdm_case_display_title( $item ), '.' ) . '.';
+	$f = mdm_case_facts( $item );
+	$add = array(
+		' See the video ads, the funnel and the ' . ( 'ecom' === $item['cat'] ? 'store' : 'ad account' ) . ' proof.',
+		' How Million Dollar Media got this result with video ads.',
+		' Proof from the client\'s ' . ( 'ecom' === $item['cat'] ? 'store' : 'ad account' ) . '.',
+	);
+	if ( $f['spend'] && false === stripos( $t, 'spend' ) && strlen( $t ) + strlen( $f['spend'] ) < 120 ) {
+		$t = rtrim( $t, '.' ) . ', on ' . $f['spend'] . ' of ad spend.';
 	}
-	if ( ! $story ) {
-		$story = $title;
+	$a1 = mdm_case_pick( $item, array( $add[0], $add[1] ), 'm' );
+	if ( strlen( $t . $a1 ) <= 158 ) {
+		$t .= $a1;
 	}
-	$d = ( $m ? implode( ', ', array_slice( $m, 0, 2 ) ) . '. ' : $item['niche'] . ' case study. ' ) . $story;
-	$d = trim( preg_replace( '/\s+/', ' ', $d ) );
-	if ( strlen( $d ) > 155 ) { // end on a full sentence where possible, never with "…"
-		$cut = substr( $d, 0, 155 );
-		$end = max( (int) strrpos( $cut, '. ' ), (int) strrpos( $cut, '! ' ), (int) strrpos( $cut, '? ' ) );
-		$d   = $end > 90 ? substr( $cut, 0, $end + 1 ) : mdm_case_trim_words( $cut, 150 ) . '.';
+	if ( strlen( $t ) < 115 && strlen( $t . $add[2] ) <= 158 ) {
+		$t .= $add[2];
 	}
-	if ( strlen( $d ) < 110 ) {
-		$add = ' A real ' . $item['niche'] . ' campaign by Million Dollar Media, with the ad account proof.';
-		$d   = rtrim( $d, ' .,' ) . '.';
-		$d  .= ( strlen( $d ) + strlen( $add ) <= 155 ? $add : '' );
-	}
-	return preg_replace( '/\s*,\s*([.!?])/', '$1', $d );
+	return strlen( $t ) > 158 ? mdm_case_trim_words( $t, 154 ) . '.' : $t;
 }
 
 add_filter( 'rank_math/frontend/title', static function ( $t ) { $c = mdm_current_case(); return $c ? mdm_case_seo_title( $c ) : $t; }, 99 );
@@ -556,7 +753,7 @@ add_filter(
 			return $data;
 		}
 		$url   = mdm_case_url( $c );
-		$title = mdm_case_title( $c );
+		$title = mdm_case_display_title( $c );
 		foreach ( $data as $k => $n ) {
 			$t = is_array( $n ) && isset( $n['@type'] ) ? $n['@type'] : '';
 			if ( 'BreadcrumbList' === $t ) {

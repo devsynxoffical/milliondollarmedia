@@ -261,8 +261,8 @@ function mdm_shortcode_case_studies( $atts ) {
 				$label     = $has_video || ! empty( $item['link'] ) ? 'Watch proof ▶' : 'View proof ↗';
 				?>
 				<article class="mdm-cs" data-f="<?php echo esc_attr( 'cat-' . $item['cat'] . ' n-' . sanitize_title( $item['niche'] ) ); ?>" style="--c:<?php echo esc_attr( $colors[ $i % count( $colors ) ] ); ?>;--i:<?php echo (int) ( $i % 8 ); ?>">
-					<button type="button" class="mdm-cs__shot" data-full="<?php echo esc_url( $item['image'] ); ?>"<?php echo $has_video ? ' data-video="' . esc_url( $item['video'] ) . '"' : ''; ?><?php echo ! empty( $item['link'] ) ? ' data-link="' . esc_url( $item['link'] ) . '"' : ''; ?> aria-label="<?php echo esc_attr( 'View proof: ' . $item['headline'] ); ?>">
-						<img class="skip-lazy no-lazyload" data-no-lazy="1" src="<?php echo esc_url( $item['image'] ); ?>" alt="<?php echo esc_attr( $item['niche'] . ' results: ' . $item['headline'] ); ?>" loading="lazy" decoding="async">
+					<button type="button" class="mdm-cs__shot" data-full="<?php echo esc_url( $item['image'] ); ?>"<?php echo $has_video ? ' data-video="' . esc_url( $item['video'] ) . '"' : ''; ?><?php echo ! empty( $item['link'] ) ? ' data-link="' . esc_url( $item['link'] ) . '"' : ''; ?> aria-label="<?php echo esc_attr( 'View proof: ' . ( function_exists( 'mdm_case_display_title' ) ? mdm_case_display_title( $item ) : $item['headline'] ) ); ?>">
+						<img class="skip-lazy no-lazyload" data-no-lazy="1" src="<?php echo esc_url( $item['image'] ); ?>" alt="<?php echo esc_attr( $item['niche'] . ' results: ' . ( function_exists( 'mdm_case_display_title' ) ? mdm_case_display_title( $item ) : $item['headline'] ) ); ?>" loading="lazy" decoding="async">
 						<?php if ( $has_video ) : ?>
 							<video class="mdm-cs__preview skip-lazy" data-src="<?php echo esc_url( $item['video'] ); ?>" muted loop playsinline preload="none" aria-hidden="true"></video>
 						<?php endif; ?>
@@ -274,7 +274,7 @@ function mdm_shortcode_case_studies( $atts ) {
 					<div class="mdm-cs__body">
 						<span class="mdm-cs__niche"><i></i><?php echo esc_html( ( 'leadgen' === $item['cat'] ? 'Lead gen · ' : 'Ecom · ' ) . $item['niche'] ); ?></span>
 						<?php $case_url = function_exists( 'mdm_case_url' ) ? mdm_case_url( $item ) : ''; ?>
-						<h3 class="mdm-cs__headline"><?php if ( $case_url ) : ?><a class="mdm-cs__link" href="<?php echo esc_url( $case_url ); ?>"><?php echo esc_html( $item['headline'] ); ?></a><?php else : ?><?php echo esc_html( $item['headline'] ); ?><?php endif; ?></h3>
+						<?php $cs_head = function_exists( 'mdm_case_display_title' ) ? mdm_case_display_title( $item ) : $item['headline']; ?><h3 class="mdm-cs__headline"><?php if ( $case_url ) : ?><a class="mdm-cs__link" href="<?php echo esc_url( $case_url ); ?>"><?php echo esc_html( $cs_head ); ?></a><?php else : ?><?php echo esc_html( $cs_head ); ?><?php endif; ?></h3>
 						<div class="mdm-cs__metrics">
 							<?php foreach ( $item['metrics'] as $m ) : ?><span><?php echo esc_html( $m ); ?></span><?php endforeach; ?>
 						</div>
