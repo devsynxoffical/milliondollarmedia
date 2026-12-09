@@ -65,6 +65,17 @@ function mdm_shortcode_services( $atts ) {
 			<?php endforeach; ?>
 		</div>
 
+		<?php if ( is_front_page() ) : ?>
+			<nav class="mdm-services__guides" aria-label="Popular services and guides">
+				<span>Popular:</span>
+				<a href="<?php echo esc_url( home_url( '/commercial-video-production/' ) ); ?>">Commercial video production</a>
+				<a href="<?php echo esc_url( home_url( '/video-ad-production/' ) ); ?>">Ad production: process and prices</a>
+				<a href="<?php echo esc_url( home_url( '/what-is-a-vsl/' ) ); ?>">What is a VSL? Price and examples</a>
+				<a href="<?php echo esc_url( home_url( '/ugc-ads-examples/' ) ); ?>">UGC ads examples</a>
+				<a href="<?php echo esc_url( home_url( '/how-much-do-video-ads-cost/' ) ); ?>">How much video ads cost</a>
+			</nav>
+		<?php endif; ?>
+
 		<?php if ( $points ) : ?>
 			<div class="mdm-marquee mdm-marquee--wide" aria-label="Why us">
 				<div class="mdm-marquee__inner">
