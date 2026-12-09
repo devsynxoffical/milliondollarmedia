@@ -111,3 +111,31 @@ add_filter(
 	},
 	26
 );
+
+/* Front page: links to the commercial, ad production and VSL guides (the home page has no services block). */
+add_filter(
+	'the_content',
+	static function ( $html ) {
+		if ( ! is_front_page() || ! in_the_loop() || false !== strpos( $html, 'mdm-services__guides' ) ) {
+			return $html;
+		}
+		$links = array(
+			'/commercial-video-production/' => 'Commercial video production',
+			'/video-ad-production/'         => 'Ad production: process and prices',
+			'/what-is-a-vsl/'               => 'What is a VSL? Price and examples',
+			'/ugc-ads-examples/'            => 'UGC ads examples',
+			'/how-much-do-video-ads-cost/'  => 'How much video ads cost',
+		);
+		$nav = '<div class="mdm-homeguides"><nav class="mdm-services__guides" aria-label="Popular services and guides"><span>Popular:</span>';
+		foreach ( $links as $u => $t ) {
+			$nav .= '<a href="' . esc_url( home_url( $u ) ) . '">' . esc_html( $t ) . '</a>';
+		}
+		$nav .= '</nav></div>';
+		$pos = strrpos( $html, '<div class="mdm-newhome">' );
+		if ( false === $pos ) {
+			return $html . $nav;
+		}
+		return substr( $html, 0, $pos ) . $nav . substr( $html, $pos );
+	},
+	10000
+);
