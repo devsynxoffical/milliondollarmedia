@@ -3508,3 +3508,14 @@ html .mdm-casepage__facts > div { background: #F7F7F5; border: 1px solid rgba(17
 html .mdm-casepage__facts dt { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #E31B23; font-weight: 700; margin: 0 0 4px; }
 html .mdm-casepage__facts dd { margin: 0; font-weight: 600; color: #111114; line-height: 1.4; }
 html .mdm-casepage__story h3 { font-size: 18px; margin: 20px 0 6px; }
+/* Fix plan 9 Dec: real project grids and homepage guide links */
+html .mdm-fixproj { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 18px 0 20px; }
+html .mdm-fixproj figure { margin: 0; }
+html .mdm-fixproj figcaption { display: grid; gap: 3px; padding-top: 8px; font-size: 13px; line-height: 1.4; color: #3a3a44; }
+html .mdm-fixproj figcaption b { color: #111114; font-size: 14px; }
+html .mdm-fixproj figcaption em { font-style: normal; color: #E31B23; font-weight: 600; font-size: 12px; }
+@media (max-width: 900px) { html .mdm-fixproj { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+html .mdm-services__guides { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 10px; max-width: 1100px; margin: 26px auto 6px; padding: 0 16px; font-size: 14px; }
+html .mdm-services__guides span { font-weight: 700; color: #111114; }
+html .mdm-services__guides a { padding: 7px 14px; border: 1px solid rgba(17,17,20,.15); border-radius: 999px; color: #111114; text-decoration: none; background: #fff; }
+html .mdm-services__guides a:hover { border-color: #E31B23; color: #E31B23; }
