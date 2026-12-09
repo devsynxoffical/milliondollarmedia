@@ -662,6 +662,14 @@ function mdm_case_titles() {
 			$cands[] = ucfirst( implode( ', ', array_slice( $ms, 0, 2 ) ) ) . ' with Video Ads';
 			$cands[] = $n . ' Video Ad Results: ' . $ms[0];
 		}
+		if ( ! $ms ) { // no numbers: whole phrases, never a cut-off headline
+			$cands[] = $n . ' Video Ads: Campaign Breakdown';
+			$cands[] = $n . ' Video Ad Case Study';
+			$cands[] = $n . ' Ads and Funnel: Case Study';
+			$cands[] = $n . ' Video Ads: How the Funnel Was Set Up';
+			$cands[] = $n . ' Video Ads: Ad and Funnel Review';
+			$cands[] = $n . ' Video Ads: Creative and Funnel Notes';
+		}
 		$cands[] = $n . ' Video Ads: ' . mdm_case_trim_words( mdm_case_display_title( $item ), 58 - strlen( $n ) - 12 );
 		$pick    = '';
 		foreach ( $cands as $c ) {
