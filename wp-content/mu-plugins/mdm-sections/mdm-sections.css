@@ -3519,3 +3519,6 @@ html .mdm-services__guides { display: flex; flex-wrap: wrap; justify-content: ce
 html .mdm-services__guides span { font-weight: 700; color: #111114; }
 html .mdm-services__guides a { padding: 7px 14px; border: 1px solid rgba(17,17,20,.15); border-radius: 999px; color: #111114; text-decoration: none; background: #fff; }
 html .mdm-services__guides a:hover { border-color: #E31B23; color: #E31B23; }
+
+/* Home page guide links (fix plan 9 Dec) */
+.mdm-homeguides { max-width: 1200px; margin: 8px auto 32px; padding: 0 16px; display: flex; justify-content: center; }
