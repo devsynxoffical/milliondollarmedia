@@ -347,3 +347,14 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
 - Home page: "Popular" links to commercial video production, ad production, what is a VSL, UGC ads examples and video ad cost.
 - IndexNow: 5 main pages plus 171 case pages (200).
 - Backups: .seo-monitor/backups/post-4958-2026-12-09.html, post-5015-2026-12-09.html
+
+## 2026-12-11 US location pages, blog posts and site check (owner: detailed week of work; USA is the primary market)
+- New module inc/landing-us.php + data/us-cities.json. Hub /video-production/ (5004, published; was an empty draft parent, the URL used to 301 to a blog post).
+- State pages: texas 5068, florida 5069, california 5070, new-jersey 5071.
+- City pages (parent 5004): new-york-ny 5072, chicago-il 5073, houston-tx 5074, dallas-tx 5075, austin-tx 5076, san-antonio-tx 5077, miami-fl 5078, tampa-fl 5079, orlando-fl 5080, atlanta-ga 5081, phoenix-az 5082, san-diego-ca 5083, san-francisco-ca 5084, denver-co 5085, seattle-wa 5086, las-vegas-nv 5087.
+- Each city page: unique market text, 4 local industries with 4 real client ads from ugc.json, areas targeted, time zone, 6 unique FAQs, unique title and description (716 to 773 words of city copy). Proof only from published case studies placed in that state by their captions (TX mortgage, solar, real estate; FL HVAC; NY med spa and remodeling; NJ HVAC; NYC/LA med spa). No offices claimed outside Los Angeles; no invented city or client numbers.
+- Service schema with areaServed (City/State/Country), FAQPage, related links between state, city and nearby pages; Los Angeles page now links to the California pages and hub; llms.txt and llms-full.txt updated.
+- Blog: /how-to-write-a-video-ad-script/ (5064), /video-ad-specs/ (5065), /ugc-ads-vs-studio-ads/ (5066); /video-ad-hooks/ (5021) links to the script guide (backup post-5021-2026-12-11.html).
+- Fixes: 3 case study links corrected (live slugs differ), 3 international titles over 60 characters shortened (bug fix).
+- Site check: 270 sitemap URLs all 200, 0 duplicate titles or descriptions, 95 links on new pages all 200.
+- IndexNow: 28 URLs (200).
