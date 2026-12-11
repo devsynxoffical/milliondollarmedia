@@ -47,9 +47,9 @@ One new guide every day. A scheduled task publishes the next open row each day, 
 | 1 | 29 Nov | video ad production | Video Ad Production: Process, Timeline and Cost | GSC: "video ad production" pos 31.7 | done 29 Nov, /video-ad-production/ |
 | 2 | 29 Nov | tv commercial vs social video ads | TV Commercial vs. Social Video Ads: Which One Sells? | GSC: "tv commercial video production" pos 54 | done 29 Nov, /tv-commercial-vs-social-video-ads/ |
 | 3 | 30 Nov | video ad hooks | Video Ad Hooks: 20 Examples From Real Campaigns | hooks support UGC and product pages | done 30 Nov, /video-ad-hooks/ |
-| 4 | 1 Dec | how to write a video ad script | How to Write a Video Ad Script (Free Template) | script intent, supports VSL guide | todo |
-| 5 | 2 Dec | video ad specs | Video Ad Specs for Instagram, TikTok and YouTube (2026) | spec intent | todo |
-| 6 | 3 Dec | ugc vs studio ads | UGC Ads vs. Studio Ads: Which Converts Better? | GSC: "best ugc ads" | todo |
+| 4 | 1 Dec | how to write a video ad script | How to Write a Video Ad Script (Free Template) | script intent, supports VSL guide | done 11 Dec, /how-to-write-a-video-ad-script/ |
+| 5 | 2 Dec | video ad specs | Video Ad Specs for Instagram, TikTok and YouTube (2026) | spec intent | done 11 Dec, /video-ad-specs/ |
+| 6 | 3 Dec | ugc vs studio ads | UGC Ads vs. Studio Ads: Which Converts Better? | GSC: "best ugc ads" | done 11 Dec, /ugc-ads-vs-studio-ads/ |
 | 7 | 4 Dec | video ad metrics | Video Ad Metrics: Hook Rate, Hold Rate and CTR Explained | testing topic (ai video ads now has its own page) | todo |
 | 8 | 5 Dec | holiday video ads | Holiday Video Ads for Ecommerce: Ideas That Sell | seasonal, December | todo |
 | 9 | 6 Dec | video ad length | How Long Should a Video Ad Be? | length questions | todo |
