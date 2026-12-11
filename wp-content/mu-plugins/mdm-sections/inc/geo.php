@@ -216,6 +216,8 @@ add_action(
 		$t .= '- [Video marketing agency](' . $u( '/video-marketing-agency/' ) . "): strategy, video production and ads in one team\n";
 		$t .= '- [Commercial video production](' . $u( '/commercial-video-production/' ) . "): ad commercials, product demos, UGC-style spots and VSLs\n";
 		$t .= '- [Video production in Los Angeles](' . $u( '/video-production/los-angeles-ca/' ) . "): video ads and marketing videos for Los Angeles businesses\n";
+		$t .= '- [Video production across the US](' . $u( '/video-production/' ) . "): US hub with city pages for New York City, Chicago, Houston, Dallas, Austin, San Antonio, Miami, Tampa, Orlando, Atlanta, Phoenix, San Diego, San Francisco, Denver, Seattle and Las Vegas\n";
+		$t .= '- [Video production in Texas](' . $u( '/video-production/texas/' ) . "), [Florida](" . $u( '/video-production/florida/' ) . "), [California](" . $u( '/video-production/california/' ) . ") and [New Jersey](" . $u( '/video-production/new-jersey/' ) . "): state pages with published client results\n";
 		$t .= '- [International video ad agency](' . $u( '/international/' ) . "): video ads for brands in the UK, Australia, Canada, Germany and the UAE, same USD prices\n";
 		$t .= '- [Video ad agency UK](' . $u( '/video-ad-agency/uk/' ) . "): video ads for brands in the UK\n";
 		$t .= '- [Video ad agency Australia](' . $u( '/video-ad-agency/australia/' ) . "): video ads for brands in Australia\n";

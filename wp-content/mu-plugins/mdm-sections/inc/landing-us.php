@@ -182,6 +182,18 @@ function mdm_us_city_page( $c ) {
 			}
 		}
 	}
+	$near = array(
+		'new-york-ny' => array( array( '/video-production/new-jersey/', 'Video production in New Jersey' ) ),
+		'chicago-il'  => array( array( '/video-production/denver-co/', 'Video production in Denver' ), array( '/video-production/new-york-ny/', 'Video production in New York City' ) ),
+		'atlanta-ga'  => array( array( '/video-production/orlando-fl/', 'Video production in Orlando' ), array( '/video-production/tampa-fl/', 'Video production in Tampa' ) ),
+		'phoenix-az'  => array( array( '/video-production/las-vegas-nv/', 'Video production in Las Vegas' ), array( '/video-production/san-diego-ca/', 'Video production in San Diego' ) ),
+		'denver-co'   => array( array( '/video-production/phoenix-az/', 'Video production in Phoenix' ), array( '/video-production/dallas-tx/', 'Video production in Dallas' ) ),
+		'seattle-wa'  => array( array( '/video-production/san-francisco-ca/', 'Video production in San Francisco' ), array( '/video-production/denver-co/', 'Video production in Denver' ) ),
+		'las-vegas-nv' => array( array( '/video-production/phoenix-az/', 'Video production in Phoenix' ), array( '/video-production/los-angeles-ca/', 'Video production in Los Angeles' ) ),
+	);
+	if ( isset( $near[ $c['slug'] ] ) ) {
+		$related = array_merge( $related, $near[ $c['slug'] ] );
+	}
 	$related[] = array( '/video-production/', 'All US cities we serve' );
 	$related[] = array( '/commercial-video-production/', 'Commercial video production' );
 	$related[] = array( '/ugc-ad-agency/', 'UGC ad agency' );
@@ -267,6 +279,9 @@ function mdm_us_state_page( $key, $s ) {
 	$related = array();
 	foreach ( $s['cities'] as $o ) {
 		$related[] = array( '/video-production/' . $o . '/', 'Video production in ' . ( isset( $cities[ $o ] ) ? $cities[ $o ]['name'] : 'Los Angeles' ) );
+	}
+	if ( 'NJ' === $s['st'] ) {
+		$related[] = array( '/video-production/new-york-ny/', 'Video production in New York City' );
 	}
 	$related[] = array( '/video-production/', 'All US cities we serve' );
 	$related[] = array( '/commercial-video-production/', 'Commercial video production' );
@@ -409,7 +424,7 @@ add_filter(
 	'mdm_seo_meta_map',
 	static function ( $map ) {
 		$m = array(
-			'/video-production/'            => array( 'Video Production Services Across the US | Million Dollar Media', 'Video ads and marketing videos for businesses in every US state. City pages for 17 major cities, $34.97 per video, most delivered in 24 to 48 hours.' ),
+			'/video-production/'            => array( 'Video Production Services Across the US | Video Ads', 'Video ads and marketing videos for businesses in every US state. City pages for 17 major cities, $34.97 per video, most delivered in 24 to 48 hours.' ),
 			'/video-production/texas/'      => array( 'Video Production Company in Texas | Video Ads', 'Video ads for Texas businesses in Houston, Dallas, Austin and San Antonio. From $34.97 per video, most delivered in 24 to 48 hours.' ),
 			'/video-production/florida/'    => array( 'Video Production Company in Florida | Video Ads', 'Video ads for Florida businesses in Miami, Tampa and Orlando. A Florida HVAC client collected $65,872 from 125 booked appointments.' ),
 			'/video-production/california/' => array( 'Video Production Company in California | Video Ads', 'Video ads for California businesses in Los Angeles, San Diego and San Francisco. LA address, $34.97 per video, 24 to 48h delivery.' ),
