@@ -41,11 +41,11 @@ function mdm_us_proof_lib() {
 		'tx-mortgage' => 'A Texas mortgage company got 142 qualified leads at $4.31 per lead in 11 days, on $612 of ad spend (<a href="' . $cs . 'everyone-says-facebook-ads-dont-work-for-mortgage-but-heres-what-just/">case study</a>).',
 		'tx-solar'    => 'A Texas solar company got 300 phone-verified leads at $14.71 per lead (<a href="' . $cs . 'solar-businesses-are-getting-robbed-80-90-100-cpms-and-still-getting/">case study</a>).',
 		'tx-realty'   => 'A Texas real estate business got 247 leads at $16.48 per lead (<a href="' . $cs . 'what-if-i-told-you-a-real-estate-business-in-texas-went-from-testing/">case study</a>).',
-		'fl-hvac'     => 'A Florida HVAC company collected $65,872 in net cash from 125 booked appointments, a 12.7x return on ad spend (<a href="' . $cs . 'florida-hvac-client-case-study-65872-net-cash-collected-with-roas-1270/">case study</a>).',
+		'fl-hvac'     => 'A Florida HVAC company collected $65,872 in net cash from 125 booked appointments, a 12.7x return on ad spend (<a href="' . $cs . 'florida-hvac-client-case-study-65872-net-cash-collected-with-roas-12/">case study</a>).',
 		'ny-medspa'   => 'A med spa with 3 clinics in New York turned $10,387 of ad spend into $74,100 in revenue, with 453 appointments booked (<a href="' . $cs . 'medspa-owners-with-multiple-locations-tired-of-paying-for-leads-that/">case study</a>).',
-		'ny-remodel'  => 'A garage door and kitchen remodeling company in New York got 361 pre-qualified inquiries at $5.10 each, on $1,840 of ad spend (<a href="' . $cs . 'lets-be-honestyouve-probably-worked-with-dozens-of-agencies-before/">case study</a>).',
+		'ny-remodel'  => 'A garage door and kitchen remodeling company in New York got 361 pre-qualified inquiries at $5.10 each, on $1,840 of ad spend (<a href="' . $cs . 'lets-be-honest-youve-probably-worked-with-dozens-of-agencies-before/">case study</a>).',
 		'nyla-medspa' => 'A med spa advertising in New York City and Los Angeles got 1,011 patient leads on $4,703 of ad spend in 28 days (<a href="' . $cs . 'if-you-live-in-new-york-city-or-los-angeles-youve-probably-already/">case study</a>).',
-		'nj-hvac'     => 'A New Jersey HVAC company collected $36,444 from 140 booked appointments, a 19.6x return on ad spend (<a href="' . $cs . 'new-jersey-hvac-client-case-study-36444-cash-collected-with-roas-1963/">case study</a>).',
+		'nj-hvac'     => 'A New Jersey HVAC company collected $36,444 from 140 booked appointments, a 19.6x return on ad spend (<a href="' . $cs . 'new-jersey-hvac-client-case-study-36444-cash-collected-with-roas-19-63/">case study</a>).',
 		'ecom'        => 'An e-commerce store reached $2.3M in sales at an 11.6x ROAS (<a href="' . $cs . 'finally-we-built-another-million-dollar-brand-this-2022-ending-with-2/">case study</a>).',
 	);
 }
