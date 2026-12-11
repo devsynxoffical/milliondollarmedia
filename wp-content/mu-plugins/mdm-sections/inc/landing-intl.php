@@ -557,7 +557,7 @@ add_filter(
 	'mdm_seo_meta_map',
 	static function ( $map ) {
 		$m = array(
-			'/international/'                     => array( 'International Video Ad Agency: UK, Australia, Canada, Germany, UAE', 'Video ads for brands in the UK, Australia, Canada, Germany and the UAE. UGC and AI video ads from $34.97 (USD), most delivered in 24 to 48 hours.' ),
+			'/international/'                     => array( 'International Video Ad Agency: UK, AU, Canada, Germany, UAE', 'Video ads for brands in the UK, Australia, Canada, Germany and the UAE. UGC and AI video ads from $34.97 (USD), most delivered in 24 to 48 hours.' ),
 			'/video-ad-agency/uk/'                => array( 'Video Ad Agency UK: UGC and Short-Form Video Ads', 'UGC-style, AI and short-form video ads for UK brands from $34.97 per video, no retainer. A UK skincare brand hit 4.7x ROAS in month one.' ),
 			'/video-ad-agency/uk/london/'         => array( 'Video Ads for London Businesses | Million Dollar Media', 'Video ads for London brands and local services: UGC, AI and short-form ads from $34.97, most delivered in 24 to 48 hours. Calls in London time.' ),
 			'/video-ad-agency/uk/manchester/'     => array( 'Video Ads for Manchester Businesses | Million Dollar Media', 'UGC and short-form video ads for Manchester and North West brands from $34.97 per video, no retainer, most delivered in 24 to 48 hours.' ),
@@ -565,10 +565,10 @@ add_filter(
 			'/video-ad-agency/australia/sydney/'  => array( 'Video Ads for Sydney Businesses | Million Dollar Media', 'Video ads for Sydney brands, clinics and real estate: UGC, AI and short-form ads from $34.97, most delivered in 24 to 48 hours.' ),
 			'/video-ad-agency/australia/melbourne/' => array( 'Video Ads for Melbourne Businesses | Million Dollar Media', 'UGC and short-form video ads for Melbourne fashion, food and e-commerce brands from $34.97 per video, no retainer.' ),
 			'/video-ad-agency/canada/'            => array( 'Video Ad Agency Canada: UGC and Short-Form Video Ads', 'Video ads for Canadian brands from $34.97 per video, no retainer. A Canadian car dealership got 89 qualified leads in 7 days.' ),
-			'/video-ad-agency/canada/toronto/'    => array( 'Video Ads for Toronto and GTA Businesses | Million Dollar Media', 'UGC, AI and short-form video ads for Toronto and GTA businesses from $34.97, most delivered in 24 to 48 hours. Eastern Time.' ),
+			'/video-ad-agency/canada/toronto/'    => array( 'Video Ads for Toronto and GTA Businesses | MDM', 'UGC, AI and short-form video ads for Toronto and GTA businesses from $34.97, most delivered in 24 to 48 hours. Eastern Time.' ),
 			'/video-ad-agency/canada/vancouver/'  => array( 'Video Ads for Vancouver Businesses | Million Dollar Media', 'UGC and short-form video ads for Vancouver and BC brands from $34.97 per video, no retainer. Pacific Time.' ),
 			'/video-ad-agency/germany/'           => array( 'Video Ad Agency Germany: UGC and Short-Form Video Ads', 'Video ads for brands in Germany from $34.97 per video, no retainer. A German med spa got 46 verified leads in one day.' ),
-			'/video-ad-agency/germany/berlin/'    => array( 'Video Ads for Berlin Startups and Brands | Million Dollar Media', 'UGC, AI and short-form video ads for Berlin startups and brands from $34.97, most delivered in 24 to 48 hours.' ),
+			'/video-ad-agency/germany/berlin/'    => array( 'Video Ads for Berlin Startups and Brands | MDM', 'UGC, AI and short-form video ads for Berlin startups and brands from $34.97, most delivered in 24 to 48 hours.' ),
 			'/video-ad-agency/germany/munich/'    => array( 'Video Ads for Munich Businesses | Million Dollar Media', 'UGC and short-form video ads for Munich and Bavarian brands and clinics from $34.97 per video, no retainer.' ),
 			'/video-ad-agency/uae/'               => array( 'Video Ad Agency UAE: UGC and Short-Form Video Ads', 'UGC-style, AI and short-form video ads for brands in the UAE from $34.97 (USD) per video, no retainer, most ready in 24 to 48 hours.' ),
 			'/video-ad-agency/uae/dubai/'         => array( 'Video Ads for Dubai Businesses | Million Dollar Media', 'Video ads for Dubai real estate, clinics and brands: UGC, AI and short-form ads from $34.97, most delivered in 24 to 48 hours.' ),
