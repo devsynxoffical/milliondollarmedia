@@ -717,13 +717,13 @@ function mdm_case_seo_desc( $item ) {
 		$t = rtrim( $t, '.' ) . ', on ' . $f['spend'] . ' of ad spend.';
 	}
 	$a1 = mdm_case_pick( $item, array( $add[0], $add[1] ), 'm' );
-	if ( strlen( $t . $a1 ) <= 158 ) {
+	if ( strlen( $t . $a1 ) <= 155 ) {
 		$t .= $a1;
 	}
-	if ( strlen( $t ) < 115 && strlen( $t . $add[2] ) <= 158 ) {
+	if ( strlen( $t ) < 115 && strlen( $t . $add[2] ) <= 155 ) {
 		$t .= $add[2];
 	}
-	return strlen( $t ) > 158 ? mdm_case_trim_words( $t, 154 ) . '.' : $t;
+	return strlen( $t ) > 155 ? mdm_case_trim_words( $t, 151 ) . '.' : $t;
 }
 
 add_filter( 'rank_math/frontend/title', static function ( $t ) { $c = mdm_current_case(); return $c ? mdm_case_seo_title( $c ) : $t; }, 99 );
