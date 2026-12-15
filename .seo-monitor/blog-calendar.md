@@ -50,11 +50,11 @@ One new guide every day. A scheduled task publishes the next open row each day, 
 | 4 | 1 Dec | how to write a video ad script | How to Write a Video Ad Script (Free Template) | script intent, supports VSL guide | done 11 Dec, /how-to-write-a-video-ad-script/ |
 | 5 | 2 Dec | video ad specs | Video Ad Specs for Instagram, TikTok and YouTube (2026) | spec intent | done 11 Dec, /video-ad-specs/ |
 | 6 | 3 Dec | ugc vs studio ads | UGC Ads vs. Studio Ads: Which Converts Better? | GSC: "best ugc ads" | done 11 Dec, /ugc-ads-vs-studio-ads/ |
-| 7 | 4 Dec | video ad metrics | Video Ad Metrics: Hook Rate, Hold Rate and CTR Explained | testing topic (ai video ads now has its own page) | todo |
-| 8 | 5 Dec | holiday video ads | Holiday Video Ads for Ecommerce: Ideas That Sell | seasonal, December | todo |
-| 9 | 6 Dec | video ad length | How Long Should a Video Ad Be? | length questions | todo |
-| 10 | 7 Dec | ad creative fatigue | Ad Creative Fatigue: How to Spot It and Fix It | testing topic | todo |
-| 11 | 8 Dec | creative testing framework | How to Test Video Ad Creatives: A Simple Framework | testing topic | todo |
+| 7 | 4 Dec | video ad metrics | Video Ad Metrics: Hook Rate, Hold Rate and CTR Explained | testing topic (ai video ads now has its own page) | done 15 Dec, /video-ad-metrics/ |
+| 8 | 5 Dec | holiday video ads | Holiday Video Ads for Ecommerce: Ideas That Sell | seasonal, December | done 15 Dec, /holiday-video-ads/ |
+| 9 | 6 Dec | video ad length | How Long Should a Video Ad Be? | length questions | done 15 Dec, /how-long-should-a-video-ad-be/ |
+| 10 | 7 Dec | ad creative fatigue | Ad Creative Fatigue: How to Spot It and Fix It | testing topic | done 15 Dec, /ad-creative-fatigue/ |
+| 11 | 8 Dec | creative testing framework | How to Test Video Ad Creatives: A Simple Framework | testing topic | done 15 Dec, /how-to-test-video-ad-creatives/ |
 | 12 | 9 Dec | ugc creator brief | UGC Creator Brief Template for Video Ads | supports /ugc-ad-agency/ (skincare now has its own page) | todo |
 | 13 | 10 Dec | video ad call to action | Video Ad Call to Action Examples | supports service pages (supplements now has its own page) | todo |
 | 14 | 11 Dec | fitness brand video ads | Fitness Brand Video Ads: Formats That Scale | ecom case data (fitness) | todo |

@@ -358,3 +358,10 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
 - Fixes: 3 case study links corrected (live slugs differ), 3 international titles over 60 characters shortened (bug fix).
 - Site check: 270 sitemap URLs all 200, 0 duplicate titles or descriptions, 95 links on new pages all 200.
 - IndexNow: 28 URLs (200).
+
+## 2026-12-15 Blog guides, internal links and site check
+- Blog (calendar rows 7 to 11, category 25, author 9): /video-ad-metrics/ (5090), /holiday-video-ads/ (5091), /how-long-should-a-video-ad-be/ (5092), /ad-creative-fatigue/ (5093), /how-to-test-video-ad-creatives/ (5094). 1,325 to 1,489 words each, In short answer, question H2s, table, numbered list, 5 FAQs (FAQPage), real case study links only, published prices only.
+- One link from the most related older post to each new guide (inserted before the FAQ): creative-strategy (5035) to ad-creative-fatigue; creative-strategist (5034) to how-to-test-video-ad-creatives; tv-commercial-vs-social-video-ads (5016) to how-long-should-a-video-ad-be; product-video-ads (4999) to holiday-video-ads; how-much-do-video-ads-cost (4998) to video-ad-metrics. Backups: backups/post-<id>-2026-12-15.html.
+- Fix: case study meta descriptions capped at 155 characters (casepages.php mdm_case_seo_desc); 3 pages were 156 to 158.
+- Site check: 269 sitemap URLs all 200, 1 H1 each, 0 duplicate titles or descriptions, 0 noindex, 0 invalid JSON-LD, 0 images without alt. All 25 link targets in the new guides return 200.
+- IndexNow: 15 URLs (200).
