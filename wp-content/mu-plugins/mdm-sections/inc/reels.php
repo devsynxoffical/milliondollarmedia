@@ -432,8 +432,11 @@ add_filter(
 			return $content;
 		}
 		$player = 'https://player.vimeo.com/video/' . $m[1] . '?autoplay=1&title=0&byline=0&portrait=0&dnt=1';
-		$facade = '<button type="button" class="mdm-vfacade" data-src="' . esc_url( $player ) . '" aria-label="Play video">'
-			. '<img src="' . esc_url( $thumb ) . '" alt="Video ad example" loading="lazy" decoding="async">'
+		static $mdm_alt_n = 0;
+		$mdm_alt_n++;
+		$alt    = sprintf( 'Video ad example %d by Million Dollar Media', $mdm_alt_n );
+		$facade = '<button type="button" class="mdm-vfacade" data-src="' . esc_url( $player ) . '" aria-label="' . esc_attr( 'Play ' . strtolower( substr( $alt, 0, 1 ) ) . substr( $alt, 1 ) ) . '">'
+			. '<img src="' . esc_url( $thumb ) . '" alt="' . esc_attr( $alt ) . '" loading="lazy" decoding="async">'
 			. '<span class="mdm-vfacade__play" aria-hidden="true"></span></button>';
 		return preg_replace( '~<iframe\b.*?</iframe>~is', $facade, $content, 1 );
 	},

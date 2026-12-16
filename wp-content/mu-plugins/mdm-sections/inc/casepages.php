@@ -50,6 +50,7 @@ function mdm_case_slug_moves() {
 		'i-started-this-dropshipping-brand-for-a-client-4weeks-ago-this-was'    => 'dropshipping-brand-1500-in-first-4-weeks',
 		'another-success-story-in-the-books-finally-this-brand-ended-with-133k' => 'ecommerce-brand-156000-per-month',
 		'happy-monday-everyone-lets-kick-off-the-week-with-some-serious'        => 'apparel-brand-74200-revenue-4-36x-roas',
+		'meet-riley-after-joining-brandscalinghacks-she-went-from-40k-per'      => 'dtc-brand-40000-in-sales-4-2x-roas',
 	);
 }
 function mdm_case_slug_merges() {

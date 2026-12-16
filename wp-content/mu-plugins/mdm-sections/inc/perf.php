@@ -60,3 +60,44 @@ function mdm_perf_header_video( $html ) {
 }
 add_filter( 'elementor/frontend/the_content', 'mdm_perf_header_video', 60 );
 add_filter( 'the_content', 'mdm_perf_header_video', 9991 );
+
+/* WooCommerce block styles and the PayPal payment-method stylesheet are only needed on shop,
+   product, cart, checkout and account pages. Everywhere else they are two extra render-blocking files. */
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		if ( ! function_exists( 'is_woocommerce' ) ) {
+			return;
+		}
+		if ( is_woocommerce() || is_cart() || is_checkout() || is_account_page() ) {
+			return;
+		}
+		foreach ( array( 'wc-blocks-style', 'ppcp-pwc-payment-method' ) as $h ) {
+			wp_dequeue_style( $h );
+		}
+	},
+	200
+);
+
+/**
+ * Layout shift fix: the hero text fonts (Poppins, Syncopate, Inter) were found late, so the
+ * text swapped fonts after first paint and pushed buttons and sections down (CLS 0.14 to 0.18).
+ * Preload the exact Latin files in <head> so they are ready before the first paint.
+ */
+add_action( 'wp_head', function () {
+	if ( is_admin() ) {
+		return;
+	}
+	$upl   = wp_get_upload_dir();
+	$files = array( 'poppins-e6a077c3.woff2', 'syncopate-9dd64382.woff2', 'syncopate-5ce37ca8.woff2' );
+	foreach ( $files as $f ) {
+		$rel = 'elementor/google-fonts/fonts/' . $f;
+		if ( ! empty( $upl['basedir'] ) && file_exists( trailingslashit( $upl['basedir'] ) . $rel ) ) {
+			echo '<link rel="preload" href="' . esc_url( trailingslashit( $upl['baseurl'] ) . $rel ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
+		}
+	}
+	// Inter (latin, variable) used by the section text; found only inside the page body before.
+	echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
+	echo '<link rel="preload" href="https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>' . "\n";
+	echo '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">' . "\n";
+}, 2 );
