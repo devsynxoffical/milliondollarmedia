@@ -16,7 +16,7 @@ function mdm_seo_meta_map() {
 	return apply_filters(
 		'mdm_seo_meta_map',
 		array(
-			'/'                                        => array( 'Video Ad Agency for Brands and Local Businesses', 'Million Dollar Media is a video ad agency for brands and local businesses: UGC ads, VSLs and AI videos in 24 to 48 hours, with 247 published case studies.' ),
+			'/'                                        => array( 'Million Dollar Media: Video Ads, UGC Ads and VSLs', 'Million Dollar Media is a video ad agency for brands and local businesses: UGC ads, VSLs and AI videos in 24 to 48 hours, with 247 published case studies.' ),
 			'/portfolio/'                              => array( 'Video Ad Examples & Portfolio | Million Dollar Media', 'Watch real video ad examples we produced for HVAC, solar, SaaS, supplements, recruitment and more: hooks, UGC ads, VSLs and short-form ads.' ),
 			'/case-studies/'                           => array( '247 Video Ad Case Studies: Lead Gen & E-commerce Results', 'Real results from client ad accounts: 124 lead generation and 123 e-commerce case studies with cost per lead, ROAS and revenue. Proof, not promises.' ),
 			'/case-studies/lead-generation/'           => array( 'Lead Generation Case Studies: 124 Real Campaigns & CPLs', '124 lead gen campaigns for roofing, MVA, mortgage, MedSpa, coaching and more, with real ad spend, cost per lead and booked calls. Watch the proof videos.' ),
@@ -142,7 +142,7 @@ function mdm_seo_noindex_ids() {
 add_filter(
 	'rank_math/frontend/robots',
 	static function ( $robots ) {
-		if ( is_category() || is_tag() || ( is_singular() && in_array( get_queried_object_id(), mdm_seo_noindex_ids(), true ) ) || ( function_exists( 'is_shop' ) && is_shop() ) ) {
+		if ( is_category() || is_tag() || ( is_singular() && in_array( get_queried_object_id(), mdm_seo_noindex_ids(), true ) ) || ( function_exists( 'is_shop' ) && is_shop() ) || ( function_exists( 'is_product' ) && is_product() ) ) {
 			$robots['index']  = 'noindex';
 			$robots['follow'] = 'follow';
 		}
@@ -468,8 +468,34 @@ add_filter(
 		$services                            = array_slice( array_values( $services ), 0, 4 );
 
 		// Three related articles: same topic first, then the newest.
+		// Topic clusters first, so guides on the same subject link to each other (audit 16 Dec:
+		// several guides had only 3 to 5 internal links pointing at them).
+		$clusters = array(
+			array( 'creative-strategist', 'creative-strategy', 'how-to-write-a-video-ad-script', 'facebook-ad-creatives-mastermind' ),
+			array( 'video-ad-production', 'ugc-ads-vs-studio-ads', 'video-ad-specs', 'how-to-write-a-video-ad-script' ),
+			array( 'ai-video-marketing-strategies-and-tools', 'future-of-ai-in-content-marketing', 'video-production-for-marketing-guide', 'white-label-video-marketing-services' ),
+			array( 'hvac-facebook-ads', 'hvac-video-marketing-los-angeles', 'video-marketing-for-roofing-business', 'video-ad-production' ),
+		);
+		$related = array();
+		foreach ( $clusters as $cl ) {
+			if ( ! in_array( $slug, $cl, true ) ) {
+				continue;
+			}
+			foreach ( $cl as $s ) {
+				if ( $s === $slug || count( $related ) >= 3 ) {
+					continue;
+				}
+				$p = get_page_by_path( $s, OBJECT, 'post' );
+				if ( $p && 'publish' === $p->post_status ) {
+					$related[ $p->ID ] = $p;
+				}
+			}
+		}
+		$related = array_values( $related );
 		$cats    = wp_get_post_categories( $id );
-		$related = get_posts( array( 'numberposts' => 3, 'post__not_in' => array( $id ), 'category__in' => $cats, 'post_status' => 'publish' ) );
+		if ( count( $related ) < 3 ) {
+			$related = array_merge( $related, get_posts( array( 'numberposts' => 3 - count( $related ), 'post__not_in' => array_merge( array( $id ), wp_list_pluck( $related, 'ID' ) ), 'category__in' => $cats, 'post_status' => 'publish' ) ) );
+		}
 		if ( count( $related ) < 3 ) {
 			$related = array_merge( $related, get_posts( array( 'numberposts' => 3 - count( $related ), 'post__not_in' => array_merge( array( $id ), wp_list_pluck( $related, 'ID' ) ), 'post_status' => 'publish' ) ) );
 		}

@@ -136,11 +136,11 @@ add_filter(
 			if ( ! is_array( $node ) ) {
 				continue;
 			}
-			if ( 'Person' === ( $node['@type'] ?? '' ) && false !== strpos( (string) ( $node['name'] ?? '' ), '@' ) ) {
+			if ( 'Person' === ( $node['@type'] ?? '' ) && ( false !== strpos( (string) ( $node['name'] ?? '' ), '@' ) || 'DEVSYNX' === strtoupper( (string) ( $node['name'] ?? '' ) ) ) ) {
 				unset( $data[ $k ] );
 				continue;
 			}
-			if ( isset( $node['author'] ) && is_array( $node['author'] ) && ( is_page() || false !== strpos( (string) ( $node['author']['name'] ?? '' ), '@' ) ) ) {
+			if ( isset( $node['author'] ) && is_array( $node['author'] ) && ( is_page() || is_singular( 'post' ) || false !== strpos( (string) ( $node['author']['name'] ?? '' ), '@' ) ) ) {
 				$data[ $k ]['author'] = $org_ref;
 			}
 		}
@@ -374,3 +374,31 @@ function mdm_fix_old_whatsapp( $html ) {
 }
 add_filter( 'the_content', 'mdm_fix_old_whatsapp', 999 );
 add_filter( 'elementor/frontend/the_content', 'mdm_fix_old_whatsapp', 999 );
+
+/* Breadcrumbs: every trail starts at Home, positions are numbers (Google reads the trail as a hierarchy). */
+add_filter(
+	'rank_math/json_ld',
+	static function ( $data ) {
+		if ( ! is_array( $data ) || is_front_page() ) {
+			return $data;
+		}
+		$home = home_url( '/' );
+		foreach ( $data as $k => $node ) {
+			if ( ! is_array( $node ) || 'BreadcrumbList' !== ( $node['@type'] ?? '' ) || empty( $node['itemListElement'] ) || ! is_array( $node['itemListElement'] ) ) {
+				continue;
+			}
+			$items = array_values( $node['itemListElement'] );
+			$first = $items[0]['item'] ?? '';
+			$first = is_array( $first ) ? ( $first['@id'] ?? '' ) : (string) $first;
+			if ( untrailingslashit( $first ) !== untrailingslashit( $home ) ) {
+				array_unshift( $items, array( '@type' => 'ListItem', 'position' => 1, 'item' => array( '@id' => $home, 'name' => 'Home' ) ) );
+			}
+			foreach ( $items as $i => $it ) {
+				$items[ $i ]['position'] = $i + 1;
+			}
+			$data[ $k ]['itemListElement'] = $items;
+		}
+		return $data;
+	},
+	999
+);

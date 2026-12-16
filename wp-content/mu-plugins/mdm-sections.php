@@ -77,6 +77,9 @@ final class MDM_Sections {
 		$local = '';
 		$upl   = wp_get_upload_dir();
 		foreach ( array( 'syncopate', 'poppins' ) as $family ) {
+			if ( wp_style_is( 'elementor-gf-local-' . $family, 'done' ) ) {
+				continue; // Elementor already loaded this exact file in <head>
+			}
 			$rel = 'elementor/google-fonts/css/' . $family . '.css';
 			if ( ! empty( $upl['basedir'] ) && file_exists( trailingslashit( $upl['basedir'] ) . $rel ) ) {
 				$local .= '<link rel="stylesheet" href="' . esc_url( trailingslashit( $upl['baseurl'] ) . $rel ) . '">';
