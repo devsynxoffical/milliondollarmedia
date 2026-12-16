@@ -373,3 +373,4 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
 - Footer: "Video production in" row linking all 17 US city pages, 4 state pages, /video-production/ and /international/ (footer.php, mdm-sections.css).
 - Plan: reports/MillionDollarMedia_SEO_Plan_for_Leads_Dec-2026.pdf
 - Floating contact buttons on every page (convert.php): Email (vaishali@milliondollarmedia.us), Call (+91 82877 82334) and WhatsApp, always visible bottom right; the Book a free call pill still appears after the first screen. Checked live on iPhone 13 and desktop.
+- Bug fix: /portfolio/ was wider than the screen (1801px on 1440 desktop, 490px on 390 phone) because the tilted marquee band is 150% wide and was not clipped. Clipped in mdm-sections.css; page width now equals screen width on desktop and phone.
