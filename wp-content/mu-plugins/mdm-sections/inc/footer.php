@@ -134,6 +134,30 @@ function mdm_shortcode_footer( $atts ) {
 			</div>
 		</div>
 
+		<?php
+		// Areas we serve (16 Dec 2026): every US city and state page linked from every page, so new location pages are found and crawled.
+		$areas = array();
+		if ( function_exists( 'mdm_us_cities' ) ) {
+			$cl = array( array( 'Los Angeles, CA', '/video-production/los-angeles-ca/' ) );
+			foreach ( mdm_us_cities() as $c ) {
+				$cl[] = array( $c['name'] . ', ' . $c['st'], '/video-production/' . $c['slug'] . '/' );
+			}
+			usort( $cl, static function ( $a, $b ) { return strcmp( $a[0], $b[0] ); } );
+			$areas = $cl;
+		}
+		if ( $areas ) :
+			?>
+			<nav class="mdm-ft__areas" aria-label="Areas we serve">
+				<span class="mdm-ft__areas-h">Video production in:</span>
+				<?php foreach ( $areas as $a ) : ?><a href="<?php echo esc_url( home_url( $a[1] ) ); ?>"><?php echo esc_html( $a[0] ); ?></a><?php endforeach; ?>
+				<?php if ( function_exists( 'mdm_us_states' ) ) : ?>
+					<?php foreach ( mdm_us_states() as $sk => $s ) : ?><a href="<?php echo esc_url( home_url( '/video-production/' . $sk . '/' ) ); ?>"><?php echo esc_html( $s['name'] ); ?></a><?php endforeach; ?>
+				<?php endif; ?>
+				<a href="<?php echo esc_url( home_url( '/video-production/' ) ); ?>">All US locations</a>
+				<a href="<?php echo esc_url( home_url( '/international/' ) ); ?>">International</a>
+			</nav>
+		<?php endif; ?>
+
 		<div class="mdm-ft__bottom">
 			<span>© <?php echo esc_html( gmdate( 'Y' ) ); ?> Million Dollar Media</span>
 			<span>All rights reserved.</span>

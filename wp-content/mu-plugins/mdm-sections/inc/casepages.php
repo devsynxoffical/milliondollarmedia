@@ -538,7 +538,7 @@ function mdm_case_page_html( $item ) {
 			<div class="mdm-casepage__in mdm-casepage__grid">
 				<div class="mdm-casepage__media">
 					<?php if ( ! empty( $item['video'] ) ) : ?>
-						<video controls playsinline preload="metadata" poster="<?php echo esc_url( $item['image'] ); ?>" src="<?php echo esc_url( $item['video'] ); ?>"></video>
+						<video controls playsinline preload="none" poster="<?php echo esc_url( $item['image'] ); ?>" src="<?php echo esc_url( $item['video'] ); ?>"></video>
 						<p class="mdm-casepage__cap">Proof video: the client’s results, recorded from the ad account or dashboard.</p>
 					<?php else : ?>
 						<img src="<?php echo esc_url( $item['image'] ); ?>" alt="<?php echo esc_attr( $item['niche'] . ' case study results: ' . mdm_case_display_title( $item ) ); ?>" loading="eager" decoding="async">
@@ -566,6 +566,17 @@ function mdm_case_page_html( $item ) {
 				</article>
 			</div>
 		</section>
+
+		<?php
+		// Lead form (16 Dec 2026): case pages are most of the site's pages and had only a booking link.
+		if ( function_exists( 'mdm_leadform_html' ) ) {
+			echo mdm_leadform_html( // phpcs:ignore WordPress.Security.EscapeOutput
+				'case-study-' . $item['cat'],
+				'Want results like this for your business?',
+				'Tell us about your business and we will send a short plan: the hooks, video formats and offers we would test first, based on campaigns like this one.'
+			);
+		}
+		?>
 
 		<?php if ( $related ) : ?>
 			<section class="mdm-casepage__more">
