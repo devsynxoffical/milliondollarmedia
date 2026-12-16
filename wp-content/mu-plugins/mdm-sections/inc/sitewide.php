@@ -258,6 +258,19 @@ add_filter(
 	2
 );
 
+// Same size in CSS from the first paint, so the script below only fine-tunes it (it ran late,
+// after load, and pushed everything down about 130px: CLS 0.11 on phones, audit 16 Dec).
+add_action(
+	'wp_head',
+	static function () {
+		if ( ! is_front_page() || is_admin() ) {
+			return;
+		}
+		echo '<style id="mdm-hero-fit">@media (max-width:767px){.elementor-element-bbeb47a{min-height:max(380px,calc(100vh - 258px));min-height:max(380px,calc(100svh - 258px))}}</style>' . "\n";
+	},
+	3
+);
+
 // Phones, homepage: size the hero so header + hero + client cards fill exactly the first screen.
 add_action(
 	'wp_footer',
