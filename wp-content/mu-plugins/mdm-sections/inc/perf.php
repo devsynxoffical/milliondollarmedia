@@ -101,3 +101,36 @@ add_action( 'wp_head', function () {
 	echo '<link rel="preload" href="https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>' . "\n";
 	echo '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">' . "\n";
 }, 2 );
+
+// Woo blocks and PayPal styles are added late (printed in the footer), so dequeue them again there.
+add_action(
+	'wp_footer',
+	static function () {
+		if ( ! function_exists( 'is_woocommerce' ) || is_woocommerce() || is_cart() || is_checkout() || is_account_page() ) {
+			return;
+		}
+		foreach ( array( 'wc-blocks-style', 'ppcp-pwc-payment-method' ) as $h ) {
+			wp_dequeue_style( $h );
+		}
+	},
+	1
+);
+
+// Portfolio grid (Elementor HTML): 133 thumbnails shared one alt text. Number them.
+add_filter(
+	'elementor/frontend/the_content',
+	static function ( $html ) {
+		if ( ! is_page( 'portfolio' ) || false === strpos( $html, 'alt="Video ad example"' ) ) {
+			return $html;
+		}
+		$n = 0;
+		return preg_replace_callback(
+			'/alt="Video ad example"/',
+			static function () use ( &$n ) {
+				++$n;
+				return 'alt="Video ad example ' . $n . ' by Million Dollar Media"';
+			},
+			$html
+		);
+	}
+);
