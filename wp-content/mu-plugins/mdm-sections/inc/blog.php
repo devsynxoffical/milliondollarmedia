@@ -70,6 +70,9 @@ add_action(
 			echo '<p class="mdm-post-lead">' . esc_html( $lead ) . '</p>';
 		}
 		$author = get_the_author_meta( 'display_name', (int) get_post_field( 'post_author', $id ) );
+		if ( ! $author || 'DEVSYNX' === $author || false !== strpos( $author, '@' ) ) {
+			$author = 'Million Dollar Media Team'; // account name, not a person: show the team instead
+		}
 		echo '<div class="mdm-post-byline"><span class="mdm-post-byline__avatar" aria-hidden="true">' . esc_html( mb_substr( $author ? $author : 'M', 0, 1 ) ) . '</span>'
 			. '<span><b>' . esc_html( $author ? $author : 'Million Dollar Media' ) . '</b><small>Million Dollar Media · Published ' . esc_html( get_the_date( 'F j, Y', $id ) ) . '</small></span></div>';
 	}

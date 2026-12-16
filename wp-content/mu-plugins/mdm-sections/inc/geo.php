@@ -293,6 +293,9 @@ add_filter(
 			return $content;
 		}
 		$author = get_the_author_meta( 'display_name', (int) get_post_field( 'post_author', get_the_ID() ) );
+		if ( 'DEVSYNX' === $author || false !== strpos( (string) $author, '@' ) ) {
+			$author = 'the Million Dollar Media Team';
+		}
 		$box    = '<aside class="mdm-publisher"><div class="mdm-publisher__logo" aria-hidden="true">MDM</div><div>'
 			. '<p class="mdm-publisher__label">About the publisher</p>'
 			. '<p class="mdm-publisher__text">' . ( $author ? 'Written by <b>' . esc_html( $author ) . '</b> for ' : 'Published by ' ) . '<b>Million Dollar Media</b>, a done-for-you video ad agency founded in 2019. Our team scripts, produces and runs video ads for lead generation businesses and e-commerce brands, and every result we mention comes from one of our <a href="' . esc_url( home_url( '/case-studies/' ) ) . '">247 published case studies</a>.</p>'
