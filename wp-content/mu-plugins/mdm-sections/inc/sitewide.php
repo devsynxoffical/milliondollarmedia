@@ -275,7 +275,9 @@ add_action(
 add_action(
 	'wp_footer',
 	static function () {
-		if ( ! is_front_page() || is_admin() ) {
+		// Retired 16 Dec: the CSS in <head> (mdm-hero-fit) now sizes the hero; this script ran
+		// late and moved the page. Re-enable with add_filter( 'mdm_hero_fit_js', '__return_true' ).
+		if ( ! is_front_page() || is_admin() || ! apply_filters( 'mdm_hero_fit_js', false ) ) {
 			return;
 		}
 		?>
