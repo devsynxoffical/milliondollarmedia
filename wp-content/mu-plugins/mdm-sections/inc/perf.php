@@ -37,3 +37,26 @@ add_action(
 	},
 	100
 );
+
+/**
+ * Home header background video (16 Dec 2026): the 9.3 MB 720p file started downloading on phones as soon as the page loaded.
+ * - every device gets a 960px re-encode of the same video (4.6 MB, faststart);
+ * - phones show the container's existing background image instead of the video (Elementor "play on mobile" off).
+ */
+function mdm_perf_header_video( $html ) {
+	if ( ! is_string( $html ) || false === strpos( $html, 'million_dollar_header_video_720p_v2.mp4' ) ) {
+		return $html;
+	}
+	$html = str_replace(
+		array( 'uploads\/2026\/11\/million_dollar_header_video_720p_v2.mp4', 'uploads/2026/11/million_dollar_header_video_720p_v2.mp4' ),
+		array( 'uploads\/2026\/12\/million-dollar-header-video-540p.mp4', 'uploads/2026/12/million-dollar-header-video-540p.mp4' ),
+		$html
+	);
+	return str_replace(
+		array( '&quot;background_play_on_mobile&quot;:&quot;yes&quot;', '"background_play_on_mobile":"yes"' ),
+		array( '&quot;background_play_on_mobile&quot;:&quot;&quot;', '"background_play_on_mobile":""' ),
+		$html
+	);
+}
+add_filter( 'elementor/frontend/the_content', 'mdm_perf_header_video', 60 );
+add_filter( 'the_content', 'mdm_perf_header_video', 9991 );

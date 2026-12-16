@@ -275,6 +275,9 @@ add_filter(
 		if ( is_front_page() ) {
 			return $content . mdm_leadform_html( 'home' );
 		}
+		if ( is_page( array( 'case-studies', 'lead-generation', 'ecommerce' ) ) && false !== strpos( (string) wp_parse_url( (string) get_permalink(), PHP_URL_PATH ), '/case-studies/' ) ) {
+			return $content . mdm_leadform_html( 'case-hub', 'Want results like these for your business?', 'Tell us about your business and we will send a short plan: the hooks, video formats and offers we would test first, based on the case studies closest to yours.' );
+		}
 		if ( is_page( 'portfolio' ) ) {
 			return $content . mdm_leadform_html( 'portfolio', 'Want video ads like these?', 'Tell us about your business and we will send a short plan with the video formats and hooks we would test first.' );
 		}
