@@ -3529,3 +3529,6 @@ html .mdm-homeguides .mdm-services__guides { margin: 0 auto; }
 .mdm-ft__areas-h{font-weight:600;opacity:.85;margin-right:2px}
 .mdm-ft__areas a{color:inherit;opacity:.7;text-decoration:none}
 .mdm-ft__areas a:hover{opacity:1;text-decoration:underline}
+/* Portfolio marquee: the tilted red band is 150% wide; clip it so the page never scrolls sideways */
+.okm-marquee{overflow:hidden;overflow-x:clip;overflow-y:visible}
+.elementor-widget-html:has(.okm-marquee){max-width:100%;overflow-x:clip}
