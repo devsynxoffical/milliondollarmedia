@@ -3525,7 +3525,7 @@ html .mdm-homeguides { background: #f7f7f5; margin: 0; padding: 40px 16px 8px; d
 html .mdm-homeguides .mdm-services__guides { margin: 0 auto; }
 
 /* Footer: areas we serve (16 Dec 2026) */
-.mdm-ft__areas{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:28px 0 0;padding:18px 0 0;border-top:1px solid rgba(255,255,255,.12);font-size:13px;line-height:1.5}
+.mdm-ft__areas{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:0;padding:18px clamp(18px,2.8vw,56px);border-top:1px solid var(--mdm-line,#e5e5e5);font-size:13px;line-height:1.5}
 .mdm-ft__areas-h{font-weight:600;opacity:.85;margin-right:2px}
 .mdm-ft__areas a{color:inherit;opacity:.7;text-decoration:none}
 .mdm-ft__areas a:hover{opacity:1;text-decoration:underline}
