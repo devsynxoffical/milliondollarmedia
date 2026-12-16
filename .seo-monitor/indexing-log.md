@@ -66,3 +66,6 @@ Note: on a 429 stop the batch at the first rejection; every request counts towar
 
 ## 2026-12-15
 - IndexNow (200 accepted), 15 URLs: /video-ad-metrics/, /holiday-video-ads/, /how-long-should-a-video-ad-be/, /ad-creative-fatigue/, /how-to-test-video-ad-creatives/, /creative-strategy/, /creative-strategist/, /tv-commercial-vs-social-video-ads/, /product-video-ads/, /how-much-do-video-ads-cost/, /blogs/, /llms.txt and 3 case studies with corrected descriptions. All 5 new posts in post-sitemap.xml and llms.txt. No Indexing API.
+
+## 2026-12-16
+- IndexNow (200 accepted), 181 URLs: all case study pages and hubs, home, US location pages (new lead forms and footer links). No Indexing API.

@@ -365,3 +365,10 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
 - Fix: case study meta descriptions capped at 155 characters (casepages.php mdm_case_seo_desc); 3 pages were 156 to 158.
 - Site check: 269 sitemap URLs all 200, 1 H1 each, 0 duplicate titles or descriptions, 0 noindex, 0 invalid JSON-LD, 0 images without alt. All 25 link targets in the new guides return 200.
 - IndexNow: 15 URLs (200).
+
+## 2026-12-16 Lead capture, mobile speed and location links
+- Lead form (2-step free plan form, source case-study-<cat>) added after the story section on all 246 case study pages (casepages.php) and on the 3 case study hubs (leads.php, source case-hub). Tested on iPhone 13 emulation: API 200, thank-you shown (honeypot filled, no lead saved).
+- Home header video: re-encoded 9.3 MB 720p to 4.6 MB 960px (media 5100) and switched off on phones, which now show the existing background image (perf.php mdm_perf_header_video). Lab mobile FCP 9.1 to 7.3 s, LCP 11.3 to 9.3 s.
+- Case study proof videos: preload none (was metadata). Case page mobile weight 4.2 MB to 0.56 MB.
+- Footer: "Video production in" row linking all 17 US city pages, 4 state pages, /video-production/ and /international/ (footer.php, mdm-sections.css).
+- Plan: reports/MillionDollarMedia_SEO_Plan_for_Leads_Dec-2026.pdf
