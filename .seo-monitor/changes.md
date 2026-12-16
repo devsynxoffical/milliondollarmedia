@@ -374,3 +374,15 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
 - Plan: reports/MillionDollarMedia_SEO_Plan_for_Leads_Dec-2026.pdf
 - Floating contact buttons on every page (convert.php): Email (vaishali@milliondollarmedia.us), Call (+91 82877 82334) and WhatsApp, always visible bottom right; the Book a free call pill still appears after the first screen. Checked live on iPhone 13 and desktop.
 - Bug fix: /portfolio/ was wider than the screen (1801px on 1440 desktop, 490px on 390 phone) because the tilted marquee band is 150% wide and was not clipped. Clipped in mdm-sections.css; page width now equals screen width on desktop and phone.
+
+## 2026-12-16 Full SEO audit and fixes (owner: "fix all")
+- Audit: 275 sitemap URLs crawled as Googlebot, Search Console 28 days and 3 months, URL Inspection on 20 key URLs, lab mobile speed and CLS sources, duplication, internal links, schema, images. Report: reports/MillionDollarMedia_SEO_Audit_Dec-2026.pdf, tracker reports/MillionDollarMedia_SEO_Audit_Issues_Dec-2026.csv.
+- Home title: "Million Dollar Media: Video Ads, UGC Ads and VSLs" (was the same "Video Ad Agency" target as /video-ad-agency/; seo.php).
+- 12 WooCommerce product pages: noindex (thin, no description, not in the sitemap; seo.php).
+- Schema: Person "DEVSYNX" removed, Organization is author on pages and posts (geo.php). Visible byline and publisher box now say Million Dollar Media Team (blog.php, geo.php). Breadcrumbs start at Home (geo.php).
+- Case slug with another company's name 301 to /case-study/dtc-brand-40000-in-sales-4-2x-roas/ (casepages.php).
+- Speed: duplicate Syncopate and Poppins stylesheet skipped (mdm-sections.php); WooCommerce blocks and PayPal CSS removed from non-shop pages (perf.php, head and footer); hero fonts preloaded in head (perf.php).
+- CLS (lab, Pixel 7): /video-ad-agency/ 0.184 to 0.000 (font preload); home 0.136 to 0.007 (hero phone height set in CSS, late resize script retired; sitewide.php).
+- Alt text: 133 portfolio thumbnails numbered (perf.php filter on Elementor content), reel facades numbered (reels.php).
+- Internal links: topic clusters in Related articles for 13 guides with 3 to 5 inlinks (seo.php); /commercial-video-production/ links to /video-ad-production/ and /ctv-ads/ (fixplan-1209.php).
+- IndexNow: 17 URLs (200).
