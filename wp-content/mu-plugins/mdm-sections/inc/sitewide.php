@@ -266,7 +266,7 @@ add_action(
 		if ( ! is_front_page() || is_admin() ) {
 			return;
 		}
-		echo '<style id="mdm-hero-fit">@media (max-width:767px){.elementor-element-bbeb47a{min-height:max(380px,calc(100vh - 258px));min-height:max(380px,calc(100svh - 258px))}}</style>' . "\n";
+		echo '<style id="mdm-hero-fit">@media (max-width:767px){.elementor-6 .elementor-element.elementor-element-bbeb47a.e-con{--min-height:max(380px,calc(100vh - 258px));--min-height:max(380px,calc(100svh - 258px))}}</style>' . "\n";
 	},
 	3
 );
