@@ -222,7 +222,7 @@ add_shortcode(
 						<li><b>Email:</b> <a href="mailto:vaishali@milliondollarmedia.us">vaishali@milliondollarmedia.us</a></li>
 						<li><b>WhatsApp:</b> <a href="https://wa.me/918287782334">+91 82877 82334</a></li>
 						<li><b>Follow us:</b> <a href="https://www.youtube.com/@milliondollarmediaofficial">YouTube</a>, <a href="https://www.instagram.com/milliondollarmediaofficial/">Instagram</a>, <a href="https://www.facebook.com/profile.php?id=61583427835259">Facebook</a>, <a href="https://www.linkedin.com/company/milliondollarmedia">LinkedIn</a> and our <a href="https://www.facebook.com/groups/milliondollarmedia">Facebook community</a></li>
-						<li><b>Business address:</b> 30 N Gould St # 58138, Sheridan, WY 82801, USA</li>
+						<li><b>Business address:</b> 30 N Gould St # 58138, Sheridan, WY 82801, USA</li><?php if ( function_exists( 'mdm_parent_org_line' ) ) : ?><li><b>Parent company:</b> <?php echo mdm_parent_org_line(); // phpcs:ignore ?></li><?php endif; ?>
 						<li><b>Company:</b> Million Dollar Media (Vaishali Media Productions LLC)</li>
 					</ul>
 					<h2 class="mdm-ugc__h2">Before you contact us</h2>

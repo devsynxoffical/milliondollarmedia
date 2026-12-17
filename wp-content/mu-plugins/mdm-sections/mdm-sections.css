@@ -3532,3 +3532,4 @@ html .mdm-homeguides .mdm-services__guides { margin: 0 auto; }
 /* Portfolio marquee: the tilted red band is 150% wide; clip it so the page never scrolls sideways */
 .okm-marquee{overflow:hidden;overflow-x:clip;overflow-y:visible}
 .elementor-widget-html:has(.okm-marquee){max-width:100%;overflow-x:clip}
+html .mdm-ft__parent a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
