@@ -75,3 +75,4 @@ Note: on a 429 stop the batch at the first rejection; every request counts towar
 
 | 2026-12-17 | IndexNow | 17 URLs: 5 international country pages, 10 merged city URLs (301), /international/, page sitemap | 200 |
 | 2026-12-17 | IndexNow | 10 URLs: home, video ad production, CTV ads, commercial, video marketing agency, LA, UGC ad agency, ad creative agency, social media video production, our story | 200 |
+| 2026-12-17 | IndexNow | /what-is-a-vsl/, /ctv-ads/, /video-ad-production/ (content upgrades) | 200 |

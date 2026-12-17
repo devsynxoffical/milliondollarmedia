@@ -411,3 +411,11 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
 - Footer column now lists Video Ad Production, UGC Ad Agency and CTV Ads (footer.php): about 270 new links each.
 - Related links from 7 service landings (LA, commercial, video marketing agency, UGC ad agency, ad creative agency, social media video production, CTV) to /video-ad-production/, /ctv-ads/ and /commercial-video-production/ (linkboost-1217.php). Verified live on 6 pages.
 - IndexNow: 10 URLs (200).
+
+## 2026-12-17 Content upgrades, stage 2 (owner: "Start content upgrades")
+- Target: the 3 pages closest to page 1 in Search Console (17 Nov to 14 Dec). Backlinks are handled by the owner's backlink team (owner, 17 Dec), not in this plan.
+- /what-is-a-vsl/ ("vsl" pos 12.5, "vsl price" 14.5, "vsl cost" 17.6, "vsl meaning" 38): new H3 "VSL script example: the template filled in" (60 second timed script for a made-up example offer, labeled as such), new H2 "Other meanings of VSL" before the FAQ.
+- /ctv-ads/ ("ctv ad production" 9.8, "connected tv ads" 10.8, "connected tv ad specs" 13, "ctv advertising cost" 52): new H2 "CTV ad specs: what to deliver" (table, platform spec sheet is the final word) and H2 "How much do CTV ads cost?" (media vs creative; no media rates published, CTV versions quoted on a call, as the existing FAQ says). 2 new FAQs (visible and in FAQ schema).
+- /video-ad-production/ ("video ad production" 14, "ad production" 9.8): new H2s "What you get with every video ad we produce", "What to send us: a video ad production brief", "Video ad production vs. commercial video production" (links to commercial and CTV).
+- File: inc/content-1217.php. Only facts already published on the site (prices, sizes, captions, revisions, 24 to 48 hours).
+- Checks: sections live, 1 H1 per page, no horizontal overflow on iPhone 13, 0 dashes. IndexNow 3 URLs (200).
