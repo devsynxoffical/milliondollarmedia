@@ -386,3 +386,9 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
 - Alt text: 133 portfolio thumbnails numbered (perf.php filter on Elementor content), reel facades numbered (reels.php).
 - Internal links: topic clusters in Related articles for 13 guides with 3 to 5 inlinks (seo.php); /commercial-video-production/ links to /video-ad-production/ and /ctv-ads/ (fixplan-1209.php).
 - IndexNow: 17 URLs (200).
+
+## 2026-12-17 Case page cleanup (audit C3, owner: "Start case cleanup")
+- Rule (casepages.php mdm_case_indexable + data/case-index.json): a case page is indexable only if it has 80+ words, is on-topic (no coaching sessions, masterminds, bootcamps, product-hunting or opinion posts), has at least 12% unique text (6-word shingles vs other case pages), and every number in its headline figures appears in its source caption.
+- Result: 84 indexable (was 171). 87 noindex, follow, still live and linked from the hubs; case sitemap lists only the 84, now with lastmod. Related-case links point only to indexable cases.
+- Found: 112 of 123 e-commerce cases show r/x badge figures (e.g. "4.2x ROAS" on 46) that are not in their captions. Not changed on the page; kept out of the index; flagged to owner (audit C5).
+- IndexNow: 86 dropped URLs + case sitemap (200).

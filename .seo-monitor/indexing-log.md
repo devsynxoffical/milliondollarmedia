@@ -70,3 +70,4 @@ Note: on a 429 stop the batch at the first rejection; every request counts towar
 ## 2026-12-16
 - IndexNow (200 accepted), 181 URLs: all case study pages and hubs, home, US location pages (new lead forms and footer links). No Indexing API.
 - 2026-12-16: IndexNow 17 URLs (home, new case slug, old slug, commercial, portfolio, video-ad-agency, 11 guides): 200
+- 2026-12-17: IndexNow 86 noindexed case URLs + /case-study-sitemap.xml: 200
