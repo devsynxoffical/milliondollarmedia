@@ -112,8 +112,46 @@ function mdm_case_words( $item ) {
 	return str_word_count( mdm_case_clean( $item['desc'] ) );
 }
 
+/** Every number in the headline figures also appears in the source caption. */
+function mdm_case_figures_supported( $item ) {
+	$cap = str_replace( ',', '', (string) $item['desc'] . ' ' . (string) $item['headline'] );
+	foreach ( mdm_case_metrics( $item ) as $m ) {
+		preg_match_all( '/\d[\d.]*/', str_replace( ',', '', $m ), $nums );
+		foreach ( $nums[0] as $n ) {
+			if ( false === strpos( $cap, rtrim( $n, '.' ) ) ) {
+				return false;
+			}
+		}
+	}
+	return true;
+}
+
+/** Slugs allowed in Google (data/case-index.json, 17 Dec 2026 cleanup), or null when the file is missing. */
+function mdm_case_index_list() {
+	static $list = false;
+	if ( false === $list ) {
+		$f    = dirname( __DIR__ ) . '/data/case-index.json';
+		$d    = file_exists( $f ) ? json_decode( (string) file_get_contents( $f ), true ) : null; // phpcs:ignore
+		$list = ( is_array( $d ) && ! empty( $d['slugs'] ) ) ? array_flip( $d['slugs'] ) : null;
+	}
+	return $list;
+}
+
+/**
+ * Case pages in Google: 80+ words, figures backed by the caption, and on the shortlist
+ * (on-topic, at least 12% unique text). The rest stay live for visitors as noindex, follow.
+ */
 function mdm_case_indexable( $item ) {
-	return mdm_case_words( $item ) >= 80;
+	if ( mdm_case_words( $item ) < 80 || ! mdm_case_figures_supported( $item ) ) {
+		return false;
+	}
+	$list = mdm_case_index_list();
+	if ( null === $list ) {
+		return true;
+	}
+	$reg  = mdm_case_registry();
+	$slug = isset( $reg['by_key'][ mdm_case_key( $item ) ] ) ? $reg['by_key'][ mdm_case_key( $item ) ] : '';
+	return isset( $list[ $slug ] );
 }
 
 /** The case being viewed, or null. */
@@ -834,7 +872,7 @@ add_action(
 			if ( ! mdm_case_indexable( $item ) ) {
 				continue;
 			}
-			$x .= '<url><loc>' . esc_url( home_url( '/case-study/' . $slug . '/' ) ) . '</loc><image:image><image:loc>' . esc_url( $item['image'] ) . '</image:loc></image:image></url>' . "\n";
+			$x .= '<url><loc>' . esc_url( home_url( '/case-study/' . $slug . '/' ) ) . '</loc><lastmod>' . gmdate( 'Y-m-d', (int) max( filemtime( dirname( __DIR__ ) . '/data/case-index.json' ), filemtime( dirname( __DIR__ ) . '/data/leadgen.json' ) ) ) . '</lastmod><image:image><image:loc>' . esc_url( $item['image'] ) . '</image:loc></image:image></url>' . "\n";
 		}
 		$x .= '</urlset>';
 		status_header( 200 );
