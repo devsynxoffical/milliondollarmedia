@@ -419,3 +419,9 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
 - /video-ad-production/ ("video ad production" 14, "ad production" 9.8): new H2s "What you get with every video ad we produce", "What to send us: a video ad production brief", "Video ad production vs. commercial video production" (links to commercial and CTV).
 - File: inc/content-1217.php. Only facts already published on the site (prices, sizes, captions, revisions, 24 to 48 hours).
 - Checks: sections live, 1 H1 per page, no horizontal overflow on iPhone 13, 0 dashes. IndexNow 3 URLs (200).
+
+## 2026-12-17 Parent company and Google Business Profile (owner request)
+- Owner: MDM is owned by VMPL (Vaishali Media Productions LLC, Rajouri Garden, New Delhi); the Google Business Profile https://share.google/mzNtE3dN27B7hNJGo is VMPL's and will be used on several VMPL sites.
+- Schema (inc/parent-org.php): new Organization node #vmpl (name, alternateName VMPL, address Rajouri Garden, New Delhi, IN, sameAs = GBP link, subOrganization = MDM). MDM MarketingAgency node gets parentOrganization #vmpl. MDM's own sameAs and Wyoming address unchanged. Verified on home, contact, service, guide and case pages.
+- Visible: footer line under the address on every page, and a "Parent company" line on /contact/ (footer.php, agent.php, mdm-sections.css). Checked on iPhone 13, no overflow.
+- Pending: the share.google short link could not be expanded from this environment; swap in the full Google Maps link (with cid) when the owner sends it.
