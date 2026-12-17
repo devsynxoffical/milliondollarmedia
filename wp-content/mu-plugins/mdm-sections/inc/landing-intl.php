@@ -149,11 +149,11 @@ add_filter(
 			'vsub'     => 'Examples from our portfolio across industries.',
 			'cards_h'  => 'Countries we serve',
 			'cards'    => array(
-				array( 'United Kingdom', 'Video ads for UK brands, with pages for London and Manchester.', '/video-ad-agency/uk/', 'Video ad agency UK' ),
-				array( 'Australia', 'Video ads for Australian brands, with pages for Sydney and Melbourne.', '/video-ad-agency/australia/', 'Video ad agency Australia' ),
-				array( 'Canada', 'Video ads for Canadian brands, with pages for Toronto and Vancouver.', '/video-ad-agency/canada/', 'Video ad agency Canada' ),
-				array( 'Germany', 'Video ads for German brands, with pages for Berlin and Munich.', '/video-ad-agency/germany/', 'Video ad agency Germany' ),
-				array( 'United Arab Emirates', 'Video ads for UAE brands, with pages for Dubai and Abu Dhabi.', '/video-ad-agency/uae/', 'Video ad agency UAE' ),
+				array( 'United Kingdom', 'Video ads for UK brands, including London and Manchester.', '/video-ad-agency/uk/', 'Video ad agency UK' ),
+				array( 'Australia', 'Video ads for Australian brands, including Sydney and Melbourne.', '/video-ad-agency/australia/', 'Video ad agency Australia' ),
+				array( 'Canada', 'Video ads for Canadian brands, including Toronto and Vancouver.', '/video-ad-agency/canada/', 'Video ad agency Canada' ),
+				array( 'Germany', 'Video ads for German brands, including Berlin and Munich.', '/video-ad-agency/germany/', 'Video ad agency Germany' ),
+				array( 'United Arab Emirates', 'Video ads for UAE brands, including Dubai and Abu Dhabi.', '/video-ad-agency/uae/', 'Video ad agency UAE' ),
 				array( 'United States', 'Our home market and most of our 247 case studies.', '/video-ad-agency/', 'Video ad agency' ),
 			),
 			'body'     => array(
