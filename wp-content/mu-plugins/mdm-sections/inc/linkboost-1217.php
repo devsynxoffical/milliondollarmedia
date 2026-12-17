@@ -19,10 +19,11 @@ add_filter(
 		$add = array(
 			'los-angeles-ca'                => array( array( '/video-ad-production/', 'Video ad production' ), array( '/commercial-video-production/', 'Commercial video production' ) ),
 			'commercial-video-production'   => array( array( '/video-ad-production/', 'Video ad production' ), array( '/ctv-ads/', 'CTV ads' ) ),
-			'video-marketing-agency'        => array( array( '/video-ad-production/', 'Video ad production' ), array( '/ctv-ads/', 'CTV ads' ) ),
-			'ugc-ad-agency'                 => array( array( '/video-ad-production/', 'Video ad production' ) ),
-			'ad-creative-agency'            => array( array( '/video-ad-production/', 'Video ad production' ), array( '/ctv-ads/', 'CTV ads' ) ),
-			'social-media-video-production' => array( array( '/video-ad-production/', 'Video ad production' ) ),
+			'video-marketing-agency'        => array( array( '/video-ad-production/', 'Video ad production' ), array( '/ctv-ads/', 'CTV ads' ), array( '/content-creation-agency/', 'Content creation agency' ), array( '/social-media-video-production/', 'Social media video production' ) ),
+			'ugc-ad-agency'                 => array( array( '/video-ad-production/', 'Video ad production' ), array( '/social-media-video-production/', 'Social media video production' ), array( '/content-creation-agency/', 'Content creation agency' ) ),
+			'ad-creative-agency'            => array( array( '/video-ad-production/', 'Video ad production' ), array( '/ctv-ads/', 'CTV ads' ), array( '/content-creation-agency/', 'Content creation agency' ) ),
+			'social-media-video-production' => array( array( '/video-ad-production/', 'Video ad production' ), array( '/content-creation-agency/', 'Content creation agency' ) ),
+			'content-creation-agency'       => array( array( '/social-media-video-production/', 'Social media video production' ), array( '/video-ad-production/', 'Video ad production' ) ),
 			'ctv-ads'                       => array( array( '/video-ad-production/', 'Video ad production' ), array( '/commercial-video-production/', 'Commercial video production' ) ),
 		);
 		foreach ( $add as $slug => $links ) {
@@ -44,4 +45,43 @@ add_filter(
 		return $pages;
 	},
 	60
+);
+
+/*
+ * Breadcrumb fix (17 Dec 2026). URL Inspection reported every breadcrumb as "Unnamed item": the
+ * ListItems carried their name only inside "item" and positions were strings. Runs last, after
+ * Rank Math adds its trail, so each ListItem gets a top-level name, an item URL and an integer position.
+ */
+add_filter(
+	'rank_math/json_ld',
+	static function ( $data ) {
+		if ( ! is_array( $data ) ) {
+			return $data;
+		}
+		foreach ( $data as $k => $node ) {
+			if ( ! is_array( $node ) || 'BreadcrumbList' !== ( $node['@type'] ?? '' ) || empty( $node['itemListElement'] ) || ! is_array( $node['itemListElement'] ) ) {
+				continue;
+			}
+			$items = array_values( $node['itemListElement'] );
+			foreach ( $items as $i => $it ) {
+				if ( ! is_array( $it ) ) {
+					continue;
+				}
+				$item = $it['item'] ?? '';
+				$name = $it['name'] ?? ( is_array( $item ) ? ( $item['name'] ?? '' ) : '' );
+				$url  = is_array( $item ) ? ( $item['@id'] ?? ( $item['url'] ?? '' ) ) : (string) $item;
+				$new  = array( '@type' => 'ListItem', 'position' => $i + 1 );
+				if ( '' !== $name ) {
+					$new['name'] = wp_strip_all_tags( (string) $name );
+				}
+				if ( '' !== $url ) {
+					$new['item'] = $url;
+				}
+				$items[ $i ] = $new;
+			}
+			$data[ $k ]['itemListElement'] = $items;
+		}
+		return $data;
+	},
+	PHP_INT_MAX
 );

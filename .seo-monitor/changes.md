@@ -399,3 +399,15 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
 - casepages.php: figure check reads shorthand ($148K = 148000, $1.6M, 2.3 Million).
 - 5 case URLs carried old figures; renamed with one-hop 301s (mdm_case_slug_retired): dtc-brand-94500-in-21-days to ecom-and-lead-gen-video-ads-case-study; dropshipping-brand-1500-in-first-4-weeks to dropshipping-brand-1500-per-day-after-4-weeks; ecommerce-brand-156000-per-month to ecommerce-brand-133000-in-one-month; apparel-brand-74200-revenue-4-36x-roas to apparel-brand-43970-in-one-day-4-36x-roas; dtc-brand-40000-in-sales-4-2x-roas to dtc-brand-237000-per-month.
 - Indexable case pages: 94 (10 e-commerce cases now pass the figure check and the shortlist). IndexNow: case sitemap URLs, renamed and retired URLs, hubs (200).
+
+## 2026-12-17 International city pages merged (audit H8, owner: "merge the international city pages")
+- 10 city pages (London, Manchester, Sydney, Melbourne, Toronto, Vancouver, Berlin, Munich, Dubai, Abu Dhabi) merged into their 5 country pages (intl-merge.php). Each country page has a "Video ads in {City}" section per city with an anchor (#london etc.), the city's facts and body sections as H3s, and up to 2 city-specific FAQs.
+- City URLs: one-hop 301 to country page #city (verified, 10 of 10). Removed from the page sitemap (verified). Country titles name the cities, e.g. "Video Ad Agency UK: London, Manchester and UK-Wide". Service schema areaServed lists the Country and its Cities (verified on UK).
+- In-page city links on country pages now point to the anchors (landing-intl.php). /international/ hub text: "including X and Y".
+- IndexNow: 5 country, 10 city, /international/, page sitemap (200).
+
+## 2026-12-17 Internal links to under-linked money pages (Search Console driven)
+- Data: /video-ad-production/ 209 impressions, position 14 to 20 for "video ad production", but only 10 internal links; /ctv-ads/ 221 impressions, position 10 to 25, only 5 internal links. The Los Angeles page (linked sitewide) ranked 50 to 77 for the same generic queries.
+- Footer column now lists Video Ad Production, UGC Ad Agency and CTV Ads (footer.php): about 270 new links each.
+- Related links from 7 service landings (LA, commercial, video marketing agency, UGC ad agency, ad creative agency, social media video production, CTV) to /video-ad-production/, /ctv-ads/ and /commercial-video-production/ (linkboost-1217.php). Verified live on 6 pages.
+- IndexNow: 10 URLs (200).
