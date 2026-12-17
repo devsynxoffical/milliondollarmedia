@@ -45,12 +45,22 @@ function mdm_case_title( $item ) {
 function mdm_case_slug_moves() {
 	return array(
 		'how-we-generated-61960-with-a-3-80-roas-in-a-single-day-and-what-you' => 'dtc-brand-61960-in-one-day-3-80-roas',
-		'ecom-brands-or-lead-gen-businesses-what-do-you-need'                   => 'dtc-brand-94500-in-21-days',
+		'ecom-brands-or-lead-gen-businesses-what-do-you-need'                   => 'ecom-and-lead-gen-video-ads-case-study',
 		'dropshipping-isnt-a-get-rich-quick-scheme-its-a-path-to-building'      => 'dropshipping-store-491798-revenue',
-		'i-started-this-dropshipping-brand-for-a-client-4weeks-ago-this-was'    => 'dropshipping-brand-1500-in-first-4-weeks',
-		'another-success-story-in-the-books-finally-this-brand-ended-with-133k' => 'ecommerce-brand-156000-per-month',
-		'happy-monday-everyone-lets-kick-off-the-week-with-some-serious'        => 'apparel-brand-74200-revenue-4-36x-roas',
-		'meet-riley-after-joining-brandscalinghacks-she-went-from-40k-per'      => 'dtc-brand-40000-in-sales-4-2x-roas',
+		'i-started-this-dropshipping-brand-for-a-client-4weeks-ago-this-was'    => 'dropshipping-brand-1500-per-day-after-4-weeks',
+		'another-success-story-in-the-books-finally-this-brand-ended-with-133k' => 'ecommerce-brand-133000-in-one-month',
+		'happy-monday-everyone-lets-kick-off-the-week-with-some-serious'        => 'apparel-brand-43970-in-one-day-4-36x-roas',
+		'meet-riley-after-joining-brandscalinghacks-she-went-from-40k-per'      => 'dtc-brand-237000-per-month',
+	);
+}
+/** Case URLs retired on 17 Dec 2026 (their numbers no longer matched the caption): 301 to the new URL. */
+function mdm_case_slug_retired() {
+	return array(
+		'dtc-brand-94500-in-21-days' => 'ecom-and-lead-gen-video-ads-case-study',
+		'dropshipping-brand-1500-in-first-4-weeks' => 'dropshipping-brand-1500-per-day-after-4-weeks',
+		'ecommerce-brand-156000-per-month' => 'ecommerce-brand-133000-in-one-month',
+		'apparel-brand-74200-revenue-4-36x-roas' => 'apparel-brand-43970-in-one-day-4-36x-roas',
+		'dtc-brand-40000-in-sales-4-2x-roas' => 'dtc-brand-237000-per-month',
 	);
 }
 function mdm_case_slug_merges() {
@@ -65,6 +75,9 @@ function mdm_case_registry() {
 		return $reg;
 	}
 	$reg  = array( 'by_slug' => array(), 'by_key' => array(), 'moved' => array() );
+	foreach ( mdm_case_slug_retired() as $from => $to ) {
+		$reg['moved'][ $from ] = $to;
+	}
 	$moves  = mdm_case_slug_moves();
 	$merges = mdm_case_slug_merges();
 	$used = array();
@@ -115,6 +128,12 @@ function mdm_case_words( $item ) {
 /** Every number in the headline figures also appears in the source caption. */
 function mdm_case_figures_supported( $item ) {
 	$cap = str_replace( ',', '', (string) $item['desc'] . ' ' . (string) $item['headline'] );
+	// Also read shorthand amounts in full: "$148K" = 148000, "$1.6M" / "2.3 Million" = 1600000 / 2300000.
+	if ( preg_match_all( '/(\d+(?:\.\d+)?)\s?(K|M|Million)\b/i', $cap, $sh, PREG_SET_ORDER ) ) {
+		foreach ( $sh as $m ) {
+			$cap .= ' ' . round( (float) $m[1] * ( 'k' === strtolower( $m[2] ) ? 1000 : 1000000 ) );
+		}
+	}
 	foreach ( mdm_case_metrics( $item ) as $m ) {
 		preg_match_all( '/\d[\d.]*/', str_replace( ',', '', $m ), $nums );
 		foreach ( $nums[0] as $n ) {
