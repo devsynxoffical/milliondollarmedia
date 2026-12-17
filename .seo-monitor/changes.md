@@ -392,3 +392,10 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
 - Result: 84 indexable (was 171). 87 noindex, follow, still live and linked from the hubs; case sitemap lists only the 84, now with lastmod. Related-case links point only to indexable cases.
 - Found: 112 of 123 e-commerce cases show r/x badge figures (e.g. "4.2x ROAS" on 46) that are not in their captions. Not changed on the page; kept out of the index; flagged to owner (audit C5).
 - IndexNow: 86 dropped URLs + case sitemap (200).
+
+## 2026-12-17 Case figures from captions (audit C5, owner: "Use caption numbers")
+- data/cases.json: every e-commerce result (r) and ROAS (x) now comes from the number stated in that case's own caption, reviewed case by case (spend amounts and before figures excluded). Where the caption states no result, the field is empty and the page uses a headline without a number. Old values kept in r0/x0; full backup .seo-monitor/backups/cases-2026-12-17.json. 120 cases changed; 67 now show a revenue figure, 26 a ROAS.
+- data/leadgen.json: 2 fixes. Edgar case: $35 was his cost before working with us, now the caption's $7 lead cost. CRM case: $24.37 CPL not in caption, removed (1,131 leads kept).
+- casepages.php: figure check reads shorthand ($148K = 148000, $1.6M, 2.3 Million).
+- 5 case URLs carried old figures; renamed with one-hop 301s (mdm_case_slug_retired): dtc-brand-94500-in-21-days to ecom-and-lead-gen-video-ads-case-study; dropshipping-brand-1500-in-first-4-weeks to dropshipping-brand-1500-per-day-after-4-weeks; ecommerce-brand-156000-per-month to ecommerce-brand-133000-in-one-month; apparel-brand-74200-revenue-4-36x-roas to apparel-brand-43970-in-one-day-4-36x-roas; dtc-brand-40000-in-sales-4-2x-roas to dtc-brand-237000-per-month.
+- Indexable case pages: 94 (10 e-commerce cases now pass the figure check and the shortlist). IndexNow: case sitemap URLs, renamed and retired URLs, hubs (200).
