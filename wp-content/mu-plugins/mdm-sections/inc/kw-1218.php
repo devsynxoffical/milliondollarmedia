@@ -155,3 +155,76 @@ add_filter(
 	},
 	76
 );
+
+/*
+ * /video-editing-services/: "video editing services" (2,400/mo, Semrush 2 Dec); 16 impressions at position 53.
+ * Adds the price-led title, a pricing table, a section for agencies outsourcing editing (white label is a
+ * published offer on /agency-owners/), the kinds of footage we edit, and three FAQs.
+ */
+add_filter(
+	'mdm_seo_meta_map',
+	static function ( $map ) {
+		$map['/video-editing-services/'] = array( 'Video Editing Services From $34.97: Ads and Social Videos', 'Video editing services for ads and social media: hooks, captions, motion graphics, every size. $34.97 per video, 10 for $299, in 24 to 48 hours.' );
+		return $map;
+	},
+	30
+);
+
+add_filter(
+	'mdm_landing_pages',
+	static function ( $pages ) {
+		if ( empty( $pages['video-editing-services'] ) ) {
+			return $pages;
+		}
+		$c     = &$pages['video-editing-services'];
+		$price = array(
+			'Video editing prices',
+			'<p>We price per finished video, not per hour or per minute of footage, so you know the cost before we start:</p>'
+			. '<table><thead><tr><th>What you get</th><th>Price</th></tr></thead><tbody>'
+			. '<tr><td>One edited ad video (45 to 60 seconds)</td><td>$34.97</td></tr>'
+			. '<tr><td>One AI video</td><td>$44.97</td></tr>'
+			. '<tr><td>10 edited videos</td><td>$299</td></tr>'
+			. '<tr><td>30 edited videos</td><td>$797</td></tr>'
+			. '<tr><td>GIF ad / image ad</td><td>$24.97 / $14.97</td></tr>'
+			. '<tr><td>Longer edits (VSLs, sizzle reels, long-form)</td><td>Quoted on a free call</td></tr>'
+			. '</tbody></table>'
+			. '<p>Every price includes the hook, cuts, captions, music and sound, motion graphics, revision rounds and exports in 9:16, 1:1 or 4:5, and 16:9. No retainer.</p>',
+		);
+		$kinds = array(
+			'What footage we edit',
+			'<ul><li><b>UGC and creator footage:</b> raw clips from creators or influencers turned into ads. See <a href="/ugc-ad-agency/">UGC ad agency</a>.</li>'
+			. '<li><b>Phone footage from your team:</b> walk-throughs, job sites, clinics, products in use.</li>'
+			. '<li><b>Customer testimonials:</b> cut into short proof ads. See <a href="/testimonial-video-ads/">testimonial ads</a>.</li>'
+			. '<li><b>Product and brand footage:</b> existing shoots re-cut into new ads and sizes.</li>'
+			. '<li><b>Sales and event footage:</b> VSLs and sizzle reels. See <a href="/vsl-production/">VSL production</a> and <a href="/sizzle-reel/">sizzle reel</a>.</li></ul>',
+		);
+		$agency = array(
+			'Outsourced video editing for agencies',
+			'<p>Agencies use our editors as their editing team: you send the footage and brief, we deliver finished ads under your brand, and you present them to your client. It is white label, so the client sees your agency, not us. Prices are the same published per-video prices, which makes the cost easy to build into your own quote. See <a href="/agency-owners/">white label video ads for agencies</a>.</p>',
+		);
+		$body = isset( $c['body'] ) ? (array) $c['body'] : array();
+		$have = array_map( static function ( $b ) { return $b[0]; }, $body );
+		foreach ( array( $price, $kinds, $agency ) as $sec ) {
+			if ( ! in_array( $sec[0], $have, true ) ) {
+				$body[] = $sec;
+			}
+		}
+		$c['body'] = $body;
+		$faq = isset( $c['faq'] ) ? (array) $c['faq'] : array();
+		$q   = array_map( static function ( $f ) { return $f[0]; }, $faq );
+		$add = array(
+			array( 'How much does video editing cost per minute?', 'We do not charge per minute. Each finished ad or social video of 45 to 60 seconds costs $34.97, 10 cost $299 and 30 cost $797, whatever the amount of raw footage. Longer edits such as VSLs and sizzle reels are quoted on a free call.' ),
+			array( 'Can agencies outsource video editing to you?', 'Yes. Our editing is white label: agencies send footage and a brief, and we deliver finished ads they can present under their own brand, at the same published per-video prices.' ),
+			array( 'Do you offer professional video editing for small businesses?', 'Yes. Many of our clients are local businesses and small brands. You can order a single edited video for $34.97 with no retainer, send footage filmed on a phone, and get the finished video in 24 to 48 hours for most edits.' ),
+		);
+		foreach ( $add as $f ) {
+			if ( ! in_array( $f[0], $q, true ) ) {
+				$faq[] = $f;
+			}
+		}
+		$c['faq'] = $faq;
+		unset( $c );
+		return $pages;
+	},
+	76
+);
