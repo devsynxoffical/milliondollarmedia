@@ -44,7 +44,7 @@ add_filter(
 			. '<tr><td>45 to 55 s</td><td>Offer</td><td>"You get a two person team, every room, inside the oven and fridge, done in one visit."</td></tr>'
 			. '<tr><td>55 to 60 s</td><td>Call to action</td><td>"Tap the button below, pick your time slot, and it takes 30 seconds."</td></tr>'
 			. '</tbody></table>'
-			. '<p>A long VSL for a landing page follows the same order, with more time on the problem, several proof stories and an answer to each main objection before the offer. Watch how real ones do it in our <a href="#vsl-examples">VSL examples</a> and <a href="/ugc-ads-examples/">UGC ads examples</a>.</p></div>';
+			. '<p>A long VSL for a landing page follows the same order, with more time on the problem, several proof stories and an answer to each main objection before the offer. Watch how real ones do it in our <a href="#vsl-examples">VSL examples</a> and <a href="/ugc-ads-examples/">UGC ads examples</a>. Want one written and edited for your offer? See our <a href="/vsl-production/">VSL production service</a>.</p></div>';
 		$html   = mdm_c1217_insert_before( $html, '/<h2[^>]*>\s*VSL price/i', $script );
 		$other  = '<h2 id="vsl-other-meanings">Other meanings of VSL</h2>'
 			. '<p>In marketing and sales, VSL almost always means video sales letter. The same letters are used for other things, for example Vienna Symphonic Library, a sample library for music production, and VSL#3, a probiotic brand. If you searched for one of those, this guide is not what you need. If you sell an offer online, the rest of this page is.</p>';

@@ -19,12 +19,12 @@ add_filter(
 		$add = array(
 			'los-angeles-ca'                => array( array( '/video-ad-production/', 'Video ad production' ), array( '/commercial-video-production/', 'Commercial video production' ) ),
 			'commercial-video-production'   => array( array( '/video-ad-production/', 'Video ad production' ), array( '/ctv-ads/', 'CTV ads' ) ),
-			'video-marketing-agency'        => array( array( '/video-ad-production/', 'Video ad production' ), array( '/ctv-ads/', 'CTV ads' ), array( '/content-creation-agency/', 'Content creation agency' ), array( '/social-media-video-production/', 'Social media video production' ) ),
-			'ugc-ad-agency'                 => array( array( '/video-ad-production/', 'Video ad production' ), array( '/social-media-video-production/', 'Social media video production' ), array( '/content-creation-agency/', 'Content creation agency' ) ),
-			'ad-creative-agency'            => array( array( '/video-ad-production/', 'Video ad production' ), array( '/ctv-ads/', 'CTV ads' ), array( '/content-creation-agency/', 'Content creation agency' ) ),
-			'social-media-video-production' => array( array( '/video-ad-production/', 'Video ad production' ), array( '/content-creation-agency/', 'Content creation agency' ) ),
+			'video-marketing-agency'        => array( array( '/video-ad-production/', 'Video ad production' ), array( '/youtube-video-ads/', 'YouTube video ads' ), array( '/ctv-ads/', 'CTV ads' ), array( '/content-creation-agency/', 'Content creation agency' ), array( '/social-media-video-production/', 'Social media video production' ) ),
+			'ugc-ad-agency'                 => array( array( '/video-ad-production/', 'Video ad production' ), array( '/tiktok-video-ads/', 'TikTok video ads' ), array( '/social-media-video-production/', 'Social media video production' ), array( '/content-creation-agency/', 'Content creation agency' ) ),
+			'ad-creative-agency'            => array( array( '/video-ad-production/', 'Video ad production' ), array( '/vsl-production/', 'VSL production' ), array( '/ctv-ads/', 'CTV ads' ), array( '/content-creation-agency/', 'Content creation agency' ) ),
+			'social-media-video-production' => array( array( '/video-ad-production/', 'Video ad production' ), array( '/tiktok-video-ads/', 'TikTok video ads' ), array( '/youtube-video-ads/', 'YouTube video ads' ), array( '/content-creation-agency/', 'Content creation agency' ) ),
 			'content-creation-agency'       => array( array( '/social-media-video-production/', 'Social media video production' ), array( '/video-ad-production/', 'Video ad production' ) ),
-			'ctv-ads'                       => array( array( '/video-ad-production/', 'Video ad production' ), array( '/commercial-video-production/', 'Commercial video production' ) ),
+			'ctv-ads'                       => array( array( '/video-ad-production/', 'Video ad production' ), array( '/youtube-video-ads/', 'YouTube video ads' ), array( '/commercial-video-production/', 'Commercial video production' ) ),
 		);
 		foreach ( $add as $slug => $links ) {
 			if ( empty( $pages[ $slug ] ) ) {
