@@ -441,3 +441,6 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
 ## 18 Dec 2026: commercial video production upgrade
 - /commercial-video-production/: title "Commercial Video Production Company: Prices and Examples", new sections "How to choose a commercial video production company" and "Commercials for local service businesses", new FAQs "What does a commercial video production company do?" and "How much does a 30 second commercial cost?".
 - /tiktok-video-ads/ and /youtube-video-ads/: media wording now matches the rest of the site (run the ads yourself, through a media buyer, or ask about our team running them).
+
+## 18 Dec 2026: video editing services upgrade
+- /video-editing-services/: title "Video Editing Services From $34.97: Ads and Social Videos", new sections "Video editing prices" (table of published prices), "What footage we edit" and "Outsourced video editing for agencies" (white label), new FAQs on cost per minute, agency outsourcing and small businesses.

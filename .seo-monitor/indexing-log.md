@@ -79,3 +79,4 @@ Note: on a 429 stop the batch at the first rejection; every request counts towar
 - 18 Dec 2026: IndexNow 10 URLs (3 new service pages + 6 linking pages + llms.txt): 200
 - 18 Dec 2026: IndexNow 4 URLs (ctv-ads, video-ad-production, what-is-a-vsl, commercial-video-production): 200
 - 18 Dec 2026: IndexNow 3 URLs (commercial-video-production, tiktok-video-ads, youtube-video-ads): 200
+- 18 Dec 2026: IndexNow 1 URL (video-editing-services): 200
