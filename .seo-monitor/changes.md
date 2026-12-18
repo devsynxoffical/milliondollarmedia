@@ -431,3 +431,9 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
 - Each page has 1 H1, a FAQPage schema block, a lead form, is indexable and in the page sitemap, and has no overflow on iPhone 13.
 - Added titles and descriptions in seo.php, llms.txt and llms-full entries, a footer link (VSL Production) and Related links from UGC, CTV, social, ad creative and video marketing pages.
 - The /what-is-a-vsl/ guide now links to /vsl-production/.
+
+## 18 Dec 2026: keyword group upgrades (Search Console 15 Sep to 15 Dec)
+- /ctv-ads/: title "CTV Ads: Connected TV Ad Production Agency", new H1 line, answer box names us a CTV ad production agency, new section "Choosing a CTV advertising agency: creative or media?" (table) and FAQ "Are you a CTV advertising agency?".
+- /video-ad-production/: title "Video Ad Production: Process, Cost and Prices", service and price box naming ad production and advertising video production.
+- /commercial-video-production/: no longer claims "advertising video production"; links to /video-ad-production/ with that anchor, so one page owns it.
+- /what-is-a-vsl/: "VSL price at a glance" box after the definition, linking /vsl-production/.
