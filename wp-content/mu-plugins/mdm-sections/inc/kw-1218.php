@@ -228,3 +228,86 @@ add_filter(
 	},
 	76
 );
+
+/*
+ * /video-marketing-agency/: "video marketing agency" (2,950/mo, Semrush 25 Nov). Indexed, but no query
+ * impressions in 3 months; Google shows the home page for "local video marketing agency" (48) and the
+ * LA page for "video marketing agency los angeles" (38.4). Adds "services" and "small business" wording,
+ * a services hub section linking every service page, and more links in from the service pages.
+ */
+add_filter(
+	'mdm_seo_meta_map',
+	static function ( $map ) {
+		$map['/video-marketing-agency/'] = array( 'Video Marketing Agency and Services: Strategy to Ads', 'Video marketing agency for brands and local businesses: strategy, video production and paid video ads in one team. 247 published case studies, from $34.97.' );
+		return $map;
+	},
+	30
+);
+
+add_filter(
+	'mdm_landing_pages',
+	static function ( $pages ) {
+		if ( ! empty( $pages['video-marketing-agency'] ) ) {
+			$c   = &$pages['video-marketing-agency'];
+			$hub = array(
+				'Video marketing services we offer',
+				'<p>Each service can be ordered on its own or as part of one plan:</p><ul>'
+				. '<li><a href="/video-ad-production/">Video ad production</a>: hook-first ads for Facebook, Instagram, TikTok and YouTube.</li>'
+				. '<li><a href="/ugc-ad-agency/">UGC ads</a> and <a href="/testimonial-video-ads/">testimonial ads</a>: creators and customers on camera.</li>'
+				. '<li><a href="/vsl-production/">VSL production</a>: short VSL ads and full video sales letters.</li>'
+				. '<li><a href="/tiktok-video-ads/">TikTok video ads</a> and <a href="/youtube-video-ads/">YouTube video ads</a>: made for each platform.</li>'
+				. '<li><a href="/ctv-ads/">CTV ads</a> and <a href="/commercial-video-production/">commercial video production</a>: spots for TV screens and streaming.</li>'
+				. '<li><a href="/social-media-video-production/">Social media video production</a> and <a href="/content-creation-agency/">content creation</a>: videos for organic posting.</li>'
+				. '<li><a href="/video-editing-services/">Video editing services</a>: your footage, edited into ads and social videos.</li>'
+				. '<li><a href="/ai-video-ads/">AI video ads</a> and <a href="/animated-video-production/">animated videos</a>: no camera needed.</li></ul>',
+			);
+			$local = array(
+				'Video marketing for small and local businesses',
+				'<p>A local business does not need a big brand budget to use video. Video ads can be targeted to a service area, so a roofer, HVAC company, med spa or real estate agent only pays to reach people nearby. A simple plan that works for many local businesses:</p>'
+				. '<ol><li>Three to five short ads, each with a different hook, made from phone footage of the team and real jobs.</li><li>One clear offer, such as a free inspection, a first visit price or a home valuation.</li><li>A short form or a call button, so leads come in while the ad is fresh.</li><li>New hooks every few weeks, keeping the winners running.</li></ol>'
+				. '<p>Ad videos start at $34.97 with no retainer. See results in our <a href="/case-studies/lead-generation/">lead generation case studies</a> and industry pages for <a href="/real-estate-video-marketing/">real estate video marketing</a>, <a href="/roofing-video-ads/">roofing</a> and <a href="/med-spa-video-ads/">med spas</a>.</p>',
+			);
+			$body = isset( $c['body'] ) ? (array) $c['body'] : array();
+			$have = array_map( static function ( $b ) { return $b[0]; }, $body );
+			if ( ! in_array( $hub[0], $have, true ) ) {
+				array_unshift( $body, $hub );
+			}
+			if ( ! in_array( $local[0], $have, true ) ) {
+				$body[] = $local;
+			}
+			$c['body'] = $body;
+			$faq = isset( $c['faq'] ) ? (array) $c['faq'] : array();
+			$q   = array_map( static function ( $f ) { return $f[0]; }, $faq );
+			$add = array(
+				array( 'What video marketing services do you offer?', 'Strategy, video production and paid video ads. Production covers video ads, UGC and testimonial ads, VSLs, TikTok and YouTube ads, CTV and commercial spots, social media videos, editing of your footage, AI and animated videos. Ad videos start at $34.97, 10 for $299 and 30 for $797.' ),
+				array( 'Do you work with small and local businesses?', 'Yes. Many of our published case studies are local service businesses such as HVAC and roofing companies. You can start with a few ad videos at $34.97 each, with no retainer, and target the ads to your service area.' ),
+			);
+			foreach ( $add as $f ) {
+				if ( ! in_array( $f[0], $q, true ) ) {
+					$faq[] = $f;
+				}
+			}
+			$c['faq'] = $faq;
+			unset( $c );
+		}
+		$link = array( '/video-marketing-agency/', 'Video marketing agency' );
+		foreach ( array( 'vsl-production', 'tiktok-video-ads', 'youtube-video-ads', 'video-editing-services', 'commercial-video-production', 'los-angeles-ca' ) as $slug ) {
+			if ( empty( $pages[ $slug ] ) ) {
+				continue;
+			}
+			$rel = isset( $pages[ $slug ]['related'] ) ? (array) $pages[ $slug ]['related'] : array();
+			$has = false;
+			foreach ( $rel as $r ) {
+				if ( '/video-marketing-agency/' === $r[0] ) {
+					$has = true;
+				}
+			}
+			if ( ! $has ) {
+				$rel[] = $link;
+			}
+			$pages[ $slug ]['related'] = $rel;
+		}
+		return $pages;
+	},
+	77
+);
