@@ -92,3 +92,66 @@ add_filter(
 	},
 	27
 );
+
+/*
+ * /commercial-video-production/: "commercial video production" (2,400/mo, Semrush 25 Nov) shows the page
+ * 515 times in 28 days at position 41.6. Adds the "company" wording the results use, a section on
+ * choosing a commercial video production company, a section for local service businesses built from
+ * the real projects listed on the page, and two FAQs.
+ */
+add_filter(
+	'mdm_seo_meta_map',
+	static function ( $map ) {
+		$map['/commercial-video-production/'] = array( 'Commercial Video Production Company: Prices and Examples', 'Commercial video production company for brands and local businesses: ad commercials, product and UGC spots, from $34.97 per video in 24 to 48 hours.' );
+		return $map;
+	},
+	30
+);
+
+add_filter(
+	'mdm_landing_pages',
+	static function ( $pages ) {
+		if ( empty( $pages['commercial-video-production'] ) ) {
+			return $pages;
+		}
+		$c      = &$pages['commercial-video-production'];
+		$choose = array(
+			'How to choose a commercial video production company',
+			'<ol><li><b>Start with where the commercial will run.</b> A broadcast TV spot, a streaming ad and a set of social ads need different lengths, sizes and budgets. Pick a company that makes the kind you need most.</li>'
+			. '<li><b>Ask to see commercials, not showreels.</b> Look for real client commercials in your format, and ask what each one was made to achieve.</li>'
+			. '<li><b>Check how results are measured.</b> For ads, the useful numbers are cost per lead, cost per sale and return on ad spend, not views.</li>'
+			. '<li><b>Ask how many versions you get.</b> Several hooks of the same commercial let your ad account find the winner. One polished cut gives you nothing to test.</li>'
+			. '<li><b>Get the price and timeline in writing.</b> What is included, how many revision rounds, which sizes, and who owns the final files.</li></ol>'
+			. '<p>Questions worth asking on the first call: Who writes the script? Who is on camera? What do you need from us? How fast is the first draft? Our answers are on this page: scripts are written for you, talent can be creators, AI avatars or your team, the brief is one questionnaire, and most commercials arrive in 24 to 48 hours.</p>',
+		);
+		$local  = array(
+			'Commercials for local service businesses',
+			'<p>Many of the commercials above were made for local businesses: a chiropractic clinic, an electrician, an HVAC company, a roofing company and a window and door company. A local commercial works differently from a national brand spot:</p>'
+			. '<ul><li><b>Name the area and the problem early,</b> so the right homeowners keep watching.</li><li><b>Show the real team, trucks or clinic</b> when you have that footage; trust is the main thing being sold.</li><li><b>One offer and one action:</b> book an inspection, call, or fill in a short form.</li><li><b>Run it where your customers are:</b> social feeds and YouTube targeted to your service area, and streaming apps through <a href="/ctv-ads/">CTV ads</a>.</li></ul>'
+			. '<p>See <a href="/case-studies/lead-generation/">lead generation case studies</a> for published results from local lead generation campaigns.</p>',
+		);
+		$body = isset( $c['body'] ) ? (array) $c['body'] : array();
+		$have = array_map( static function ( $b ) { return $b[0]; }, $body );
+		foreach ( array( $choose, $local ) as $sec ) {
+			if ( ! in_array( $sec[0], $have, true ) ) {
+				$body[] = $sec;
+			}
+		}
+		$c['body'] = $body;
+		$faq = isset( $c['faq'] ) ? (array) $c['faq'] : array();
+		$q   = array_map( static function ( $f ) { return $f[0]; }, $faq );
+		$add = array(
+			array( 'What does a commercial video production company do?', 'A commercial video production company plans, scripts, films or generates, and edits videos that promote a business, then delivers them in the sizes each placement needs. We do all of that for ad commercials, product commercials, UGC-style spots and VSLs, from $34.97 per video.' ),
+			array( 'How much does a 30 second commercial cost?', 'It depends on the crew, talent and where it airs. Our ad commercials cost $34.97 each, $299 for 10 and $797 for 30, which covers 15 to 60 second spots for social and YouTube. TV and streaming versions with 15 and 30 second cuts are quoted on a free call.' ),
+		);
+		foreach ( $add as $f ) {
+			if ( ! in_array( $f[0], $q, true ) ) {
+				array_splice( $faq, 1, 0, array( $f ) );
+			}
+		}
+		$c['faq'] = $faq;
+		unset( $c );
+		return $pages;
+	},
+	76
+);
