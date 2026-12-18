@@ -239,6 +239,9 @@ add_action(
 		$t .= '- [Testimonial ads](' . $u( '/testimonial-video-ads/' ) . "): video testimonial ads from real customer and creator footage\n";
 		$t .= '- [Animated video production](' . $u( '/animated-video-production/' ) . "): motion graphics ads and animated explainers\n";
 		$t .= '- [CTV ads](' . $u( '/ctv-ads/' ) . "): 15 and 30 second connected TV ad videos\n";
+		$t .= '- [VSL production](' . $u( '/vsl-production/' ) . "): short VSL ads from $34.97 and full video sales letters\n";
+		$t .= '- [TikTok video ads](' . $u( '/tiktok-video-ads/' ) . "): vertical 9:16 UGC-style TikTok ad creative\n";
+		$t .= '- [YouTube video ads](' . $u( '/youtube-video-ads/' ) . "): 16:9 in-stream and Shorts ad creative\n";
 		$t .= '- [Sizzle reel](' . $u( '/sizzle-reel/' ) . "): what it is and editing from your footage\n";
 		$t .= '- [Full text of the main pages](' . $u( '/llms-full.txt' ) . ")\n";
 		$t .= '- [UGC ads examples](' . $u( '/ugc-ads-examples/' ) . "): 38 real UGC-style client ads with a breakdown of each hook\n";
