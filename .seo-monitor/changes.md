@@ -425,3 +425,9 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
 - Schema (inc/parent-org.php): new Organization node #vmpl (name, alternateName VMPL, address Rajouri Garden, New Delhi, IN, sameAs = GBP link, subOrganization = MDM). MDM MarketingAgency node gets parentOrganization #vmpl. MDM's own sameAs and Wyoming address unchanged. Verified on home, contact, service, guide and case pages.
 - Visible: footer line under the address on every page, and a "Parent company" line on /contact/ (footer.php, agent.php, mdm-sections.css). Checked on iPhone 13, no overflow.
 - Pending: the share.google short link could not be expanded from this environment; swap in the full Google Maps link (with cid) when the owner sends it.
+
+## 18 Dec 2026: new service pages
+- Added /vsl-production/ (page 5103), /tiktok-video-ads/ (5104) and /youtube-video-ads/ (5105), built in inc/landing-new1218.php. They use published prices and facts only.
+- Each page has 1 H1, a FAQPage schema block, a lead form, is indexable and in the page sitemap, and has no overflow on iPhone 13.
+- Added titles and descriptions in seo.php, llms.txt and llms-full entries, a footer link (VSL Production) and Related links from UGC, CTV, social, ad creative and video marketing pages.
+- The /what-is-a-vsl/ guide now links to /vsl-production/.
