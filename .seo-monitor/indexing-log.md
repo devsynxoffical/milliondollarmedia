@@ -77,3 +77,4 @@ Note: on a 429 stop the batch at the first rejection; every request counts towar
 | 2026-12-17 | IndexNow | 10 URLs: home, video ad production, CTV ads, commercial, video marketing agency, LA, UGC ad agency, ad creative agency, social media video production, our story | 200 |
 | 2026-12-17 | IndexNow | /what-is-a-vsl/, /ctv-ads/, /video-ad-production/ (content upgrades) | 200 |
 - 18 Dec 2026: IndexNow 10 URLs (3 new service pages + 6 linking pages + llms.txt): 200
+- 18 Dec 2026: IndexNow 4 URLs (ctv-ads, video-ad-production, what-is-a-vsl, commercial-video-production): 200
