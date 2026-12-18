@@ -311,3 +311,87 @@ add_filter(
 	},
 	77
 );
+
+/*
+ * /content-creation-agency/: "content creation agency" (2,900/mo, KD 17, Semrush 2 Dec). URL Inspection:
+ * discovered, not indexed. Adds a price-led title, a worked example of a monthly video plan (labeled as an
+ * example), a by-platform table linking the platform pages, two FAQs and more links in.
+ */
+add_filter(
+	'mdm_seo_meta_map',
+	static function ( $map ) {
+		$map['/content-creation-agency/'] = array( 'Content Creation Agency: Video Content From $34.97', 'Content creation agency for video: UGC-style, short-form social and ad videos from $34.97, 10 for $299, 30 for $797. Delivered in 24 to 48 hours.' );
+		return $map;
+	},
+	30
+);
+
+add_filter(
+	'mdm_landing_pages',
+	static function ( $pages ) {
+		if ( ! empty( $pages['content-creation-agency'] ) ) {
+			$c    = &$pages['content-creation-agency'];
+			$plan = array(
+				'What a monthly content plan looks like',
+				'<p>Here is an example of how a brand might use our published packs. It is an illustration, not a client plan; we build yours on the free call.</p>'
+				. '<table><thead><tr><th></th><th>10 videos ($299)</th><th>30 videos ($797)</th></tr></thead><tbody>'
+				. '<tr><td>Ad videos with different hooks</td><td>5</td><td>15</td></tr>'
+				. '<tr><td>Short-form posts for Reels, TikTok and Shorts</td><td>3</td><td>9</td></tr>'
+				. '<tr><td>Testimonial or product demo videos</td><td>2</td><td>6</td></tr>'
+				. '<tr><td>Posting rhythm it supports</td><td>About 2 or 3 new videos a week</td><td>About 1 new video a day</td></tr>'
+				. '</tbody></table>'
+				. '<p>Each video comes in the sizes you need, with captions and music. Ads that win can be cut into new hook versions the next month, so the plan gets sharper over time.</p>',
+			);
+			$plat = array(
+				'Content creation by platform',
+				'<table><thead><tr><th>Platform</th><th>Format we deliver</th><th>More</th></tr></thead><tbody>'
+				. '<tr><td>TikTok</td><td>9:16, native and UGC-style</td><td><a href="/tiktok-video-ads/">TikTok video ads</a></td></tr>'
+				. '<tr><td>Instagram and Facebook</td><td>9:16 Reels and Stories, 1:1 or 4:5 feed</td><td><a href="/social-media-video-production/">Social media video production</a></td></tr>'
+				. '<tr><td>YouTube</td><td>16:9 in-stream, 9:16 Shorts</td><td><a href="/youtube-video-ads/">YouTube video ads</a></td></tr>'
+				. '<tr><td>Landing pages</td><td>VSLs and testimonial videos</td><td><a href="/vsl-production/">VSL production</a></td></tr>'
+				. '<tr><td>TV and streaming</td><td>16:9, 15 and 30 seconds</td><td><a href="/ctv-ads/">CTV ads</a></td></tr>'
+				. '</tbody></table>',
+			);
+			$body = isset( $c['body'] ) ? (array) $c['body'] : array();
+			$have = array_map( static function ( $b ) { return $b[0]; }, $body );
+			foreach ( array( $plan, $plat ) as $sec ) {
+				if ( ! in_array( $sec[0], $have, true ) ) {
+					$body[] = $sec;
+				}
+			}
+			$c['body'] = $body;
+			$faq = isset( $c['faq'] ) ? (array) $c['faq'] : array();
+			$q   = array_map( static function ( $f ) { return $f[0]; }, $faq );
+			$add = array(
+				array( 'Do you create content for organic posting or only for ads?', 'Both. We make ad videos for paid campaigns and short-form videos for organic posting on Reels, TikTok and Shorts. Many brands order one pack and use the same footage for both, with a different edit for each.' ),
+				array( 'Do you offer content creation services for small businesses?', 'Yes. There is no retainer, so a small business can start with one video at $34.97 or a pack of 10 for $299. Footage filmed on a phone is enough, and most videos are delivered in 24 to 48 hours.' ),
+			);
+			foreach ( $add as $f ) {
+				if ( ! in_array( $f[0], $q, true ) ) {
+					$faq[] = $f;
+				}
+			}
+			$c['faq'] = $faq;
+			unset( $c );
+		}
+		$link = array( '/content-creation-agency/', 'Content creation agency' );
+		foreach ( array( 'tiktok-video-ads', 'youtube-video-ads', 'video-editing-services', 'testimonial-video-ads', 'vsl-production', 'commercial-video-production' ) as $slug ) {
+			if ( empty( $pages[ $slug ] ) ) {
+				continue;
+			}
+			$rel = isset( $pages[ $slug ]['related'] ) ? (array) $pages[ $slug ]['related'] : array();
+			$has = false;
+			foreach ( $rel as $r ) {
+				if ( '/content-creation-agency/' === $r[0] ) {
+					$has = true;
+				}
+			}
+			if ( ! $has ) {
+				$rel[] = $link;
+			}
+			$pages[ $slug ]['related'] = $rel;
+		}
+		return $pages;
+	},
+	78
+);
