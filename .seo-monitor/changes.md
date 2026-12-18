@@ -444,3 +444,7 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
 
 ## 18 Dec 2026: video editing services upgrade
 - /video-editing-services/: title "Video Editing Services From $34.97: Ads and Social Videos", new sections "Video editing prices" (table of published prices), "What footage we edit" and "Outsourced video editing for agencies" (white label), new FAQs on cost per minute, agency outsourcing and small businesses.
+
+## 18 Dec 2026: video marketing agency upgrade
+- /video-marketing-agency/: title "Video Marketing Agency and Services: Strategy to Ads", new sections "Video marketing services we offer" (hub linking 15 service pages) and "Video marketing for small and local businesses", new FAQs on services and small businesses.
+- Related links to /video-marketing-agency/ added on vsl-production, tiktok-video-ads, youtube-video-ads, video-editing-services, commercial-video-production and the LA page.
