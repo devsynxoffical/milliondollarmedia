@@ -437,3 +437,7 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
 - /video-ad-production/: title "Video Ad Production: Process, Cost and Prices", service and price box naming ad production and advertising video production.
 - /commercial-video-production/: no longer claims "advertising video production"; links to /video-ad-production/ with that anchor, so one page owns it.
 - /what-is-a-vsl/: "VSL price at a glance" box after the definition, linking /vsl-production/.
+
+## 18 Dec 2026: commercial video production upgrade
+- /commercial-video-production/: title "Commercial Video Production Company: Prices and Examples", new sections "How to choose a commercial video production company" and "Commercials for local service businesses", new FAQs "What does a commercial video production company do?" and "How much does a 30 second commercial cost?".
+- /tiktok-video-ads/ and /youtube-video-ads/: media wording now matches the rest of the site (run the ads yourself, through a media buyer, or ask about our team running them).
