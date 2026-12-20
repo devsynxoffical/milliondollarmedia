@@ -452,3 +452,6 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
 ## 18 Dec 2026: content creation agency upgrade
 - /content-creation-agency/: title "Content Creation Agency: Video Content From $34.97", new sections "What a monthly content plan looks like" (example split of the 10 and 30 video packs, labeled as an illustration) and "Content creation by platform" (table linking TikTok, social, YouTube, VSL and CTV pages), new FAQs on organic vs. ads and small businesses.
 - Related links to /content-creation-agency/ added on tiktok-video-ads, youtube-video-ads, video-editing-services, testimonial-video-ads, vsl-production and commercial-video-production.
+
+## 20 Dec 2026: sizzle reel upgrade
+- /sizzle-reel/: title "What Is a Sizzle Reel? Meaning, Template and Editing", new sections "Sizzle reel template: a 90 second structure" (timed table, labeled as an example), "What to send before a sizzle reel is edited" and "Sizzle reel vs. trailer vs. highlight reel" (table in a scroll wrapper so it fits phones), new FAQs "What is a sizzle reel in TV?" and "What makes a good sizzle reel?". Price stays quoted on a free call.
