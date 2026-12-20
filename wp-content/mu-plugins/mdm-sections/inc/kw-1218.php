@@ -395,3 +395,81 @@ add_filter(
 	},
 	78
 );
+
+/*
+ * /sizzle-reel/: "sizzle reel" (2,900/mo, KD 27, Semrush 2 Dec). No impressions yet. The search is
+ * mostly informational, so this adds a question-led title, a timed template (labeled as an example),
+ * a pre-edit checklist, a comparison with trailers and highlight reels, and two FAQs. Price stays
+ * "quoted on a free call": there is no published sizzle reel price.
+ */
+add_filter(
+	'mdm_seo_meta_map',
+	static function ( $map ) {
+		$map['/sizzle-reel/'] = array( 'What Is a Sizzle Reel? Meaning, Template and Editing', 'What a sizzle reel is, a 90 second sizzle reel template, how long it should be and what to send an editor. Sizzle reel editing from your existing footage.' );
+		return $map;
+	},
+	30
+);
+
+add_filter(
+	'mdm_landing_pages',
+	static function ( $pages ) {
+		if ( empty( $pages['sizzle-reel'] ) ) {
+			return $pages;
+		}
+		$c    = &$pages['sizzle-reel'];
+		$tmpl = array(
+			'Sizzle reel template: a 90 second structure',
+			'<p>An example structure for a brand or show sizzle reel. Change the timings to fit your footage; the order is what matters.</p>'
+			. '<table><thead><tr><th>Time</th><th>Part</th><th>What goes in it</th></tr></thead><tbody>'
+			. '<tr><td>0 to 10 s</td><td>Cold open</td><td>The single strongest moment: a reaction, a big line or a striking shot. No logo yet.</td></tr>'
+			. '<tr><td>10 to 20 s</td><td>Title</td><td>Name and one line that says what it is and who it is for.</td></tr>'
+			. '<tr><td>20 to 50 s</td><td>The core</td><td>Three or four short moments that show the idea, the people or the product at their best.</td></tr>'
+			. '<tr><td>50 to 70 s</td><td>Proof</td><td>Audience reactions, numbers you can share, press or testimonials.</td></tr>'
+			. '<tr><td>70 to 85 s</td><td>Build</td><td>Faster cuts on the music to the peak.</td></tr>'
+			. '<tr><td>85 to 90 s</td><td>Close</td><td>Logo, contact and the next step you want the viewer to take.</td></tr>'
+			. '</tbody></table>',
+		);
+		$check = array(
+			'What to send before a sizzle reel is edited',
+			'<ul><li><b>Your best footage,</b> marked with the moments you love, so nothing important is missed.</li>'
+			. '<li><b>Who will watch it</b> (a network, investors, sponsors, buyers) and the decision you want from them.</li>'
+			. '<li><b>Rights:</b> permission for every clip, logo and person shown, and any music you own.</li>'
+			. '<li><b>Proof:</b> numbers, press and quotes you are allowed to use.</li>'
+			. '<li><b>Brand assets:</b> logo, fonts and colors.</li>'
+			. '<li><b>Length and sizes:</b> the main cut, plus any vertical <a href="/social-media-video-production/">social cutdowns</a>.</li></ul>'
+			. '<p>Have raw footage but no time? Our <a href="/video-editing-services/">video editing services</a> cover ads and social edits from the same clips.</p>',
+		);
+		$vs = array(
+			'Sizzle reel vs. trailer vs. highlight reel',
+			'<table><thead><tr><th></th><th>Sizzle reel</th><th>Trailer</th><th>Highlight reel</th></tr></thead><tbody>'
+			. '<tr><td>Goal</td><td>Sell an idea, brand or show to a decision maker</td><td>Get an audience to watch a finished film or show</td><td>Show the best moments of an event or season</td></tr>'
+			. '<tr><td>Viewer</td><td>Networks, investors, sponsors, buyers</td><td>The public</td><td>Attendees, fans, future sponsors</td></tr>'
+			. '<tr><td>Typical length</td><td>1 to 3 minutes</td><td>1 to 2.5 minutes</td><td>1 to 5 minutes</td></tr>'
+			. '</tbody></table>',
+		);
+		$body = isset( $c['body'] ) ? (array) $c['body'] : array();
+		$have = array_map( static function ( $b ) { return $b[0]; }, $body );
+		foreach ( array( $tmpl, $check, $vs ) as $sec ) {
+			if ( ! in_array( $sec[0], $have, true ) ) {
+				$body[] = $sec;
+			}
+		}
+		$c['body'] = $body;
+		$faq = isset( $c['faq'] ) ? (array) $c['faq'] : array();
+		$q   = array_map( static function ( $f ) { return $f[0]; }, $faq );
+		$add = array(
+			array( 'What is a sizzle reel in TV?', 'In TV, a sizzle reel is a short video, often around 2 minutes, used to pitch a show idea to a network or streamer before the show is made. It shows the host, the format and the tone with real footage, so buyers can picture the series.' ),
+			array( 'What makes a good sizzle reel?', 'A strong first ten seconds, one clear idea, real moments instead of explanations, proof such as reactions or numbers, music that builds, and a clear ending with a name and a contact. Keep it short: cut anything the viewer would skip.' ),
+		);
+		foreach ( $add as $f ) {
+			if ( ! in_array( $f[0], $q, true ) ) {
+				array_unshift( $faq, $f );
+			}
+		}
+		$c['faq'] = $faq;
+		unset( $c );
+		return $pages;
+	},
+	79
+);
