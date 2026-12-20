@@ -83,3 +83,4 @@ Note: on a 429 stop the batch at the first rejection; every request counts towar
 - 18 Dec 2026: IndexNow 7 URLs (video-marketing-agency + 6 linking pages): 200
 - 18 Dec 2026: IndexNow full sitemap, 191 URLs (posts, pages, case studies, local): 200
 - 18 Dec 2026: IndexNow 7 URLs (content-creation-agency + 6 linking pages): 200
+- 20 Dec 2026: IndexNow 1 URL (sizzle-reel): 200
