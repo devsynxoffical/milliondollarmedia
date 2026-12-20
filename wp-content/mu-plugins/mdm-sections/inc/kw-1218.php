@@ -442,11 +442,11 @@ add_filter(
 		);
 		$vs = array(
 			'Sizzle reel vs. trailer vs. highlight reel',
-			'<table><thead><tr><th></th><th>Sizzle reel</th><th>Trailer</th><th>Highlight reel</th></tr></thead><tbody>'
+			'<div class="mdm-ugc__tablewrap"><table><thead><tr><th></th><th>Sizzle reel</th><th>Trailer</th><th>Highlight reel</th></tr></thead><tbody>'
 			. '<tr><td>Goal</td><td>Sell an idea, brand or show to a decision maker</td><td>Get an audience to watch a finished film or show</td><td>Show the best moments of an event or season</td></tr>'
 			. '<tr><td>Viewer</td><td>Networks, investors, sponsors, buyers</td><td>The public</td><td>Attendees, fans, future sponsors</td></tr>'
 			. '<tr><td>Typical length</td><td>1 to 3 minutes</td><td>1 to 2.5 minutes</td><td>1 to 5 minutes</td></tr>'
-			. '</tbody></table>',
+			. '</tbody></table></div>',
 		);
 		$body = isset( $c['body'] ) ? (array) $c['body'] : array();
 		$have = array_map( static function ( $b ) { return $b[0]; }, $body );
