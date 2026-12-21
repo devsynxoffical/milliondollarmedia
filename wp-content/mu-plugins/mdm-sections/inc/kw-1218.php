@@ -473,3 +473,83 @@ add_filter(
 	},
 	79
 );
+
+/*
+ * /ad-creative-agency/: "creative agencies" (2,900/mo, KD 20, Semrush 2 Dec). No impressions yet.
+ * Adds the price to the title, a "types of creative agencies" table for the broad search, the published
+ * ad creative price list, how creative testing works, and two FAQs (performance creative, white label).
+ */
+add_filter(
+	'mdm_seo_meta_map',
+	static function ( $map ) {
+		$map['/ad-creative-agency/'] = array( 'Creative Agencies for Ads: Ad Creatives From $14.97', 'Types of creative agencies and how an ad creative agency works: video, UGC, AI, image and GIF ads from $14.97, with hook testing, in 24 to 48 hours.' );
+		return $map;
+	},
+	30
+);
+
+add_filter(
+	'mdm_landing_pages',
+	static function ( $pages ) {
+		if ( empty( $pages['ad-creative-agency'] ) ) {
+			return $pages;
+		}
+		$c     = &$pages['ad-creative-agency'];
+		$types = array(
+			'Types of creative agencies',
+			'<div class="mdm-ugc__tablewrap"><table><thead><tr><th>Type</th><th>What they make</th><th>Best for</th></tr></thead><tbody>'
+			. '<tr><td>Performance creative agency (us)</td><td>Ad videos, UGC, AI, image and GIF ads in many versions</td><td>Brands running paid social and YouTube ads</td></tr>'
+			. '<tr><td>Brand or design agency</td><td>Logos, brand identity, campaigns, websites</td><td>New brands and rebrands</td></tr>'
+			. '<tr><td>Video production company</td><td>Filmed commercials and brand films</td><td>One polished piece with a crew</td></tr>'
+			. '<tr><td>Content or social agency</td><td>Posts and videos for organic channels</td><td>Steady social posting</td></tr>'
+			. '<tr><td>Full-service ad agency</td><td>Strategy, creative and media buying</td><td>Larger budgets that want one partner</td></tr>'
+			. '</tbody></table></div>'
+			. '<p>Many brands combine two: a brand agency for the look, and a performance creative agency for the ads that run every week. See also <a href="/content-creation-agency/">content creation agency</a> and <a href="/commercial-video-production/">commercial video production</a>.</p>',
+		);
+		$price = array(
+			'Ad creative prices',
+			'<table><thead><tr><th>Creative</th><th>Price</th></tr></thead><tbody>'
+			. '<tr><td>Image ad</td><td>$14.97</td></tr><tr><td>GIF ad</td><td>$24.97</td></tr>'
+			. '<tr><td>Ad video (45 to 60 seconds)</td><td>$34.97</td></tr><tr><td>AI video</td><td>$44.97</td></tr>'
+			. '<tr><td>10 videos / 10 AI videos</td><td>$299 / $349</td></tr><tr><td>30 videos</td><td>$797</td></tr>'
+			. '</tbody></table><p>No retainer. Hooks, captions, music and every size are included.</p>',
+		);
+		$test  = array(
+			'How ad creative testing works',
+			'<ol><li><b>Angles first:</b> two or three reasons to buy, such as price, a result, or a problem solved.</li>'
+			. '<li><b>Hooks second:</b> several openings for each angle on the same body, because the first seconds decide most of the result.</li>'
+			. '<li><b>Formats third:</b> the winning message as UGC, AI, testimonial, image and GIF versions.</li>'
+			. '<li><b>Keep and replace:</b> winners keep running; tired or weak ads are replaced with new hooks.</li></ol>'
+			. '<p>That is why we deliver versions, not one ad. See our <a href="/video-ad-hooks/">video ad hooks</a> guide and <a href="/ugc-ads-examples/">UGC ads examples</a>.</p>',
+		);
+		$body = isset( $c['body'] ) ? (array) $c['body'] : array();
+		$have = array_map( static function ( $b ) { return $b[0]; }, $body );
+		if ( ! in_array( $types[0], $have, true ) ) {
+			array_unshift( $body, $types );
+		}
+		foreach ( array( $price, $test ) as $sec ) {
+			if ( ! in_array( $sec[0], $have, true ) ) {
+				$body[] = $sec;
+			}
+		}
+		$c['body'] = $body;
+		$faq = isset( $c['faq'] ) ? (array) $c['faq'] : array();
+		$q   = array_map( static function ( $f ) { return $f[0]; }, $faq );
+		$add = array(
+			array( 'What is performance creative?', 'Performance creative is ad content made to be measured by results, such as cost per lead, cost per sale or return on ad spend, rather than by looks alone. It is made in many versions so the ad account can find the winners, then refreshed often.' ),
+			array( 'Do you work as a white label creative agency?', 'Yes. Agencies can order ad creatives from us and deliver them to their clients under their own brand, at the same published prices. See our page for agency owners.' ),
+		);
+		foreach ( $add as $f ) {
+			if ( ! in_array( $f[0], $q, true ) ) {
+				$faq[] = $f;
+			}
+		}
+		$c['faq'] = $faq;
+		$rel = isset( $c['related'] ) ? (array) $c['related'] : array();
+		$rel[] = array( '/agency-owners/', 'White label video ads for agencies' );
+		$c['related'] = $rel;
+		unset( $c );
+		return $pages;
+	},
+	80
+);
