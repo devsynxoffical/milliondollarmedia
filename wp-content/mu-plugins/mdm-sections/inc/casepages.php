@@ -588,6 +588,7 @@ function mdm_case_page_html( $item ) {
 				<div class="mdm-casepage__btns">
 					<a class="mdm-ihero__btn is-red" href="<?php echo esc_url( $cta ); ?>">Get results like these <em><?php echo MDM_Sections::arrow_icon(); // phpcs:ignore ?></em></a>
 					<a class="mdm-ihero__btn" href="#story">Read the case study</a>
+					<?php echo function_exists( 'mdm_wa_hero_btn' ) ? mdm_wa_hero_btn() : ''; // phpcs:ignore ?>
 				</div>
 			</div>
 		</section>

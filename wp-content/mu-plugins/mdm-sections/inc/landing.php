@@ -203,6 +203,7 @@ add_shortcode(
 						<div class="mdm-ugc__btns">
 							<a class="mdm-ihero__btn is-red" href="#free-plan"><?php echo esc_html( $c['cta'] ); ?> <em><?php echo MDM_Sections::arrow_icon(); // phpcs:ignore ?></em></a>
 							<a class="mdm-ihero__btn" href="<?php echo esc_url( $cta ); ?>">Book a free strategy call</a>
+							<?php echo function_exists( 'mdm_wa_hero_btn' ) ? mdm_wa_hero_btn( $c['h1'][0] ) : ''; // phpcs:ignore ?>
 						</div>
 					</div>
 					<ul class="mdm-ugc__stats">

@@ -211,7 +211,7 @@ add_shortcode(
 					<span class="mdm-niche__pill">Contact</span>
 					<h1 class="mdm-ugc__h1">Contact Million Dollar Media <span>video ads, UGC ads and video production</span></h1>
 					<p class="mdm-ugc__lead">The fastest way to talk to us is a free strategy call. You can also email or message us on WhatsApp. We work with clients across the United States remotely.</p>
-					<div class="mdm-ugc__btns"><a class="mdm-ihero__btn is-red" href="<?php echo esc_url( $book ); ?>">Book a free strategy call</a></div>
+					<div class="mdm-ugc__btns"><a class="mdm-ihero__btn is-red" href="<?php echo esc_url( $book ); ?>">Book a free strategy call</a><?php echo function_exists( 'mdm_wa_hero_btn' ) ? mdm_wa_hero_btn() : ''; // phpcs:ignore ?></div>
 				</div>
 			</section>
 			<section class="mdm-ugc__sec mdm-lp__alt">
