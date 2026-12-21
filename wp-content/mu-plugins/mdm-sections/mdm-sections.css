@@ -3572,3 +3572,21 @@ html .mdm-ft__links .mdm-ft__panel--locations ul { columns: 3; }
 html .mdm-ft__panel { width: min(600px, 48vw); max-height: min(420px, 60vh); }
 @media (max-width: 900px) { html .mdm-ft__links .mdm-ft__panel--locations ul { columns: 2; } }
 @media (max-width: 600px) { html .mdm-ft__links .mdm-ft__panel ul, html .mdm-ft__links .mdm-ft__panel--locations ul { columns: 1; } }
+/* Footer menus v2 (21 Dec 2026): count badges, titled panel, row links. */
+html .mdm-footer .mdm-ft__grpbtn { gap: 12px; }
+html .mdm-ft__cnt { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 22px; padding: 0 7px; border-radius: 999px; background: #f2f2f4; color: #55555c; font-size: 12px; font-weight: 600; letter-spacing: 0; line-height: 1; transition: background .3s, color .3s; }
+html .mdm-ft__grp:hover .mdm-ft__cnt, html .mdm-ft__grp.is-open .mdm-ft__cnt { background: var(--accent); color: #fff; }
+html .mdm-ft__panel { padding: 14px; border-radius: 16px; border-color: #ececef; box-shadow: 0 24px 60px rgba(17,17,20,.16), 0 2px 6px rgba(17,17,20,.05); }
+html .mdm-ft__panelh { margin: 2px 8px 10px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+html .mdm-ft__links .mdm-ft__panel ul { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 6px !important; columns: auto; }
+html .mdm-ft__links .mdm-ft__panel--locations ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+html .mdm-ft__panel li { margin: 0; }
+html .mdm-ft__links .mdm-ft__panel a { display: flex !important; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px !important; border-radius: 10px; font-size: 14px !important; line-height: 1.3; transition: background .2s, color .2s; }
+html .mdm-ft__links .mdm-ft__panel a i { font-style: normal; opacity: 0; transform: translateX(-4px); transition: opacity .2s, transform .2s; color: var(--accent); }
+html .mdm-ft__links .mdm-ft__panel a:hover { background: #f6f6f8; text-decoration: none; }
+html .mdm-ft__links .mdm-ft__panel a:hover i { opacity: 1; transform: none; }
+@media (max-width: 900px) {
+	html .mdm-ft__links .mdm-ft__panel--locations ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	html .mdm-ft__panel { background: #fafafb; }
+}
+@media (max-width: 600px) { html .mdm-ft__links .mdm-ft__panel ul, html .mdm-ft__links .mdm-ft__panel--locations ul { grid-template-columns: 1fr; } }
