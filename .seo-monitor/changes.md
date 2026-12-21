@@ -462,3 +462,8 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
 ## 21 Dec 2026: footer menus
 - Footer link area: main links (Home, About Us, Case Studies, Pricing, FAQ, Contact) stay visible; Services (13), Industries (10) and Locations (23) are buttons with count badges that open a titled panel on hover (desktop) or tap (mobile). Escape or a click outside closes them.
 - The long "Video production in:" strip is now the Locations panel. Every link is still in the HTML, so crawlers find all service, industry and location pages.
+
+## 21 Dec 2026: WhatsApp click counter + hero WhatsApp button
+- inc/wa-clicks.php: counts clicks on every wa.me link (time, page, source, device, button; no names, numbers or IPs). Admin report at GET /wp-json/mdm/v1/wa-clicks?days=30. Also fires GA4 event whatsapp_click.
+- Green "Chat on WhatsApp" button added to the hero on landing/service pages, all city pages, industry and sub-industry pages, UGC examples, agent pages and case study pages. Prefilled message names the page (e.g. "Video Production in Miami").
+- Verified desktop 1440 and iPhone 13: button visible, white text, no horizontal overflow.
