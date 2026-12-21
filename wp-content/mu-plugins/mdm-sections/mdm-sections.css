@@ -3597,7 +3597,7 @@ html .mdm-ft__links .mdm-ft__panel a:hover i { opacity: 1; transform: none; }
 }
 
 /* WhatsApp hero button (21 Dec 2026) */
-html .mdm-ihero__btn.mdm-wa-btn { background: #25d366 !important; border-color: #25d366 !important; color: #fff !important; display: inline-flex; align-items: center; gap: 10px; }
-html .mdm-ihero__btn.mdm-wa-btn:hover, html .mdm-ihero__btn.mdm-wa-btn:focus-visible { background: #1ebe5b !important; border-color: #1ebe5b !important; color: #fff !important; }
+html body .mdm-ihero__btn.mdm-wa-btn, html body.mdm-service .mdm-ihero__btn.mdm-wa-btn { background: #25d366 !important; border-color: #25d366 !important; color: #fff !important; display: inline-flex; align-items: center; gap: 10px; }
+html body .mdm-ihero__btn.mdm-wa-btn:hover, html body.mdm-service .mdm-ihero__btn.mdm-wa-btn:hover, html body .mdm-ihero__btn.mdm-wa-btn:focus-visible { background: #1ebe5b !important; border-color: #1ebe5b !important; color: #fff !important; }
 html .mdm-ihero__btn.mdm-wa-btn svg { flex: 0 0 auto; }
 @media (max-width: 600px) { html .mdm-ihero__btns .mdm-ihero__btn, html .mdm-casepage__btns .mdm-ihero__btn { flex: 1 1 100%; justify-content: center; } }
