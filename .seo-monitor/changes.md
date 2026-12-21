@@ -458,3 +458,7 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
 
 ## 21 Dec 2026: ad creative agency upgrade
 - /ad-creative-agency/: title "Creative Agencies for Ads: Ad Creatives From $14.97", new sections "Types of creative agencies" (table, scroll wrapper), "Ad creative prices" (published prices) and "How ad creative testing works", new FAQs "What is performance creative?" and "Do you work as a white label creative agency?", related link to /agency-owners/.
+
+## 21 Dec 2026: footer menus
+- Footer link area: main links (Home, About Us, Case Studies, Pricing, FAQ, Contact) stay visible; Services (13), Industries (10) and Locations (23) are buttons with count badges that open a titled panel on hover (desktop) or tap (mobile). Escape or a click outside closes them.
+- The long "Video production in:" strip is now the Locations panel. Every link is still in the HTML, so crawlers find all service, industry and location pages.
