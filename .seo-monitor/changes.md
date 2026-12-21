@@ -455,3 +455,6 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
 
 ## 20 Dec 2026: sizzle reel upgrade
 - /sizzle-reel/: title "What Is a Sizzle Reel? Meaning, Template and Editing", new sections "Sizzle reel template: a 90 second structure" (timed table, labeled as an example), "What to send before a sizzle reel is edited" and "Sizzle reel vs. trailer vs. highlight reel" (table in a scroll wrapper so it fits phones), new FAQs "What is a sizzle reel in TV?" and "What makes a good sizzle reel?". Price stays quoted on a free call.
+
+## 21 Dec 2026: ad creative agency upgrade
+- /ad-creative-agency/: title "Creative Agencies for Ads: Ad Creatives From $14.97", new sections "Types of creative agencies" (table, scroll wrapper), "Ad creative prices" (published prices) and "How ad creative testing works", new FAQs "What is performance creative?" and "Do you work as a white label creative agency?", related link to /agency-owners/.
