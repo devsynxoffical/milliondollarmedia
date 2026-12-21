@@ -126,9 +126,9 @@ function mdm_shortcode_footer( $atts ) {
 			$areas[] = array( 'International (UK, AU, CA, DE, UAE)', '/international/' );
 			$main   = array_values( array_filter( mdm_parse_links( $atts['col1_links'] ), static function ( $l ) { return 'Services' !== $l[0]; } ) );
 			$groups = array(
-				array( 'services', 'Services', mdm_parse_links( $atts['col2_links'] ) ),
-				array( 'industries', 'Industries', array_values( array_filter( mdm_parse_links( $atts['col3_links'] ), static function ( $l ) { return 0 !== strpos( $l[1], '/video-production/los-angeles' ) && '/international/' !== $l[1]; } ) ) ),
-				array( 'locations', 'Locations', $areas ),
+				array( 'services', 'Services', mdm_parse_links( $atts['col2_links'] ), 'What we make' ),
+				array( 'industries', 'Industries', array_values( array_filter( mdm_parse_links( $atts['col3_links'] ), static function ( $l ) { return 0 !== strpos( $l[1], '/video-production/los-angeles' ) && '/international/' !== $l[1]; } ) ), 'Industries we work with' ),
+				array( 'locations', 'Locations', $areas, 'Where we work' ),
 			);
 			?>
 			<div class="mdm-ft__links mdm-ft__links--menu">
@@ -140,11 +140,12 @@ function mdm_shortcode_footer( $atts ) {
 				<div class="mdm-ft__groups">
 					<?php foreach ( $groups as $g ) : ?>
 						<div class="mdm-ft__grp" data-mdm-grp>
-							<button type="button" class="mdm-ft__grpbtn" aria-expanded="false" aria-controls="mdm-ft-<?php echo esc_attr( $g[0] ); ?>"><?php echo esc_html( $g[1] ); ?><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+							<button type="button" class="mdm-ft__grpbtn" aria-expanded="false" aria-controls="mdm-ft-<?php echo esc_attr( $g[0] ); ?>"><span><?php echo esc_html( $g[1] ); ?></span><span class="mdm-ft__cnt"><?php echo (int) count( $g[2] ); ?></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
 							<div class="mdm-ft__panel mdm-ft__panel--<?php echo esc_attr( $g[0] ); ?>" id="mdm-ft-<?php echo esc_attr( $g[0] ); ?>">
+								<p class="mdm-ft__panelh"><?php echo esc_html( $g[3] ); ?></p>
 								<ul>
 									<?php foreach ( $g[2] as $l ) : ?>
-										<li><a href="<?php echo esc_url( home_url( $l[1] ) ); ?>"><?php echo esc_html( $l[0] ); ?></a></li>
+										<li><a href="<?php echo esc_url( home_url( $l[1] ) ); ?>"><span><?php echo esc_html( $l[0] ); ?></span><i aria-hidden="true">&rarr;</i></a></li>
 									<?php endforeach; ?>
 								</ul>
 							</div>
