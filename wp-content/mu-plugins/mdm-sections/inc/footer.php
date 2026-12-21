@@ -105,15 +105,56 @@ function mdm_shortcode_footer( $atts ) {
 		</div>
 
 		<div class="mdm-ft__grid">
-			<div class="mdm-ft__links">
-				<?php foreach ( array( $atts['col1_links'], $atts['col2_links'], $atts['col3_links'] ) as $col ) : ?>
-					<ul>
-						<?php foreach ( mdm_parse_links( $col ) as $l ) : ?>
-							<li><a href="<?php echo esc_url( $l[1] ); ?>"><?php echo esc_html( $l[0] ); ?></a></li>
-						<?php endforeach; ?>
-					</ul>
-				<?php endforeach; ?>
+			<?php
+			// Footer menus (21 Dec 2026): main links stay visible; Services, Industries and Locations are buttons that open on hover or tap.
+			// Every link stays in the HTML, so crawlers still find all service, industry and location pages.
+			$areas = array();
+			if ( function_exists( 'mdm_us_cities' ) ) {
+				$cl = array( array( 'Los Angeles, CA', '/video-production/los-angeles-ca/' ) );
+				foreach ( mdm_us_cities() as $c ) {
+					$cl[] = array( $c['name'] . ', ' . $c['st'], '/video-production/' . $c['slug'] . '/' );
+				}
+				usort( $cl, static function ( $a, $b ) { return strcmp( $a[0], $b[0] ); } );
+				$areas = $cl;
+			}
+			if ( function_exists( 'mdm_us_states' ) ) {
+				foreach ( mdm_us_states() as $sk => $st ) {
+					$areas[] = array( $st['name'], '/video-production/' . $sk . '/' );
+				}
+			}
+			$areas[] = array( 'All US locations', '/video-production/' );
+			$areas[] = array( 'International (UK, AU, CA, DE, UAE)', '/international/' );
+			$main   = array_values( array_filter( mdm_parse_links( $atts['col1_links'] ), static function ( $l ) { return 'Services' !== $l[0]; } ) );
+			$groups = array(
+				array( 'services', 'Services', mdm_parse_links( $atts['col2_links'] ) ),
+				array( 'industries', 'Industries', array_values( array_filter( mdm_parse_links( $atts['col3_links'] ), static function ( $l ) { return 0 !== strpos( $l[1], '/video-production/los-angeles' ) && '/international/' !== $l[1]; } ) ) ),
+				array( 'locations', 'Locations', $areas ),
+			);
+			?>
+			<div class="mdm-ft__links mdm-ft__links--menu">
+				<ul class="mdm-ft__main">
+					<?php foreach ( $main as $l ) : ?>
+						<li><a href="<?php echo esc_url( $l[1] ); ?>"><?php echo esc_html( $l[0] ); ?></a></li>
+					<?php endforeach; ?>
+				</ul>
+				<div class="mdm-ft__groups">
+					<?php foreach ( $groups as $g ) : ?>
+						<div class="mdm-ft__grp" data-mdm-grp>
+							<button type="button" class="mdm-ft__grpbtn" aria-expanded="false" aria-controls="mdm-ft-<?php echo esc_attr( $g[0] ); ?>"><?php echo esc_html( $g[1] ); ?><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+							<div class="mdm-ft__panel mdm-ft__panel--<?php echo esc_attr( $g[0] ); ?>" id="mdm-ft-<?php echo esc_attr( $g[0] ); ?>">
+								<ul>
+									<?php foreach ( $g[2] as $l ) : ?>
+										<li><a href="<?php echo esc_url( home_url( $l[1] ) ); ?>"><?php echo esc_html( $l[0] ); ?></a></li>
+									<?php endforeach; ?>
+								</ul>
+							</div>
+						</div>
+					<?php endforeach; ?>
+				</div>
 			</div>
+			<script>
+			(function(){var gs=document.querySelectorAll('[data-mdm-grp]');gs.forEach(function(g){var b=g.querySelector('button');b.addEventListener('click',function(){var o=!g.classList.contains('is-open');gs.forEach(function(x){x.classList.remove('is-open');x.querySelector('button').setAttribute('aria-expanded','false');});if(o){g.classList.add('is-open');b.setAttribute('aria-expanded','true');}});g.addEventListener('mouseenter',function(){b.setAttribute('aria-expanded','true');});g.addEventListener('mouseleave',function(){if(!g.classList.contains('is-open'))b.setAttribute('aria-expanded','false');});});document.addEventListener('keydown',function(e){if(e.key==='Escape')gs.forEach(function(x){x.classList.remove('is-open');x.querySelector('button').setAttribute('aria-expanded','false');});});document.addEventListener('click',function(e){gs.forEach(function(x){if(!x.contains(e.target)){x.classList.remove('is-open');x.querySelector('button').setAttribute('aria-expanded','false');}});});})();
+			</script>
 
 			<div class="mdm-ft__loop">
 				<h3><?php echo esc_html( $atts['loop_title'] ); ?></h3>
@@ -134,30 +175,6 @@ function mdm_shortcode_footer( $atts ) {
 				<?php endforeach; ?>
 			</div>
 		</div>
-
-		<?php
-		// Areas we serve (16 Dec 2026): every US city and state page linked from every page, so new location pages are found and crawled.
-		$areas = array();
-		if ( function_exists( 'mdm_us_cities' ) ) {
-			$cl = array( array( 'Los Angeles, CA', '/video-production/los-angeles-ca/' ) );
-			foreach ( mdm_us_cities() as $c ) {
-				$cl[] = array( $c['name'] . ', ' . $c['st'], '/video-production/' . $c['slug'] . '/' );
-			}
-			usort( $cl, static function ( $a, $b ) { return strcmp( $a[0], $b[0] ); } );
-			$areas = $cl;
-		}
-		if ( $areas ) :
-			?>
-			<nav class="mdm-ft__areas" aria-label="Areas we serve">
-				<span class="mdm-ft__areas-h">Video production in:</span>
-				<?php foreach ( $areas as $a ) : ?><a href="<?php echo esc_url( home_url( $a[1] ) ); ?>"><?php echo esc_html( $a[0] ); ?></a><?php endforeach; ?>
-				<?php if ( function_exists( 'mdm_us_states' ) ) : ?>
-					<?php foreach ( mdm_us_states() as $sk => $s ) : ?><a href="<?php echo esc_url( home_url( '/video-production/' . $sk . '/' ) ); ?>"><?php echo esc_html( $s['name'] ); ?></a><?php endforeach; ?>
-				<?php endif; ?>
-				<a href="<?php echo esc_url( home_url( '/video-production/' ) ); ?>">All US locations</a>
-				<a href="<?php echo esc_url( home_url( '/international/' ) ); ?>">International</a>
-			</nav>
-		<?php endif; ?>
 
 		<div class="mdm-ft__bottom">
 			<span>© <?php echo esc_html( gmdate( 'Y' ) ); ?> Million Dollar Media</span>
