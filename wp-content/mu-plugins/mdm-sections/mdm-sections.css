@@ -3565,3 +3565,10 @@ html .mdm-ft__links .mdm-ft__panel a:hover { color: var(--accent) !important; te
 	html .mdm-ft__links.mdm-ft__links--menu { grid-template-columns: 1fr !important; }
 	html .mdm-ft__panel ul, html .mdm-ft__panel--locations ul { columns: 1; }
 }
+html .mdm-footer .mdm-ft__grpbtn { font-family: "Poppins", sans-serif !important; font-size: clamp(17px, 1.5vw, 26px) !important; font-weight: 500 !important; letter-spacing: -.04em !important; line-height: 1.15 !important; color: var(--mdm-ink, #111114) !important; background: none !important; border: 0 !important; padding: 0 0 8px !important; text-transform: none !important; }
+html .mdm-footer .mdm-ft__grp:hover .mdm-ft__grpbtn, html .mdm-footer .mdm-ft__grp.is-open .mdm-ft__grpbtn { color: var(--accent) !important; }
+html .mdm-ft__links .mdm-ft__panel ul { display: block !important; columns: 2; column-gap: 24px; gap: 0 !important; }
+html .mdm-ft__links .mdm-ft__panel--locations ul { columns: 3; }
+html .mdm-ft__panel { width: min(600px, 48vw); max-height: min(420px, 60vh); }
+@media (max-width: 900px) { html .mdm-ft__links .mdm-ft__panel--locations ul { columns: 2; } }
+@media (max-width: 600px) { html .mdm-ft__links .mdm-ft__panel ul, html .mdm-ft__links .mdm-ft__panel--locations ul { columns: 1; } }
