@@ -3590,3 +3590,8 @@ html .mdm-ft__links .mdm-ft__panel a:hover i { opacity: 1; transform: none; }
 	html .mdm-ft__panel { background: #fafafb; }
 }
 @media (max-width: 600px) { html .mdm-ft__links .mdm-ft__panel ul, html .mdm-ft__links .mdm-ft__panel--locations ul { grid-template-columns: 1fr; } }
+@media (max-width: 900px) {
+	html .mdm-footer .mdm-ft__panel { width: auto !important; max-height: none !important; overflow: visible !important; }
+	html .mdm-ft__links .mdm-ft__panel a { padding: 9px 8px !important; font-size: 15px !important; }
+	html .mdm-ft__links .mdm-ft__panel a i { opacity: 1; transform: none; }
+}
