@@ -107,6 +107,7 @@ function mdm_industry_hero_html( $slug ) {
 				<div class="mdm-ihero__btns">
 					<a class="mdm-ihero__btn is-red" href="<?php echo esc_url( MDM_Sections::cta_url() ); ?>">Book a free strategy call <em><?php echo MDM_Sections::arrow_icon(); // phpcs:ignore ?></em></a>
 					<a class="mdm-ihero__btn" href="#results">See the results</a>
+					<?php echo function_exists( 'mdm_wa_hero_btn' ) ? mdm_wa_hero_btn( $h[0] ) : ''; // phpcs:ignore ?>
 				</div>
 				<ul class="mdm-ihero__trust">
 					<li><b>247+</b> verified case studies</li>

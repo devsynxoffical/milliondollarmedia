@@ -102,6 +102,7 @@ function mdm_shortcode_ugc_examples() {
 					<div class="mdm-ugc__btns">
 						<a class="mdm-ihero__btn is-red" href="#free-plan">Get UGC ads for your business <em><?php echo MDM_Sections::arrow_icon(); // phpcs:ignore ?></em></a>
 						<a class="mdm-ihero__btn" href="#examples">See the examples</a>
+						<?php echo function_exists( 'mdm_wa_hero_btn' ) ? mdm_wa_hero_btn( 'UGC ads' ) : ''; // phpcs:ignore ?>
 					</div>
 				</div>
 				<ul class="mdm-ugc__stats">
