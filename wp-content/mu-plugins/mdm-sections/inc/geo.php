@@ -99,7 +99,7 @@ add_filter(
 			if ( 'MarketingAgency' === $type ) {
 				$data[ $k ]['name']          = $brand;
 				$data[ $k ]['alternateName'] = 'MDM';
-				$data[ $k ]['telephone']     = '+91 82877 82334'; // the site's WhatsApp business number
+				$data[ $k ]['telephone']     = '+1 (331) 284-3670'; // US phone (WhatsApp stays +91 82877 82334)
 				if ( ! empty( $node['sameAs'] ) ) {
 					$data[ $k ]['sameAs'] = array_values( array_filter( (array) $node['sameAs'], static function ( $u ) { return (bool) preg_match( '#^https?://#', (string) $u ); } ) );
 				}
@@ -197,7 +197,7 @@ add_action(
 		$t  = "# Million Dollar Media\n\n";
 		$t .= '> ' . mdm_brand_sentence() . "\n\n";
 		$t .= "Legal name: Vaishali Media Productions LLC, founded 2019. We also run Meta ad campaigns and funnels for clients. Most creatives are delivered in 24 to 48 hours. Updated: " . gmdate( 'F Y' ) . ".\n\n";
-		$t .= "Business address: 30 N Gould St # 58138, Sheridan, WY 82801, USA. Email: vaishali@milliondollarmedia.us. We work with clients across the USA remotely.\n\n";
+		$t .= "Business address: 30 N Gould St # 58138, Sheridan, WY 82801, USA. Email: vaishali@milliondollarmedia.us. Phone (US): +1 (331) 284-3670. WhatsApp: +91 82877 82334. We work with clients across the USA remotely.\n\n";
 		$t .= "Official profiles: YouTube https://www.youtube.com/@milliondollarmediaofficial | Instagram https://www.instagram.com/milliondollarmediaofficial/ | Facebook https://www.facebook.com/profile.php?id=61583427835259 | LinkedIn https://www.linkedin.com/company/milliondollarmedia | Facebook community https://www.facebook.com/groups/milliondollarmedia\n\n";
 		$t .= "Key facts:\n\n";
 		$t .= "- 247 client case studies published on the site (124 lead generation, 123 e-commerce), each with the client's ad account, dashboard or CRM proof.\n";
