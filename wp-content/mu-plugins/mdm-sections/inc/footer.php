@@ -96,6 +96,7 @@ function mdm_shortcode_footer( $atts ) {
 			<div class="mdm-ft__based mdm-rise" style="--d:.5s">
 				<p class="mdm-ft__note"><i></i><?php echo esc_html( $atts['based'] ); ?></p>
 				<p class="mdm-ft__mail"><a href="<?php echo esc_url( 'mailto:' . $atts['email'] ); ?>"><?php echo esc_html( $atts['email'] ); ?></a></p>
+				<p class="mdm-ft__mail mdm-ft__tel"><a href="tel:+13312843670">+1 (331) 284-3670</a></p>
 				<p class="mdm-ft__addr"><?php echo esc_html( $atts['address'] ); ?></p>
 				<?php echo function_exists( 'mdm_parent_org_line' ) ? '<p class="mdm-ft__addr mdm-ft__parent">' . mdm_parent_org_line() . '</p>' : ''; // phpcs:ignore ?>
 				<p class="mdm-ft__clock" data-tz="<?php echo esc_attr( $atts['timezone'] ); ?>">--:--:--</p>

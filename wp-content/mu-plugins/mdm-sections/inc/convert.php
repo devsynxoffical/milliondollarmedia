@@ -37,8 +37,8 @@ add_action(
 		$cta = function_exists( 'mdm_pricing_call_url' ) ? mdm_pricing_call_url() : MDM_Sections::cta_url();
 		$email = 'vaishali@milliondollarmedia.us';
 		$mail  = 'mailto:' . $email . '?subject=' . rawurlencode( 'Video ads inquiry from milliondollarmedia.us' );
-		$tel   = '+918287782334';
-		$tel_h = '+91 82877 82334';
+		$tel   = '+13312843670';
+		$tel_h = '+1 (331) 284-3670';
 		$wa  = add_query_arg( 'text', rawurlencode( 'Hi! I saw your website and want custom pricing for ad creatives.' ), MDM_Sections::whatsapp_url() );
 		?>
 		<div class="mdm-fcta" data-mdm-fcta>
