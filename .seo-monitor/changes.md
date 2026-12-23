@@ -473,3 +473,7 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
 - Footer contact block shows the US number under the email (footer.php). Contact page lists "Call (US)" plus WhatsApp (agent.php).
 - Schema: MarketingAgency telephone = US number; contactPoint = US sales line + India line (agent.php, geo.php). llms.txt contact line updated.
 - Verified live: call button, footer, contact page, schema and llms.txt.
+
+## 2026-12-23 Daily SEO
+- /video-ad-cost-calculator/ (inc/landing-new30.php): added "How to use the calculator" steps and 3 FAQs (cost to run video ads for a sale, minimum spend, cost per 3-second view). FAQ schema picks them up.
+- seo-ops/plan.md, log.md, daily/2026-12-23.md created: index status of all 190 sitemap URLs.
