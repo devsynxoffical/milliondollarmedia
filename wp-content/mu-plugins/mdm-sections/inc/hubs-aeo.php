@@ -77,6 +77,8 @@ function mdm_hub_data( $slug ) {
 				array(
 					array( 'What is an e-commerce case study?', 'It is a record of one real store or brand campaign: ad spend, revenue and ROAS over a set period, with proof from the Shopify dashboard or a screen recording.' ),
 					array( 'Do you work with dropshipping stores and DTC brands?', 'Yes. Our e-commerce case studies include ' . $top( $ec, 6 ) . '.' ),
+					array( 'What ROAS do your e-commerce case studies show?', 'Of our published e-commerce case studies, 26 report a ROAS. They range from 2.06x to 11.6x, and 22 of the 26 are at 3.5x or higher. The rest report revenue, daily sales or profit margin instead, each with the ad spend where the dashboard shows it.' ),
+					array( 'How much do the video ads behind these results cost?', 'Our published prices are $34.97 per ad video, $44.97 per AI video, $299 for 10 videos and $797 for 30 videos, with no retainer. Ad spend is separate and paid to the ad platform. Ads management for larger brands is quoted on a free call.' ),
 				),
 				$faq_common
 			),
