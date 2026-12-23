@@ -74,6 +74,28 @@ add_action(
 				'callback'            => 'mdm_leads_submit',
 			)
 		);
+		// Admin-only: list saved leads (same data as Leads in wp-admin).
+		register_rest_route(
+			'mdm/v1',
+			'/leads',
+			array(
+				'methods'             => 'GET',
+				'permission_callback' => static function () { return current_user_can( 'manage_options' ); },
+				'callback'            => static function ( $req ) {
+					$days = max( 1, min( 365, (int) ( $req->get_param( 'days' ) ?: 30 ) ) );
+					$q    = get_posts( array( 'post_type' => 'mdm_lead', 'post_status' => 'any', 'numberposts' => 200, 'orderby' => 'date', 'order' => 'DESC', 'date_query' => array( array( 'after' => $days . ' days ago' ) ) ) );
+					$out  = array();
+					foreach ( $q as $l ) {
+						$row = array( 'date' => get_the_date( 'Y-m-d H:i', $l ), 'name' => $l->post_title );
+						foreach ( array( '_email', '_phone', '_website', '_industry', '_budget', '_goal', '_source', '_page', '_mailed' ) as $k ) {
+							$row[ ltrim( $k, '_' ) ] = (string) get_post_meta( $l->ID, $k, true );
+						}
+						$out[] = $row;
+					}
+					return array( 'days' => $days, 'total' => count( $out ), 'leads' => $out );
+				},
+			)
+		);
 		// Admin-only: Vimeo thumbnail proxy, used to review which portfolio videos fit a page.
 		register_rest_route(
 			'mdm/v1',
