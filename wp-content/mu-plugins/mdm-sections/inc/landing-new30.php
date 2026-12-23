@@ -257,7 +257,7 @@ add_filter(
 			),
 			'steps'    => $steps,
 			'industries' => false,
-			'related'  => array( array( '/ecommerce-video-ads/', 'Ecommerce video ads' ), array( '/skincare-video-ads/', 'Skincare video ads' ), array( '/product-video-ads/', 'Product video ads guide' ), array( '/ai-video-ads/', 'AI video ads' ), array( '/video-ad-cost-calculator/', 'Video ad cost calculator' ) ),
+			'related'  => array( array( '/ecommerce-video-ads/', 'Ecommerce video ads' ), array( '/skincare-video-ads/', 'Skincare video ads' ), array( '/product-video-ads/', 'Product video ads guide' ), array( '/ai-video-ads/', 'AI video ads' ), array( '/video-ad-cost-calculator/', 'Video ad cost calculator' ), array( '/case-studies/ecommerce/', 'E-commerce case studies' ) ),
 			'faq'      => array(
 				array( 'How much do supplement video ads cost?', 'Our supplement ad videos cost $34.97 each, AI videos $44.97, 10 videos $299 and 30 videos $797, with no retainer. Static image ads start at $14.97. Your ad spend is a separate budget that you set, and full ads management is quoted on a free call.' ),
 				array( 'Can supplement ads make health claims?', 'Only the claims your brand can support and the platforms allow. Meta and TikTok restrict health claims, so we write around the benefits and claims you already use on your product pages, and we avoid disease, cure and guaranteed result language. Your team approves every script.' ),
@@ -312,7 +312,7 @@ add_filter(
 			),
 			'steps'    => $steps,
 			'industries' => true,
-			'related'  => array( array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/video-ad-agency/', 'Video ad agency' ), array( '/video-ad-hooks/', 'Video ad hooks' ), array( '/video-ad-cost-calculator/', 'Video ad cost calculator' ), array( '/video-ad-agency-vs-freelancer/', 'Agency vs. freelancer' ), array( '/ai-video-marketing-strategies-and-tools/', 'AI video marketing strategies' ) ),
+			'related'  => array( array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/video-ad-agency/', 'Video ad agency' ), array( '/video-ad-hooks/', 'Video ad hooks' ), array( '/video-ad-cost-calculator/', 'Video ad cost calculator' ), array( '/video-ad-agency-vs-freelancer/', 'Agency vs. freelancer' ), array( '/ai-video-marketing-strategies-and-tools/', 'AI video marketing strategies' ), array( '/case-studies/ecommerce/', 'E-commerce case studies' ) ),
 			'faq'      => array(
 				array( 'How much do AI video ads cost?', 'With Million Dollar Media an AI video ad costs $44.97, or $349 for a pack of 10, which works out to $34.90 per video. There is no retainer. AI image ads start at $19.97 and AI GIF ads at $29.97. Your ad spend on the platforms is a separate budget.' ),
 				array( 'Do AI video ads work?', 'They work well for testing many hooks quickly, for explainers and for offer ads, because new versions take minutes instead of a filming day. They work less well for testimonials, where viewers expect a real person. We recommend testing AI versions against UGC versions on the same offer.' ),
@@ -367,7 +367,7 @@ add_filter(
 			),
 			'steps'    => $steps,
 			'industries' => true,
-			'related'  => array( array( '/ugc-ads-examples/', 'UGC ads examples' ), array( '/ai-video-ads/', 'AI video ads' ), array( '/video-ad-hooks/', 'Video ad hooks' ), array( '/skincare-video-ads/', 'Skincare video ads' ), array( '/video-ad-agency-vs-freelancer/', 'Agency vs. freelancer' ) ),
+			'related'  => array( array( '/ugc-ads-examples/', 'UGC ads examples' ), array( '/ai-video-ads/', 'AI video ads' ), array( '/video-ad-hooks/', 'Video ad hooks' ), array( '/skincare-video-ads/', 'Skincare video ads' ), array( '/video-ad-agency-vs-freelancer/', 'Agency vs. freelancer' ), array( '/case-studies/ecommerce/', 'E-commerce case studies' ) ),
 			'faq'      => array(
 				array( 'What is a UGC ad agency?', 'It is an agency that produces user-generated-content style ads for brands: videos that look like a customer or creator filmed them on a phone. A good one writes the hooks, manages creators, edits the footage into ads and delivers several versions so you can test which one brings the most sales or leads.' ),
 				array( 'How much do UGC ads cost?', 'Our UGC-style ad videos cost $34.97 each, 10 for $299 and 30 for $797, with no retainer. That price is for a finished ad, including the script, editing and captions. Your ad spend to run the videos on Facebook, Instagram or TikTok is a separate budget that you set.' ),
