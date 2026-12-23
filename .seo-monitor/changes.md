@@ -467,3 +467,9 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
 - inc/wa-clicks.php: counts clicks on every wa.me link (time, page, source, device, button; no names, numbers or IPs). Admin report at GET /wp-json/mdm/v1/wa-clicks?days=30. Also fires GA4 event whatsapp_click.
 - Green "Chat on WhatsApp" button added to the hero on landing/service pages, all city pages, industry and sub-industry pages, UGC examples, agent pages and case study pages. Prefilled message names the page (e.g. "Video Production in Miami").
 - Verified desktop 1440 and iPhone 13: button visible, white text, no horizontal overflow.
+
+## 23 Dec 2026: US phone number added (owner: "+13312843670")
+- Floating Call button on every page now dials +1 (331) 284-3670 (convert.php). WhatsApp buttons stay on +91 82877 82334.
+- Footer contact block shows the US number under the email (footer.php). Contact page lists "Call (US)" plus WhatsApp (agent.php).
+- Schema: MarketingAgency telephone = US number; contactPoint = US sales line + India line (agent.php, geo.php). llms.txt contact line updated.
+- Verified live: call button, footer, contact page, schema and llms.txt.
