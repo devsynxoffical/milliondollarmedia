@@ -373,12 +373,15 @@ add_action(
 
 /* The business WhatsApp is +1 (331) 284-3670; buttons in page content that still point to older numbers are rewritten. */
 function mdm_fix_old_whatsapp( $html ) {
-	if ( ! is_string( $html ) || ( false === strpos( $html, '9654913015' ) && false === strpos( $html, '8287782334' ) ) ) {
+	if ( ! is_string( $html ) || ( false === strpos( $html, '9654913015' ) && false === strpos( $html, '8287782334' ) && false === strpos( $html, '13312843670"' ) && false === strpos( $html, "13312843670'" ) ) ) {
 		return $html;
 	}
 	$old = array( '%2B919654913015', '+919654913015', '919654913015', '%2B918287782334', '+918287782334', '918287782334', '+91 82877 82334' );
 	$new = array( '%2B13312843670', '+13312843670', '13312843670', '%2B13312843670', '+13312843670', '13312843670', '+1 (331) 284-3670' );
-	return str_replace( $old, $new, $html );
+	$html = str_replace( $old, $new, $html );
+	/* Plain links with no message get the standard greeting. */
+	$greet = esc_url( MDM_Sections::whatsapp_url() );
+	return preg_replace( '#https?://(?:wa\.me|api\.whatsapp\.com/send\?phone=)/?%?2?B?\+?13312843670(?=["\'])#', $greet, $html );
 }
 add_filter( 'the_content', 'mdm_fix_old_whatsapp', 999 );
 add_filter( 'elementor/frontend/the_content', 'mdm_fix_old_whatsapp', 999 );
