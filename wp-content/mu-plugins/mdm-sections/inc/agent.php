@@ -190,7 +190,7 @@ add_filter(
 					array(
 						'@type'             => 'ContactPoint',
 						'contactType'       => 'customer service',
-						'telephone'         => '+91 82877 82334',
+						'telephone'         => '+1 (331) 284-3670',
 						'email'             => 'vaishali@milliondollarmedia.us',
 						'availableLanguage' => 'English',
 					),
@@ -231,7 +231,7 @@ add_shortcode(
 						<li><b>Strategy call:</b> <a href="<?php echo esc_url( $book ); ?>">book a free call</a> to review your offer and see case studies from your industry.</li>
 						<li><b>Email:</b> <a href="mailto:vaishali@milliondollarmedia.us">vaishali@milliondollarmedia.us</a></li>
 						<li><b>Call (US):</b> <a href="tel:+13312843670">+1 (331) 284-3670</a></li>
-						<li><b>WhatsApp:</b> <a href="https://wa.me/918287782334">+91 82877 82334</a></li>
+						<li><b>WhatsApp:</b> <a href="<?php echo esc_url( MDM_Sections::whatsapp_url() ); ?>">+1 (331) 284-3670</a></li>
 						<li><b>Follow us:</b> <a href="https://www.youtube.com/@milliondollarmediaofficial">YouTube</a>, <a href="https://www.instagram.com/milliondollarmediaofficial/">Instagram</a>, <a href="https://www.facebook.com/profile.php?id=61583427835259">Facebook</a>, <a href="https://www.linkedin.com/company/milliondollarmedia">LinkedIn</a> and our <a href="https://www.facebook.com/groups/milliondollarmedia">Facebook community</a></li>
 						<li><b>Business address:</b> 30 N Gould St # 58138, Sheridan, WY 82801, USA</li><?php if ( function_exists( 'mdm_parent_org_line' ) ) : ?><li><b>Parent company:</b> <?php echo mdm_parent_org_line(); // phpcs:ignore ?></li><?php endif; ?>
 						<li><b>Company:</b> Million Dollar Media (Vaishali Media Productions LLC)</li>
@@ -270,7 +270,7 @@ add_action(
 		$data = array(
 			'prices'   => array_map( static function ( $r ) { return array( 'format' => $r[0], 'price' => $r[1], 'unit' => $r[2] ); }, function_exists( 'mdm_landing_price_rows' ) ? mdm_landing_price_rows() : array() ),
 			'services' => array_map( static function ( $s ) { return array( 'name' => $s[0], 'url' => $s[1], 'description' => $s[2] ); }, $services ),
-			'contact'  => array( 'book_call' => home_url( '/book-your-call/' ), 'contact_page' => home_url( '/contact/' ), 'email' => 'vaishali@milliondollarmedia.us', 'phone_us' => '+1 (331) 284-3670', 'whatsapp' => '+91 82877 82334', 'address' => '30 N Gould St # 58138, Sheridan, WY 82801, USA' ),
+			'contact'  => array( 'book_call' => home_url( '/book-your-call/' ), 'contact_page' => home_url( '/contact/' ), 'email' => 'vaishali@milliondollarmedia.us', 'phone_us' => '+1 (331) 284-3670', 'whatsapp' => '+1 (331) 284-3670', 'address' => '30 N Gould St # 58138, Sheridan, WY 82801, USA' ),
 			'cases'    => array( 'all' => home_url( '/case-studies/' ), 'lead_generation' => home_url( '/case-studies/lead-generation/' ), 'ecommerce' => home_url( '/case-studies/ecommerce/' ) ),
 		);
 		?>

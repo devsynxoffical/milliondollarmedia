@@ -102,8 +102,10 @@ final class MDM_Sections {
 		return apply_filters( 'mdm_cta_url', home_url( '/book-your-call/' ) );
 	}
 
-	public static function whatsapp_url() {
-		return apply_filters( 'mdm_whatsapp_url', 'https://wa.me/918287782334' );
+	/** Business WhatsApp (US number). Every chat opens with a greeting that names the company and the website. */
+	public static function whatsapp_url( $msg = '' ) {
+		$msg = '' !== $msg ? $msg : 'Hello Million Dollar Media! I found you on milliondollarmedia.us and want to know more about your video ads.';
+		return apply_filters( 'mdm_whatsapp_url', 'https://wa.me/13312843670?text=' . rawurlencode( $msg ) );
 	}
 
 	public static function upload_url( $relative ) {

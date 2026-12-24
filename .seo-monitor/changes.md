@@ -477,3 +477,6 @@ Authority: 38 backlinks from 35 domains, spam score 59, rank 0 (OpenSEO, 2026-11
 ## 2026-12-23 Daily SEO
 - /video-ad-cost-calculator/ (inc/landing-new30.php): added "How to use the calculator" steps and 3 FAQs (cost to run video ads for a sale, minimum spend, cost per 3-second view). FAQ schema picks them up.
 - seo-ops/plan.md, log.md, daily/2026-12-23.md created: index status of all 190 sitemap URLs.
+
+## 2026-12-24 WhatsApp number
+- All WhatsApp buttons and links now use +1 (331) 284-3670 with a greeting that names Million Dollar Media and the website. Old numbers in page content are rewritten.
