@@ -195,7 +195,7 @@ add_filter(
 			),
 			'steps'    => $steps,
 			'industries' => false,
-			'related'  => array( array( '/ecommerce-video-ads/', 'Ecommerce video ads' ), array( '/supplement-video-ads/', 'Supplement video ads' ), array( '/product-video-ads/', 'Product video ads guide' ), array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/video-ad-cost-calculator/', 'Video ad cost calculator' ) ),
+			'related'  => array( array( '/ecommerce-video-ads/', 'Ecommerce video ads' ), array( '/supplement-video-ads/', 'Supplement video ads' ), array( '/product-video-ads/', 'Product video ads guide' ), array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/video-ad-cost-calculator/', 'Video ad cost calculator' ), array( '/portfolio/', 'Video ad examples' ) ),
 			'faq'      => array(
 				array( 'How much do skincare video ads cost?', 'Our skincare ad videos cost $34.97 each, AI videos $44.97, 10 videos $299 and 30 videos $797, with no retainer. Your ad spend is a separate budget. Most brands start with 10 videos so they can test several hooks on the same product before scaling the winner.' ),
 				array( 'Do skincare ads need real creators?', 'Real skin and real application usually sell skincare best, so most of our skincare ads use UGC creators or footage of real customers. AI videos work for explainers and offer ads, but we do not use them to fake results on skin. We will tell you which format fits each angle.' ),
@@ -257,7 +257,7 @@ add_filter(
 			),
 			'steps'    => $steps,
 			'industries' => false,
-			'related'  => array( array( '/ecommerce-video-ads/', 'Ecommerce video ads' ), array( '/skincare-video-ads/', 'Skincare video ads' ), array( '/product-video-ads/', 'Product video ads guide' ), array( '/ai-video-ads/', 'AI video ads' ), array( '/video-ad-cost-calculator/', 'Video ad cost calculator' ), array( '/case-studies/ecommerce/', 'E-commerce case studies' ) ),
+			'related'  => array( array( '/ecommerce-video-ads/', 'Ecommerce video ads' ), array( '/skincare-video-ads/', 'Skincare video ads' ), array( '/product-video-ads/', 'Product video ads guide' ), array( '/ai-video-ads/', 'AI video ads' ), array( '/video-ad-cost-calculator/', 'Video ad cost calculator' ), array( '/case-studies/ecommerce/', 'E-commerce case studies' ), array( '/portfolio/', 'Video ad examples' ) ),
 			'faq'      => array(
 				array( 'How much do supplement video ads cost?', 'Our supplement ad videos cost $34.97 each, AI videos $44.97, 10 videos $299 and 30 videos $797, with no retainer. Static image ads start at $14.97. Your ad spend is a separate budget that you set, and full ads management is quoted on a free call.' ),
 				array( 'Can supplement ads make health claims?', 'Only the claims your brand can support and the platforms allow. Meta and TikTok restrict health claims, so we write around the benefits and claims you already use on your product pages, and we avoid disease, cure and guaranteed result language. Your team approves every script.' ),
@@ -312,7 +312,7 @@ add_filter(
 			),
 			'steps'    => $steps,
 			'industries' => true,
-			'related'  => array( array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/video-ad-agency/', 'Video ad agency' ), array( '/video-ad-hooks/', 'Video ad hooks' ), array( '/video-ad-cost-calculator/', 'Video ad cost calculator' ), array( '/video-ad-agency-vs-freelancer/', 'Agency vs. freelancer' ), array( '/ai-video-marketing-strategies-and-tools/', 'AI video marketing strategies' ), array( '/case-studies/ecommerce/', 'E-commerce case studies' ) ),
+			'related'  => array( array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/video-ad-agency/', 'Video ad agency' ), array( '/video-ad-hooks/', 'Video ad hooks' ), array( '/video-ad-cost-calculator/', 'Video ad cost calculator' ), array( '/video-ad-agency-vs-freelancer/', 'Agency vs. freelancer' ), array( '/ai-video-marketing-strategies-and-tools/', 'AI video marketing strategies' ), array( '/case-studies/ecommerce/', 'E-commerce case studies' ), array( '/portfolio/', 'Video ad examples' ) ),
 			'faq'      => array(
 				array( 'How much do AI video ads cost?', 'With Million Dollar Media an AI video ad costs $44.97, or $349 for a pack of 10, which works out to $34.90 per video. There is no retainer. AI image ads start at $19.97 and AI GIF ads at $29.97. Your ad spend on the platforms is a separate budget.' ),
 				array( 'Do AI video ads work?', 'They work well for testing many hooks quickly, for explainers and for offer ads, because new versions take minutes instead of a filming day. They work less well for testimonials, where viewers expect a real person. We recommend testing AI versions against UGC versions on the same offer.' ),
