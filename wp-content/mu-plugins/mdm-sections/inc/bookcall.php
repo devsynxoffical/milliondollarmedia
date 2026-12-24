@@ -54,7 +54,7 @@ function mdm_shortcode_bookcall( $atts ) {
 					<div><b>$100M+</b><span>client revenue</span></div>
 					<div><b>247</b><span>case studies</span></div>
 				</div>
-				<p class="mdm-book__alt">Prefer chat? <a href="<?php echo esc_url( add_query_arg( 'text', rawurlencode( 'Hi! I want custom pricing for ad creatives.' ), MDM_Sections::whatsapp_url() ) ); ?>" target="_blank" rel="noopener">Message us on WhatsApp →</a></p>
+				<p class="mdm-book__alt">Prefer chat? <a href="<?php echo esc_url( MDM_Sections::whatsapp_url( 'Hello Million Dollar Media! I found you on milliondollarmedia.us and want custom pricing for ad creatives.' ) ); ?>" target="_blank" rel="noopener">Message us on WhatsApp →</a></p>
 			</div>
 			<div class="mdm-book__cal">
 				<div class="mdm-book__cal-head"><span class="mdm-book__live"><i></i>Free 15-minute call</span><b>Pick a time that suits you</b></div>

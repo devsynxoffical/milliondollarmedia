@@ -39,7 +39,7 @@ add_action(
 		$mail  = 'mailto:' . $email . '?subject=' . rawurlencode( 'Video ads inquiry from milliondollarmedia.us' );
 		$tel   = '+13312843670';
 		$tel_h = '+1 (331) 284-3670';
-		$wa  = add_query_arg( 'text', rawurlencode( 'Hi! I saw your website and want custom pricing for ad creatives.' ), MDM_Sections::whatsapp_url() );
+		$wa  = MDM_Sections::whatsapp_url( 'Hello Million Dollar Media! I found you on milliondollarmedia.us and want custom pricing for ad creatives.' );
 		?>
 		<div class="mdm-fcta" data-mdm-fcta>
 			<a class="mdm-fcta__book" href="<?php echo esc_url( $cta ); ?>" tabindex="-1" aria-hidden="true">

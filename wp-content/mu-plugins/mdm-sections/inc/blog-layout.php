@@ -45,7 +45,7 @@ add_filter(
 		}
 
 		$cta  = class_exists( 'MDM_Sections' ) ? MDM_Sections::cta_url() : home_url( '/book-your-call/' );
-		$wa   = class_exists( 'MDM_Sections' ) ? add_query_arg( 'text', rawurlencode( 'Hi! I read "' . wp_strip_all_tags( get_the_title() ) . '" and want help with my ads.' ), MDM_Sections::whatsapp_url() ) : '';
+		$wa   = class_exists( 'MDM_Sections' ) ? MDM_Sections::whatsapp_url( 'Hello Million Dollar Media! I read "' . wp_strip_all_tags( get_the_title() ) . '" on milliondollarmedia.us and want help with my ads.' ) : '';
 		$card = '<div class="mdm-sidecta">'
 			. '<p class="mdm-sidecta__tag">Done for you</p>'
 			. '<p class="mdm-sidecta__title">Want ads like these for your business?</p>'
