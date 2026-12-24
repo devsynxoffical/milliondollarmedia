@@ -19,7 +19,7 @@ function mdm_seo_meta_map() {
 			'/'                                        => array( 'Million Dollar Media: Video Ads, UGC Ads and VSLs', 'Million Dollar Media is a video ad agency for brands and local businesses: UGC ads, VSLs and AI videos in 24 to 48 hours, with 247 published case studies.' ),
 			'/portfolio/'                              => array( 'Video Ad Examples & Portfolio | Million Dollar Media', 'Watch real video ad examples we produced for HVAC, solar, SaaS, supplements, recruitment and more: hooks, UGC ads, VSLs and short-form ads.' ),
 			'/case-studies/'                           => array( '247 Video Ad Case Studies: Lead Gen & E-commerce Results', 'Real results from client ad accounts: 124 lead generation and 123 e-commerce case studies with cost per lead, ROAS and revenue. Proof, not promises.' ),
-			'/case-studies/lead-generation/'           => array( 'Lead Generation Case Studies: 124 Real Campaigns & CPLs', '124 lead gen campaigns for roofing, MVA, mortgage, MedSpa, coaching and more, with real ad spend, cost per lead and booked calls. Watch the proof videos.' ),
+			'/case-studies/lead-generation/'           => array( 'Lead Generation Case Studies: 124 Real Campaigns & CPLs', '124 lead generation case studies and campaign examples for roofing, MVA, mortgage, med spa, coaching and more, with real ad spend, cost per lead and booked calls.' ),
 			'/case-studies/ecommerce/'                 => array( 'E-commerce & DTC Case Studies: 123 Results With ROAS', '123 e-commerce and DTC brand results from Shopify dashboards and screen recordings: revenue, ROAS and margins scaled with Meta video ads.' ),
 			'/our-story/'                              => array( 'About Million Dollar Media: Video Ad Agency Since 2019', 'Meet the team behind Million Dollar Media: 12+ years in performance creative, $50M+ in ad spend managed and done-for-you video ads for 500+ brands.' ),
 			'/book-your-call/'                         => array( 'Book a Free Strategy Call | Million Dollar Media', 'Book a free 15-minute strategy call. We review your offer and ads, show matching case studies and map a video ad plan to get you more leads and sales.' ),
@@ -31,7 +31,7 @@ function mdm_seo_meta_map() {
 			'/mva/'                                    => array( 'MVA Video Ads for Personal Injury Law Firms', 'MVA video ads for personal injury firms: exclusive, OTP-verified leads from video ads and funnels, including 8,810 leads at $7.61 each.' ),
 			'/real-estate-video-marketing/'                            => array( 'Real Estate Video Marketing for Agents and Investors', 'Real estate video marketing for agents, investors and brokerages. Listing videos, agent intros and video ads that bring leads. Get a free video plan.' ),
 			'/solar/'                                  => array( 'Solar Video Ads & Video Marketing for Solar Installers', 'Solar video ads and lead generation for installers: scroll-stopping creatives and funnels that reach homeowners with real interest. See our solar results.' ),
-			'/saas/'                                   => array( 'SaaS Video Production & Video Ads That Drive Sales', 'SaaS video production and paid video ads: demo, explainer and UGC-style ads that drive trials, demos and revenue, with 24–48 hour creative turnaround.' ),
+			'/saas/'                                   => array( 'SaaS Video Production & Video Ads That Drive Sales', 'SaaS video production and paid video ads: demo, explainer and UGC-style ads that drive trials, demos and revenue, with 24 to 48 hour creative turnaround.' ),
 			'/agency-owners/'                          => array( 'White Label Video Ads for Marketing Agencies', 'White label video ad production for marketing agencies: on-brand creatives for your clients in 24 to 48 hours. See our 9 agency case studies.' ),
 			'/home-service-business/'                  => array( 'Home Service Marketing Agency for Video Ads & Leads', 'Video ads and lead generation for home service businesses: HVAC, plumbing, solar, remodeling and home care. Real campaigns and real costs per lead.' ),
 			'/strategic-video-marketing-for-coaches/'  => array( 'Video Marketing & Facebook Ads for Coaches', 'Done-for-you video marketing and Facebook ads for coaches and consultants. See 17 coaching case studies, including $115K from one campaign. Book a call.' ),
@@ -170,7 +170,7 @@ function mdm_seo_niches() {
 			'niches' => array( 'Roofing' ),
 			'h2'     => 'Roofing video ads that bring real homeowners, not tire-kickers',
 			'p'      => array(
-				'Most roofing companies pay $40–$80 for a single lead from shared lead vendors. We run your own roofing video ads instead: short video creatives that show your crew, your work and your offer, sent to homeowners in your service area and qualified by a short form before they reach your phone.',
+				'Most roofing companies pay $40 to $80 for a single lead from shared lead vendors. We run your own roofing video ads instead: short video creatives that show your crew, your work and your offer, sent to homeowners in your service area and qualified by a short form before they reach your phone.',
 				'Across our 11 roofing campaigns we have generated 686 website leads in 8 days for a Texas roofer, 537 leads at $4.27 each and 215 leads at $12.79 on $2,749 of spend. Every number below comes from a client ad account, and you can open each one to see the proof.',
 			),
 			'faq'    => array(
@@ -200,8 +200,8 @@ function mdm_seo_niches() {
 				'Below are real home service campaigns from our case studies, including 337 kitchen remodeling appointments in 19 days and 180 home care leads in 14 days. Plumbing campaigns follow the same creative, targeting and lead-qualification system.',
 			),
 			'faq'    => array(
-				array( 'What plumbing videos should I make first?', 'Start with a 30–60 second introduction to your company, one video per core service (drains, water heaters, leaks) and short customer testimonials. These cover search, social and ads.' ),
-				array( 'Can you produce videos without a film crew on site?', 'Yes. Our AI-assisted editing works with phone footage you record using our shot list, so you get finished ads in 24–48 hours without a production day.' ),
+				array( 'What plumbing videos should I make first?', 'Start with a 30 to 60 second introduction to your company, one video per core service (drains, water heaters, leaks) and short customer testimonials. These cover search, social and ads.' ),
+				array( 'Can you produce videos without a film crew on site?', 'Yes. Our AI-assisted editing works with phone footage you record using our shot list, so you get finished ads in 24 to 48 hours without a production day.' ),
 				array( 'Do you also run the ads?', 'Yes, we can run the Meta campaigns and lead forms for you, or deliver the videos for your in-house team.' ),
 			),
 		),
@@ -241,7 +241,7 @@ function mdm_seo_niches() {
 			'faq'    => array(
 				array( 'What types of real estate videos work best as ads?', 'Seller offers ("what is my home worth"), new listing tours and short market updates perform best for our clients. We test hooks for each and keep the winners.' ),
 				array( 'Do you work with mortgage and refinance companies?', 'Yes. Mortgage and refinance campaigns use the same system, with verified leads and compliance-friendly creative.' ),
-				array( 'Can you edit footage I already have?', 'Yes. Send your listing photos and clips and we turn them into finished ads in 24–48 hours.' ),
+				array( 'Can you edit footage I already have?', 'Yes. Send your listing photos and clips and we turn them into finished ads in 24 to 48 hours.' ),
 			),
 		),
 		'solar'                                 => array(
@@ -249,7 +249,7 @@ function mdm_seo_niches() {
 			'h2'     => 'Solar ads that reach homeowners with real interest',
 			'p'      => array(
 				'Solar buyers need proof before they book a consultation: savings, financing and installs in their area. Our solar video ads show exactly that, and a qualifying funnel checks home ownership and bill size so your setters call people who can actually go solar.',
-				'In our solar campaigns we generated 300 leads at $14.71 each while other installers were paying $80–$100 CPMs, and 232 qualified leads in 15 days for another solar client.',
+				'In our solar campaigns we generated 300 leads at $14.71 each while other installers were paying $80 to $100 CPMs, and 232 qualified leads in 15 days for another solar client.',
 			),
 			'faq'    => array(
 				array( 'Do you qualify solar leads?', 'Yes. The funnel asks about home ownership, roof and monthly electric bill, and phone verification removes fake numbers.' ),
@@ -267,7 +267,7 @@ function mdm_seo_niches() {
 			'faq'    => array(
 				array( 'What SaaS video formats do you make?', 'Product demos, short explainers, founder-led ads and UGC-style testimonials, each cut in several lengths and aspect ratios for testing.' ),
 				array( 'Do you need access to our product?', 'A screen recording or a demo account is enough. We script the video around one clear use case and your best customer outcome.' ),
-				array( 'How quickly do you deliver?', 'Most creatives are delivered in 24–48 hours after the brief, so you can keep testing new angles every week.' ),
+				array( 'How quickly do you deliver?', 'Most creatives are delivered in 24 to 48 hours after the brief, so you can keep testing new angles every week.' ),
 			),
 		),
 		'agency-owners'                         => array(
