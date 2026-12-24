@@ -55,13 +55,15 @@ function mdm_hub_data( $slug ) {
 	if ( 'lead-generation' === $slug ) {
 		return array(
 			'q'     => 'What results do video ads get for lead generation?',
-			'short' => 'Million Dollar Media has published ' . $nl . ' lead generation case studies with real ad spend, cost per lead and booked calls. Results include 8,810 MVA leads at $7.61 each and 326 HVAC leads at $5.57 each.',
+			'short' => 'Million Dollar Media has published ' . $nl . ' lead generation case studies, each a real campaign with ad spend, leads or booked calls and proof from the ad account or CRM. Of the 41 that report a cost per lead, 18 came in under $10. Results include 8,810 MVA leads at $7.61 each and 326 HVAC leads at $5.57 each.',
 			'facts' => array( 'Case studies: ' . $nl . ' lead generation campaigns', 'Largest industries: ' . $top( $lg, 5 ), 'Proof: ad account, CRM or screen recording for each case', 'Updated: ' . gmdate( 'F Y' ) ),
 			'res'   => $lg_results,
 			'faq'   => array_merge(
 				array(
 					array( 'What is a lead generation case study?', 'It is a record of one real campaign: the offer, the ad spend, how many leads or booked calls it produced and what each lead cost, with proof from the ad account or CRM.' ),
 					array( 'Which industries are in your lead generation case studies?', 'The largest groups are ' . $top( $lg, 6 ) . '. Use the filters on this page to see the ones closest to your business.' ),
+					array( 'What cost per lead do your lead generation case studies show?', 'Of our published lead generation case studies, 41 report a cost per lead. They range from $0.50 to $150, with a median of $11.57, and 18 came in under $10. The rest report booked calls, appointments, registrations or revenue instead.' ),
+					array( 'How much do the video ads behind these campaigns cost?', 'Our published prices are $34.97 per ad video, $44.97 per AI video, $299 for 10 videos and $797 for 30 videos, with no retainer. Ad spend is separate and paid to the ad platform. Ads management is quoted on a free call.' ),
 				),
 				$faq_common
 			),
@@ -119,6 +121,7 @@ add_filter(
 					<h3>Example results from these case studies</h3>
 					<ul><?php foreach ( $d['res'] as $r ) : ?><li><?php echo esc_html( $r ); ?></li><?php endforeach; ?></ul>
 					<p>See how we make the ads behind these results: <a href="<?php echo esc_url( home_url( '/video-ad-agency/' ) ); ?>">video ad agency</a>, <a href="<?php echo esc_url( home_url( '/ecommerce-video-ads/' ) ); ?>">ecommerce video ads</a> and <a href="<?php echo esc_url( home_url( '/portfolio/' ) ); ?>">video ad examples</a>.</p>
+					<?php if ( 'case-studies' === $slug ) : ?><p>Browse by type: <a href="<?php echo esc_url( home_url( '/case-studies/lead-generation/' ) ); ?>">lead generation case studies</a> and <a href="<?php echo esc_url( home_url( '/case-studies/ecommerce/' ) ); ?>">e-commerce case studies</a>.</p><?php endif; ?>
 				</div>
 			</section>
 			<section class="mdm-ugc__sec">

@@ -133,7 +133,7 @@ add_filter(
 			),
 			'steps'    => $steps,
 			'industries' => true,
-			'related'  => array( array( '/video-production/los-angeles-ca/', 'Video production in Los Angeles' ), array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/ai-video-ads/', 'AI video ads' ), array( '/video-ad-cost-calculator/', 'Video ad cost calculator' ) ),
+			'related'  => array( array( '/video-production/los-angeles-ca/', 'Video production in Los Angeles' ), array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/ai-video-ads/', 'AI video ads' ), array( '/video-ad-cost-calculator/', 'Video ad cost calculator' ), array( '/case-studies/lead-generation/', 'Lead generation case studies' ) ),
 			'faq'      => array(
 				array( 'How much do med spa video ads cost?', 'Our med spa ad videos cost $34.97 each, AI videos $44.97, and a pack of 10 videos $299, with no retainer. Your ad spend on Facebook and Instagram is a separate budget that you set. Running the campaigns for you is quoted on a free call, because it depends on the number of clinics and offers.' ),
 				array( 'Which treatments work best in video ads?', 'Treatments with a clear visible result and a simple first step tend to work well, such as Botox, fillers and RF microneedling. Our published med spa campaigns include a $450 Botox offer and an RF microneedling offer across 3 clinics. We test several hooks for each treatment and keep the one with the lowest cost per booking.' ),
@@ -471,7 +471,7 @@ add_filter(
 			'cases'    => array( 'cat' => 'all', 'title' => 'Results from our video ads', 'subtitle' => 'Real ad accounts, dashboards and screen recordings.' ),
 			'steps'    => $steps,
 			'industries' => false,
-			'related'  => array( array( '/how-much-do-video-ads-cost/', 'How much video ads cost' ), array( '/video-ad-agency/', 'Video ad agency' ), array( '/ai-video-ads/', 'AI video ads' ), array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/video-ad-agency-vs-freelancer/', 'Agency vs. freelancer' ) ),
+			'related'  => array( array( '/how-much-do-video-ads-cost/', 'How much video ads cost' ), array( '/video-ad-agency/', 'Video ad agency' ), array( '/ai-video-ads/', 'AI video ads' ), array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/video-ad-agency-vs-freelancer/', 'Agency vs. freelancer' ), array( '/case-studies/lead-generation/', 'Lead generation case studies' ) ),
 			'faq'      => array(
 				array( 'How is the video ad cost calculated?', 'The calculator adds production and ad spend. Production uses our published packs in the cheapest order: 30 videos for $797, then 10 for $299, then single videos at $34.97. AI videos use 10 for $349, then $44.97 each. Ad spend is your daily budget multiplied by the number of days.' ),
 				array( 'How many video ads should I start with?', 'Most accounts start with 3 to 10 versions of the same offer with different hooks. Ten videos cost $299 with us, which is $29.90 each, and gives enough versions to find a winner. Then make new versions of the winner instead of starting from scratch.' ),
