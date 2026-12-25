@@ -348,7 +348,7 @@ add_filter(
 			),
 			'steps'    => $steps,
 			'industries' => true,
-			'related'  => array( array( '/content-creation-agency/', 'Content creation agency' ), array( '/video-editing-services/', 'Video editing services' ), array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/commercial-video-production/', 'Commercial video production' ), array( '/video-ad-hooks/', 'Video ad hooks' ) ),
+			'related'  => array( array( '/content-creation-agency/', 'Content creation agency' ), array( '/video-editing-services/', 'Video editing services' ), array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/commercial-video-production/', 'Commercial video production' ), array( '/video-ad-hooks/', 'Video ad hooks' ), array( '/video-ad-specs/', 'Video ad specs' ) ),
 			'faq'      => array(
 				array( 'How much does social media video production cost?', 'Our social videos cost $34.97 each, $299 for 10 and $797 for 30, with AI videos at $44.97 and no retainer. That price includes the script, editing, captions and the sizes you need. Ad spend, if you run the videos as ads, is a separate budget.' ),
 				array( 'How long should a social media video be?', 'Most short-form videos work best between 15 and 60 seconds. Our standard ad videos run 45 to 60 seconds, and we cut shorter versions of the same video to test. The hook in the first seconds matters more than the total length.' ),
