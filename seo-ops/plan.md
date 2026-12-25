@@ -89,3 +89,12 @@ Action: owner requests indexing in Search Console (URL Inspection, Request index
 
 - /video-ad-specs/ (post 5065, last edit 11 Dec): "instagram video ad specs" 23.4, "youtube shorts ad specs" 12.5, "youtube ad specs" 20. Needs specs checked against each platform's own help pages before editing.
 - /case-studies/ (position 23), /case-studies/lead-generation/ (17.2), /ugc-ads-examples/ (23.4, hero edit 21 Dec, free 28 Dec).
+
+## Dropped pages and sitemap dates (found 25 Dec)
+- /commercial-video-production/ (about 100 impr a day, "commercial video production" pos 41) fell to 0 on 2 Dec; /video-ad-production/ (about 40 a day, pos 14 to 25) fell to 0 on 6 Dec; /ctv-ads/ (about 35 a day, pos 20 to 24) fell to 0 on 14 Dec.
+- All three stay indexed and self-canonical, but Google had not recrawled them since 25 Nov, 29 Nov and 6 Dec, so it never saw the 17 to 18 Dec upgrades.
+- Generic "video ad production", "advertising video production", "sales video production" queries now show /video-production/los-angeles-ca/ at pos 43 to 60 instead of the guide at pos 14 (wrong page chosen, much lower).
+- Cause found: sitemap lastmod only moves when a page is saved in WordPress. Code changes (mu-plugin) never updated it, so the sitemap told Google these pages were unchanged since November (portfolio since July).
+- Fix 25 Dec: resaved 16 pages whose content changed in code (no content change), lastmod now 25 Dec, IndexNow sent.
+- RULE for every run from now: after deploying a code change to a page, resave that page through the REST API (POST {"status":"publish"}) so its sitemap lastmod is current, then IndexNow.
+- Watch: if the 3 pages are not recrawled by 1 Jan, request indexing in Search Console (owner) or use the Indexing API once the key is set. Then judge whether the LA page still takes the generic queries.
