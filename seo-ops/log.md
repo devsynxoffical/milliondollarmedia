@@ -6,3 +6,4 @@ Daily runs. Details per day in seo-ops/daily/.
 - 2026-12-23 PM: /case-studies/ecommerce/ 2 FAQs (ROAS range, prices), 3 internal links in; all live and checked. Indexing API skipped (no key).
 - 2026-12-24 AM: lead generation case studies intent fix (answer, 2 FAQs, meta), 3 internal links in, 7 dash fixes; 10 pages live and checked. Indexing API skipped (no key).
 - 2026-12-24 PM: /portfolio/ answer, formats subtopic, 2 FAQs, schema match; 3 internal links in; all live and checked. Indexing API skipped (no key).
+- 2026-12-25 AM: /what-is-a-vsl/ answer, funnel section, 2 FAQs, dash fix; 6 internal links in (3 to VSL guide, 3 to video ad production); all live and checked. Indexing API skipped (no key).
