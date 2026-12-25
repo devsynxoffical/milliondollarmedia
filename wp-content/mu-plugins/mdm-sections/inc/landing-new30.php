@@ -195,7 +195,7 @@ add_filter(
 			),
 			'steps'    => $steps,
 			'industries' => false,
-			'related'  => array( array( '/ecommerce-video-ads/', 'Ecommerce video ads' ), array( '/supplement-video-ads/', 'Supplement video ads' ), array( '/product-video-ads/', 'Product video ads guide' ), array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/video-ad-cost-calculator/', 'Video ad cost calculator' ), array( '/portfolio/', 'Video ad examples' ) ),
+			'related'  => array( array( '/ecommerce-video-ads/', 'Ecommerce video ads' ), array( '/supplement-video-ads/', 'Supplement video ads' ), array( '/product-video-ads/', 'Product video ads guide' ), array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/video-ad-cost-calculator/', 'Video ad cost calculator' ), array( '/portfolio/', 'Video ad examples' ), array( '/video-ad-production/', 'Video ad production' ) ),
 			'faq'      => array(
 				array( 'How much do skincare video ads cost?', 'Our skincare ad videos cost $34.97 each, AI videos $44.97, 10 videos $299 and 30 videos $797, with no retainer. Your ad spend is a separate budget. Most brands start with 10 videos so they can test several hooks on the same product before scaling the winner.' ),
 				array( 'Do skincare ads need real creators?', 'Real skin and real application usually sell skincare best, so most of our skincare ads use UGC creators or footage of real customers. AI videos work for explainers and offer ads, but we do not use them to fake results on skin. We will tell you which format fits each angle.' ),
@@ -367,7 +367,7 @@ add_filter(
 			),
 			'steps'    => $steps,
 			'industries' => true,
-			'related'  => array( array( '/ugc-ads-examples/', 'UGC ads examples' ), array( '/ai-video-ads/', 'AI video ads' ), array( '/video-ad-hooks/', 'Video ad hooks' ), array( '/skincare-video-ads/', 'Skincare video ads' ), array( '/video-ad-agency-vs-freelancer/', 'Agency vs. freelancer' ), array( '/case-studies/ecommerce/', 'E-commerce case studies' ) ),
+			'related'  => array( array( '/ugc-ads-examples/', 'UGC ads examples' ), array( '/ai-video-ads/', 'AI video ads' ), array( '/video-ad-hooks/', 'Video ad hooks' ), array( '/skincare-video-ads/', 'Skincare video ads' ), array( '/video-ad-agency-vs-freelancer/', 'Agency vs. freelancer' ), array( '/case-studies/ecommerce/', 'E-commerce case studies' ), array( '/video-ad-production/', 'Video ad production' ) ),
 			'faq'      => array(
 				array( 'What is a UGC ad agency?', 'It is an agency that produces user-generated-content style ads for brands: videos that look like a customer or creator filmed them on a phone. A good one writes the hooks, manages creators, edits the footage into ads and delivers several versions so you can test which one brings the most sales or leads.' ),
 				array( 'How much do UGC ads cost?', 'Our UGC-style ad videos cost $34.97 each, 10 for $299 and 30 for $797, with no retainer. That price is for a finished ad, including the script, editing and captions. Your ad spend to run the videos on Facebook, Instagram or TikTok is a separate budget that you set.' ),
@@ -424,7 +424,7 @@ add_filter(
 			),
 			'steps'    => $steps,
 			'industries' => false,
-			'related'  => array( array( '/video-ad-agency/', 'Video ad agency' ), array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/how-much-do-video-ads-cost/', 'How much video ads cost' ), array( '/video-ad-cost-calculator/', 'Video ad cost calculator' ) ),
+			'related'  => array( array( '/video-ad-agency/', 'Video ad agency' ), array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/how-much-do-video-ads-cost/', 'How much video ads cost' ), array( '/video-ad-cost-calculator/', 'Video ad cost calculator' ), array( '/video-ad-production/', 'Video ad production' ) ),
 			'faq'      => array(
 				array( 'Is a video ad agency more expensive than a freelancer?', 'Not always. Compare the price per finished ad, including scripting, editing, captions and revisions. With us a finished ad video costs $34.97, or $29.90 each in a pack of 10. A freelancer may charge less for editing alone but more once scripts and versions are added.' ),
 				array( 'Can I use a freelancer and an agency together?', 'Yes. Some brands keep a freelancer for quick edits and use an agency for new angles, hooks and production. The important part is that one person owns the testing plan, so both sides know which ads are winning and what to make next.' ),
