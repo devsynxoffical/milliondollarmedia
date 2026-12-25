@@ -118,7 +118,7 @@ add_filter(
 			),
 			'steps'    => $steps,
 			'industries' => false,
-			'related'  => array( array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/social-media-video-production/', 'Social media video production' ), array( '/ugc-ads-examples/', 'UGC ads examples' ), array( '/youtube-video-ads/', 'YouTube video ads' ), array( '/vsl-production/', 'VSL production' ) ),
+			'related'  => array( array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/social-media-video-production/', 'Social media video production' ), array( '/ugc-ads-examples/', 'UGC ads examples' ), array( '/youtube-video-ads/', 'YouTube video ads' ), array( '/vsl-production/', 'VSL production' ), array( '/video-ad-specs/', 'Video ad specs' ) ),
 			'faq'      => array(
 				array( 'How much do TikTok video ads cost to make?', 'Our ad videos cost $34.97 each, $44.97 for an AI video, $299 for 10 and $797 for 30, with no retainer. That covers the edit, captions, music and hook versions. Ad spend is separate and set in your TikTok Ads Manager.' ),
 				array( 'Do you run TikTok ads for us?', 'You can take the TikTok ad videos only and run them in your own Ads Manager or through your media buyer, with files delivered ready to upload. If you want our team to run the media buying and testing as well, ask on the free call. New versions can be ordered whenever the current ones get tired.' ),
@@ -174,7 +174,7 @@ add_filter(
 			),
 			'steps'    => $steps,
 			'industries' => false,
-			'related'  => array( array( '/vsl-production/', 'VSL production' ), array( '/video-ad-production/', 'Video ad production' ), array( '/ctv-ads/', 'CTV ads' ), array( '/tiktok-video-ads/', 'TikTok video ads' ), array( '/animated-video-production/', 'Animated video production' ) ),
+			'related'  => array( array( '/vsl-production/', 'VSL production' ), array( '/video-ad-production/', 'Video ad production' ), array( '/ctv-ads/', 'CTV ads' ), array( '/tiktok-video-ads/', 'TikTok video ads' ), array( '/animated-video-production/', 'Animated video production' ), array( '/video-ad-specs/', 'Video ad specs' ) ),
 			'faq'      => array(
 				array( 'How much do YouTube video ads cost to make?', 'Our ad videos cost $34.97 each, $44.97 for an AI video, $299 for 10 and $797 for 30, with no retainer. Longer VSLs are quoted on a free call. Ad spend is separate and set in Google Ads.' ),
 				array( 'Do you run YouTube ads for us?', 'You can take the YouTube ad videos only and run the campaign in Google Ads yourself or through your media buyer, with files delivered ready to upload to your channel. If you want our team to run the media buying and testing as well, ask on the free call.' ),
