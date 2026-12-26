@@ -10,3 +10,4 @@ Daily runs. Details per day in seo-ops/daily/.
 - 2026-12-25 extra: dropped pages diagnosed (stale sitemap lastmod, no recrawl). 16 pages resaved, lastmod current, IndexNow. New rule: resave pages after code changes.
 - 2026-12-25 PM: /video-ad-specs/ 2 FAQs; 3 internal links in, linking pages resaved; all live and checked. Dropped pages not recrawled yet. Indexing API skipped (no key).
 - 2026-12-26 AM: /ugc-ads-examples/ 2 FAQs + date; live and checked. Dropped pages not recrawled yet. Indexing API skipped (no key).
+- 2026-12-26 PM: links to 8 unindexed service pages (homepage row + 7 related lists), mobile row fix; all live and checked. No resaves. Indexing API skipped (no key).
