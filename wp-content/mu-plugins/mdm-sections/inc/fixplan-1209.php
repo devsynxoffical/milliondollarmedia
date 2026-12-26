@@ -139,3 +139,36 @@ add_filter(
 	},
 	10000
 );
+
+/* Front page: second link row to service pages Google has not indexed yet (26 Dec). */
+add_filter(
+	'the_content',
+	static function ( $html ) {
+		if ( ! is_front_page() || ! in_the_loop() || false !== strpos( $html, 'aria-label="More video services"' ) ) {
+			return $html;
+		}
+		$links = array(
+			'/video-production/'              => 'Video production company',
+			'/content-creation-agency/'       => 'Content creation agency',
+			'/social-media-video-production/' => 'Social media video production',
+			'/testimonial-video-ads/'         => 'Testimonial video ads',
+			'/animated-video-production/'     => 'Animated video production',
+			'/sizzle-reel/'                   => 'Sizzle reel editing',
+			'/creative-strategist/'           => 'Creative strategist',
+			'/plumbing-video-production/'     => 'Plumbing video production',
+		);
+		$nav = '<nav class="mdm-services__guides" aria-label="More video services"><span>More services:</span>';
+		foreach ( $links as $u => $t ) {
+			$nav .= '<a href="' . esc_url( home_url( $u ) ) . '">' . esc_html( $t ) . '</a>';
+		}
+		$nav .= '</nav>';
+		$a = strpos( $html, 'aria-label="Popular services and guides"' );
+		$e = false === $a ? false : strpos( $html, '</nav>', $a );
+		if ( false === $e ) {
+			return $html . $nav;
+		}
+		$e += 6;
+		return substr( $html, 0, $e ) . $nav . substr( $html, $e );
+	},
+	10001
+);

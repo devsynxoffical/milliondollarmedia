@@ -133,7 +133,7 @@ add_filter(
 			),
 			'steps'    => $steps,
 			'industries' => true,
-			'related'  => array( array( '/video-production/los-angeles-ca/', 'Video production in Los Angeles' ), array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/ai-video-ads/', 'AI video ads' ), array( '/video-ad-cost-calculator/', 'Video ad cost calculator' ), array( '/case-studies/lead-generation/', 'Lead generation case studies' ), array( '/what-is-a-vsl/', 'What is a VSL' ) ),
+			'related'  => array( array( '/video-production/los-angeles-ca/', 'Video production in Los Angeles' ), array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/ai-video-ads/', 'AI video ads' ), array( '/video-ad-cost-calculator/', 'Video ad cost calculator' ), array( '/case-studies/lead-generation/', 'Lead generation case studies' ), array( '/what-is-a-vsl/', 'What is a VSL' ), array( '/testimonial-video-ads/', 'Testimonial video ads' ) ),
 			'faq'      => array(
 				array( 'How much do med spa video ads cost?', 'Our med spa ad videos cost $34.97 each, AI videos $44.97, and a pack of 10 videos $299, with no retainer. Your ad spend on Facebook and Instagram is a separate budget that you set. Running the campaigns for you is quoted on a free call, because it depends on the number of clinics and offers.' ),
 				array( 'Which treatments work best in video ads?', 'Treatments with a clear visible result and a simple first step tend to work well, such as Botox, fillers and RF microneedling. Our published med spa campaigns include a $450 Botox offer and an RF microneedling offer across 3 clinics. We test several hooks for each treatment and keep the one with the lowest cost per booking.' ),
@@ -195,7 +195,7 @@ add_filter(
 			),
 			'steps'    => $steps,
 			'industries' => false,
-			'related'  => array( array( '/ecommerce-video-ads/', 'Ecommerce video ads' ), array( '/supplement-video-ads/', 'Supplement video ads' ), array( '/product-video-ads/', 'Product video ads guide' ), array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/video-ad-cost-calculator/', 'Video ad cost calculator' ), array( '/portfolio/', 'Video ad examples' ), array( '/video-ad-production/', 'Video ad production' ) ),
+			'related'  => array( array( '/ecommerce-video-ads/', 'Ecommerce video ads' ), array( '/supplement-video-ads/', 'Supplement video ads' ), array( '/product-video-ads/', 'Product video ads guide' ), array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/video-ad-cost-calculator/', 'Video ad cost calculator' ), array( '/portfolio/', 'Video ad examples' ), array( '/video-ad-production/', 'Video ad production' ), array( '/testimonial-video-ads/', 'Testimonial video ads' ), array( '/social-media-video-production/', 'Social media video production' ) ),
 			'faq'      => array(
 				array( 'How much do skincare video ads cost?', 'Our skincare ad videos cost $34.97 each, AI videos $44.97, 10 videos $299 and 30 videos $797, with no retainer. Your ad spend is a separate budget. Most brands start with 10 videos so they can test several hooks on the same product before scaling the winner.' ),
 				array( 'Do skincare ads need real creators?', 'Real skin and real application usually sell skincare best, so most of our skincare ads use UGC creators or footage of real customers. AI videos work for explainers and offer ads, but we do not use them to fake results on skin. We will tell you which format fits each angle.' ),
@@ -257,7 +257,7 @@ add_filter(
 			),
 			'steps'    => $steps,
 			'industries' => false,
-			'related'  => array( array( '/ecommerce-video-ads/', 'Ecommerce video ads' ), array( '/skincare-video-ads/', 'Skincare video ads' ), array( '/product-video-ads/', 'Product video ads guide' ), array( '/ai-video-ads/', 'AI video ads' ), array( '/video-ad-cost-calculator/', 'Video ad cost calculator' ), array( '/case-studies/ecommerce/', 'E-commerce case studies' ), array( '/portfolio/', 'Video ad examples' ) ),
+			'related'  => array( array( '/ecommerce-video-ads/', 'Ecommerce video ads' ), array( '/skincare-video-ads/', 'Skincare video ads' ), array( '/product-video-ads/', 'Product video ads guide' ), array( '/ai-video-ads/', 'AI video ads' ), array( '/video-ad-cost-calculator/', 'Video ad cost calculator' ), array( '/case-studies/ecommerce/', 'E-commerce case studies' ), array( '/portfolio/', 'Video ad examples' ), array( '/testimonial-video-ads/', 'Testimonial video ads' ) ),
 			'faq'      => array(
 				array( 'How much do supplement video ads cost?', 'Our supplement ad videos cost $34.97 each, AI videos $44.97, 10 videos $299 and 30 videos $797, with no retainer. Static image ads start at $14.97. Your ad spend is a separate budget that you set, and full ads management is quoted on a free call.' ),
 				array( 'Can supplement ads make health claims?', 'Only the claims your brand can support and the platforms allow. Meta and TikTok restrict health claims, so we write around the benefits and claims you already use on your product pages, and we avoid disease, cure and guaranteed result language. Your team approves every script.' ),
@@ -312,7 +312,7 @@ add_filter(
 			),
 			'steps'    => $steps,
 			'industries' => true,
-			'related'  => array( array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/video-ad-agency/', 'Video ad agency' ), array( '/video-ad-hooks/', 'Video ad hooks' ), array( '/video-ad-cost-calculator/', 'Video ad cost calculator' ), array( '/video-ad-agency-vs-freelancer/', 'Agency vs. freelancer' ), array( '/ai-video-marketing-strategies-and-tools/', 'AI video marketing strategies' ), array( '/case-studies/ecommerce/', 'E-commerce case studies' ), array( '/portfolio/', 'Video ad examples' ), array( '/what-is-a-vsl/', 'What is a VSL' ) ),
+			'related'  => array( array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/video-ad-agency/', 'Video ad agency' ), array( '/video-ad-hooks/', 'Video ad hooks' ), array( '/video-ad-cost-calculator/', 'Video ad cost calculator' ), array( '/video-ad-agency-vs-freelancer/', 'Agency vs. freelancer' ), array( '/ai-video-marketing-strategies-and-tools/', 'AI video marketing strategies' ), array( '/case-studies/ecommerce/', 'E-commerce case studies' ), array( '/portfolio/', 'Video ad examples' ), array( '/what-is-a-vsl/', 'What is a VSL' ), array( '/animated-video-production/', 'Animated video production' ) ),
 			'faq'      => array(
 				array( 'How much do AI video ads cost?', 'With Million Dollar Media an AI video ad costs $44.97, or $349 for a pack of 10, which works out to $34.90 per video. There is no retainer. AI image ads start at $19.97 and AI GIF ads at $29.97. Your ad spend on the platforms is a separate budget.' ),
 				array( 'Do AI video ads work?', 'They work well for testing many hooks quickly, for explainers and for offer ads, because new versions take minutes instead of a filming day. They work less well for testimonials, where viewers expect a real person. We recommend testing AI versions against UGC versions on the same offer.' ),
@@ -367,7 +367,7 @@ add_filter(
 			),
 			'steps'    => $steps,
 			'industries' => true,
-			'related'  => array( array( '/ugc-ads-examples/', 'UGC ads examples' ), array( '/ai-video-ads/', 'AI video ads' ), array( '/video-ad-hooks/', 'Video ad hooks' ), array( '/skincare-video-ads/', 'Skincare video ads' ), array( '/video-ad-agency-vs-freelancer/', 'Agency vs. freelancer' ), array( '/case-studies/ecommerce/', 'E-commerce case studies' ), array( '/video-ad-production/', 'Video ad production' ) ),
+			'related'  => array( array( '/ugc-ads-examples/', 'UGC ads examples' ), array( '/ai-video-ads/', 'AI video ads' ), array( '/video-ad-hooks/', 'Video ad hooks' ), array( '/skincare-video-ads/', 'Skincare video ads' ), array( '/video-ad-agency-vs-freelancer/', 'Agency vs. freelancer' ), array( '/case-studies/ecommerce/', 'E-commerce case studies' ), array( '/video-ad-production/', 'Video ad production' ), array( '/content-creation-agency/', 'Content creation agency' ), array( '/creative-strategist/', 'Creative strategist' ) ),
 			'faq'      => array(
 				array( 'What is a UGC ad agency?', 'It is an agency that produces user-generated-content style ads for brands: videos that look like a customer or creator filmed them on a phone. A good one writes the hooks, manages creators, edits the footage into ads and delivers several versions so you can test which one brings the most sales or leads.' ),
 				array( 'How much do UGC ads cost?', 'Our UGC-style ad videos cost $34.97 each, 10 for $299 and 30 for $797, with no retainer. That price is for a finished ad, including the script, editing and captions. Your ad spend to run the videos on Facebook, Instagram or TikTok is a separate budget that you set.' ),
@@ -424,7 +424,7 @@ add_filter(
 			),
 			'steps'    => $steps,
 			'industries' => false,
-			'related'  => array( array( '/video-ad-agency/', 'Video ad agency' ), array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/how-much-do-video-ads-cost/', 'How much video ads cost' ), array( '/video-ad-cost-calculator/', 'Video ad cost calculator' ), array( '/video-ad-production/', 'Video ad production' ) ),
+			'related'  => array( array( '/video-ad-agency/', 'Video ad agency' ), array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/how-much-do-video-ads-cost/', 'How much video ads cost' ), array( '/video-ad-cost-calculator/', 'Video ad cost calculator' ), array( '/video-ad-production/', 'Video ad production' ), array( '/creative-strategist/', 'Creative strategist' ), array( '/video-production/', 'Video production company' ) ),
 			'faq'      => array(
 				array( 'Is a video ad agency more expensive than a freelancer?', 'Not always. Compare the price per finished ad, including scripting, editing, captions and revisions. With us a finished ad video costs $34.97, or $29.90 each in a pack of 10. A freelancer may charge less for editing alone but more once scripts and versions are added.' ),
 				array( 'Can I use a freelancer and an agency together?', 'Yes. Some brands keep a freelancer for quick edits and use an agency for new angles, hooks and production. The important part is that one person owns the testing plan, so both sides know which ads are winning and what to make next.' ),
@@ -471,7 +471,7 @@ add_filter(
 			'cases'    => array( 'cat' => 'all', 'title' => 'Results from our video ads', 'subtitle' => 'Real ad accounts, dashboards and screen recordings.' ),
 			'steps'    => $steps,
 			'industries' => false,
-			'related'  => array( array( '/how-much-do-video-ads-cost/', 'How much video ads cost' ), array( '/video-ad-agency/', 'Video ad agency' ), array( '/ai-video-ads/', 'AI video ads' ), array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/video-ad-agency-vs-freelancer/', 'Agency vs. freelancer' ), array( '/case-studies/lead-generation/', 'Lead generation case studies' ), array( '/what-is-a-vsl/', 'What is a VSL' ) ),
+			'related'  => array( array( '/how-much-do-video-ads-cost/', 'How much video ads cost' ), array( '/video-ad-agency/', 'Video ad agency' ), array( '/ai-video-ads/', 'AI video ads' ), array( '/ugc-ad-agency/', 'UGC ad agency' ), array( '/video-ad-agency-vs-freelancer/', 'Agency vs. freelancer' ), array( '/case-studies/lead-generation/', 'Lead generation case studies' ), array( '/what-is-a-vsl/', 'What is a VSL' ), array( '/video-production/', 'Video production company' ), array( '/sizzle-reel/', 'Sizzle reel editing' ), array( '/animated-video-production/', 'Animated video production' ) ),
 			'faq'      => array(
 				array( 'How is the video ad cost calculated?', 'The calculator adds production and ad spend. Production uses our published packs in the cheapest order: 30 videos for $797, then 10 for $299, then single videos at $34.97. AI videos use 10 for $349, then $44.97 each. Ad spend is your daily budget multiplied by the number of days.' ),
 				array( 'How many video ads should I start with?', 'Most accounts start with 3 to 10 versions of the same offer with different hooks. Ten videos cost $299 with us, which is $29.90 each, and gives enough versions to find a winner. Then make new versions of the winner instead of starting from scratch.' ),
