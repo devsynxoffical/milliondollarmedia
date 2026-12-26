@@ -9,3 +9,4 @@ Daily runs. Details per day in seo-ops/daily/.
 - 2026-12-25 AM: /what-is-a-vsl/ answer, funnel section, 2 FAQs, dash fix; 6 internal links in (3 to VSL guide, 3 to video ad production); all live and checked. Indexing API skipped (no key).
 - 2026-12-25 extra: dropped pages diagnosed (stale sitemap lastmod, no recrawl). 16 pages resaved, lastmod current, IndexNow. New rule: resave pages after code changes.
 - 2026-12-25 PM: /video-ad-specs/ 2 FAQs; 3 internal links in, linking pages resaved; all live and checked. Dropped pages not recrawled yet. Indexing API skipped (no key).
+- 2026-12-26 AM: /ugc-ads-examples/ 2 FAQs + date; live and checked. Dropped pages not recrawled yet. Indexing API skipped (no key).
