@@ -98,3 +98,10 @@ Action: owner requests indexing in Search Console (URL Inspection, Request index
 - Fix 25 Dec: resaved 16 pages whose content changed in code (no content change), lastmod now 25 Dec, IndexNow sent.
 - RULE for every run from now: after deploying a code change to a page, resave that page through the REST API (POST {"status":"publish"}) so its sitemap lastmod is current, then IndexNow.
 - Watch: if the 3 pages are not recrawled by 1 Jan, request indexing in Search Console (owner) or use the Indexing API once the key is set. Then judge whether the LA page still takes the generic queries.
+
+## Indexing fixes (owner approved via his other session, 26 Dec; checked here 26 Dec 16:40 UTC)
+- 8 money pages not in Google. URL Inspection: Discovered, not indexed = /video-production/, /content-creation-agency/, /animated-video-production/, /testimonial-video-ads/, /plumbing-video-production/. Unknown to Google = /sizzle-reel/, /social-media-video-production/, /creative-strategist/.
+- Homepage links today: 1 each (0 to /creative-strategist/).
+- TODO (next runs, links only): add contextual text links to these 8 from the homepage body and from indexed blog posts that rank (what-is-a-vsl, video-ad-specs, how-much-do-video-ads-cost, video-ad-production, etc.), 2 to 3 links in per page, natural anchors, one main keyword each. Then the ~20 not-indexed /video-production/ city and state pages.
+- RULE CHANGE (replaces the 25 Dec resave rule): resave a page only when its own visible content changed in that run (text, FAQ, sections). Do NOT resave for links-only or date-only changes. A date must follow a real content change.
+- Info only, owner decides: Google crawled but did not index /solar/, /saas/, /mva/, /agency-owners/, /home-service-business/, /hvac-video-marketing-services/, /roofing-video-marketing-services/, /video-marketing-for-roofing-business/, /ai-video-marketing-strategies-and-tools/, /future-of-ai-in-content-marketing/. No redirect, noindex or deletion without asking.
