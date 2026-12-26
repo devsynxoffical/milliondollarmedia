@@ -157,7 +157,7 @@ add_filter(
 			'/creative-strategist/'           => 'Creative strategist',
 			'/plumbing-video-production/'     => 'Plumbing video production',
 		);
-		$nav = '<nav class="mdm-services__guides" aria-label="More video services"><span>More services:</span>';
+		$nav = '<style>.mdm-homeguides{flex-wrap:wrap}.mdm-homeguides>.mdm-services__guides{flex:1 1 100%;max-width:100%}</style><nav class="mdm-services__guides" aria-label="More video services"><span>More services:</span>';
 		foreach ( $links as $u => $t ) {
 			$nav .= '<a href="' . esc_url( home_url( $u ) ) . '">' . esc_html( $t ) . '</a>';
 		}
