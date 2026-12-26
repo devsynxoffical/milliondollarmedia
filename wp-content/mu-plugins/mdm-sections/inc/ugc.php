@@ -67,6 +67,8 @@ function mdm_ugc_faq() {
 		array( 'Do UGC ads work better than brand videos?', 'In many accounts they produce a lower cost per result, because they look like organic content. Brand videos still help with awareness, so testing both is best.' ),
 		array( 'How do I make UGC ads for my business?', 'Brief creators with your offer and audience, give them hook ideas, keep videos short and natural, add captions and test several versions.' ),
 		array( 'How long should a UGC ad be?', 'Most perform best between 15 and 45 seconds, with the hook in the first two seconds.' ),
+		array( 'What are UGC style ads?', 'UGC style ads are paid ads made to look like content a real customer would post: filmed on a phone, vertical, with a person talking straight to camera or using the product. They follow the same hook, proof and call to action pattern as the examples on this page.' ),
+		array( 'How much do UGC ads cost?', 'With us, a UGC style ad video costs $34.97, or $299 for 10, with no retainer. Typical delivery is 24 to 48 hours.' ),
 		array( 'What is a UGC commercial?', 'It is a short ad filmed in the style of user-generated content, usually by a creator speaking directly to the camera.' ),
 	);
 }
@@ -98,7 +100,7 @@ function mdm_shortcode_ugc_examples() {
 					<h1 class="mdm-ugc__h1">UGC Ads Examples <span>That Real Brands Ran</span></h1>
 					<p class="mdm-ugc__lead"><?php echo (int) $total; ?> UGC examples: real UGC-style video ads we made for clients in <?php echo (int) count( $inds ); ?> industries, from roofing and solar to legal and SaaS. Filter by industry, tap any video to watch it, and see the hook each one opens with.</p>
 					<p class="mdm-ugc__lead mdm-lp__what"><b>What is UGC in marketing?</b> UGC means user-generated content: videos, photos and reviews made by customers or creators instead of the brand. In advertising, UGC ads use that same authentic style to build trust and lower acquisition costs.</p>
-					<p class="mdm-ugc__lead mdm-lp__what"><b>In short:</b> the best UGC ads open with a hook in the first 3 seconds, show a real person using the product or talking straight to camera, add proof and end with one call to action. Each example below shows its hook, its format and why it works. Updated: November 2026.</p>
+					<p class="mdm-ugc__lead mdm-lp__what"><b>In short:</b> the best UGC ads open with a hook in the first 3 seconds, show a real person using the product or talking straight to camera, add proof and end with one call to action. Each example below shows its hook, its format and why it works. Updated: December 2026.</p>
 					<div class="mdm-ugc__btns">
 						<a class="mdm-ihero__btn is-red" href="#free-plan">Get UGC ads for your business <em><?php echo MDM_Sections::arrow_icon(); // phpcs:ignore ?></em></a>
 						<a class="mdm-ihero__btn" href="#examples">See the examples</a>
