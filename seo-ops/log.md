@@ -12,3 +12,4 @@ Daily runs. Details per day in seo-ops/daily/.
 - 2026-12-26 AM: /ugc-ads-examples/ 2 FAQs + date; live and checked. Dropped pages not recrawled yet. Indexing API skipped (no key).
 - 2026-12-26 PM: links to 8 unindexed service pages (homepage row + 7 related lists), mobile row fix; all live and checked. No resaves. Indexing API skipped (no key).
 - 2026-12-27 AM: blog hub topic links to 8 newer guides + 2 related links; live and checked. City pages: links not the issue. Indexing API skipped (no key).
+- 2026-12-27 PM: no edits (nothing useful unlocked; key pages wait for recrawl). Owner given 10-page indexing list.
