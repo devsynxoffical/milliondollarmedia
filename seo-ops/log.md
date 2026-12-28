@@ -14,3 +14,4 @@ Daily runs. Details per day in seo-ops/daily/.
 - 2026-12-27 AM: blog hub topic links to 8 newer guides + 2 related links; live and checked. City pages: links not the issue. Indexing API skipped (no key).
 - 2026-12-27 PM: no edits (nothing useful unlocked; key pages wait for recrawl). Owner given 10-page indexing list.
 - 2026-12-28 AM (Monday): positions logged; /vsl-production/ sales video production FAQ; live and checked. /content-creation-agency/ indexed, /ctv-ads/ recrawled.
+- 2026-12-28 PM: no edits (nothing useful unlocked). Queued for 30 Dec: calculator "cost per 3-second video view".

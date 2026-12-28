@@ -105,3 +105,6 @@ Action: owner requests indexing in Search Console (URL Inspection, Request index
 - TODO (next runs, links only): add contextual text links to these 8 from the homepage body and from indexed blog posts that rank (what-is-a-vsl, video-ad-specs, how-much-do-video-ads-cost, video-ad-production, etc.), 2 to 3 links in per page, natural anchors, one main keyword each. Then the ~20 not-indexed /video-production/ city and state pages.
 - RULE CHANGE (replaces the 25 Dec resave rule): resave a page only when its own visible content changed in that run (text, FAQ, sections). Do NOT resave for links-only or date-only changes. A date must follow a real content change.
 - Info only, owner decides: Google crawled but did not index /solar/, /saas/, /mva/, /agency-owners/, /home-service-business/, /hvac-video-marketing-services/, /roofing-video-marketing-services/, /video-marketing-for-roofing-business/, /ai-video-marketing-strategies-and-tools/, /future-of-ai-in-content-marketing/. No redirect, noindex or deletion without asking.
+
+## Queue
+- 30 Dec: /video-ad-cost-calculator/ unlocks. "cost per 3-second video view" 22 impr @30.2: add a short real answer only if the page lacks it.
