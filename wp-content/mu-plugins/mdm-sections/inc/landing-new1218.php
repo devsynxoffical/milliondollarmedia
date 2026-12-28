@@ -23,7 +23,7 @@ add_filter(
 			'h1'       => array( 'VSL Production', 'video sales letters that sell your offer' ),
 			'lead'     => 'Million Dollar Media writes, produces and edits VSLs: short VSL-style ads for paid social and YouTube, and full video sales letters for landing pages. Short VSL ads start at $34.97 and are usually delivered in 24 to 48 hours.',
 			'cta'      => 'Get a VSL made',
-			'answer'   => array( 'What is VSL production?', 'VSL production is the work of turning an offer into a video sales letter: the script, the voice-over or on-camera talent, the visuals, captions and the final edit. Million Dollar Media produces short VSL-style ads from $34.97, 10 for $299 and 30 for $797, and quotes full 3 to 20 minute VSLs on a free call.' ),
+			'answer'   => array( 'What is VSL production?', 'VSL production is the work of turning an offer into a video sales letter, a sales video: the script, the voice-over or on-camera talent, the visuals, captions and the final edit. Million Dollar Media produces short VSL-style ads from $34.97, 10 for $299 and 30 for $797, and quotes full 3 to 20 minute VSLs on a free call.' ),
 			'facts'    => array(
 				'Short VSL-style ad (45 to 60 seconds): $34.97, or $44.97 as an AI VSL',
 				'Packs: 10 short VSL ads for $299, 30 for $797',
@@ -65,6 +65,7 @@ add_filter(
 			'related'  => array( array( '/what-is-a-vsl/', 'What is a VSL?' ), array( '/video-ad-production/', 'Video ad production' ), array( '/youtube-video-ads/', 'YouTube video ads' ), array( '/tiktok-video-ads/', 'TikTok video ads' ), array( '/how-much-do-video-ads-cost/', 'How much do video ads cost?' ) ),
 			'faq'      => array(
 				array( 'How much does a VSL cost?', 'Our short VSL-style ads (45 to 60 seconds) cost $34.97 each, $44.97 as an AI VSL, $299 for 10 and $797 for 30, with no retainer. Full VSLs of 3 to 20 minutes for a landing page are quoted on a free call, because length, talent and footage change the work.' ),
+				array( 'Is VSL production the same as sales video production?', 'Yes. A video sales letter is a sales video: it presents one offer, shows proof and asks for one action. Our sales video production covers short sales video ads from $34.97 and full 3 to 20 minute sales videos quoted on a free call, with the script, voice, edit and captions included.' ),
 				array( 'How long does VSL production take?', 'Most short VSL ads are delivered in 24 to 48 hours after the script is approved. Full VSLs take longer and the timeline is agreed on the call. Revision rounds are included.' ),
 				array( 'Do you write the VSL script?', 'Yes. We write the script from your offer, audience and proof, and you approve it before production. If you already have a script, we can produce it as written or suggest changes to the hook and the call to action.' ),
 				array( 'How long should a VSL be?', 'A VSL ad in a social or YouTube feed usually runs 45 to 60 seconds. A VSL on a landing page often runs 3 to 20 minutes, longer for higher priced offers that need more proof and more objections answered.' ),
