@@ -16,3 +16,4 @@ Daily runs. Details per day in seo-ops/daily/.
 - 2026-12-28 AM (Monday): positions logged; /vsl-production/ sales video production FAQ; live and checked. /content-creation-agency/ indexed, /ctv-ads/ recrawled.
 - 2026-12-28 PM: no edits (nothing useful unlocked). Queued for 30 Dec: calculator "cost per 3-second video view".
 - 2026-12-29 AM: /supplement-video-ads/ platforms FAQ; live and checked. /video-ad-agency/ recrawled 28 Dec.
+- 2026-12-29 PM: no edits (nothing useful unlocked). Calculator task 30 Dec AM.
