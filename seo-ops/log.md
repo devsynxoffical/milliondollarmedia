@@ -18,3 +18,4 @@ Daily runs. Details per day in seo-ops/daily/.
 - 2026-12-29 AM: /supplement-video-ads/ platforms FAQ; live and checked. /video-ad-agency/ recrawled 28 Dec.
 - 2026-12-29 PM: no edits (nothing useful unlocked). Calculator task 30 Dec AM.
 - 2026-12-30 AM: calculator estimator FAQ; live and checked. 3-second view task already done.
+- 2026-12-30 PM: no edits (nothing useful). Watch "video ads agency" moving to /video-ad-agency/.
