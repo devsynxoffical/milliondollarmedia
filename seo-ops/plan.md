@@ -107,4 +107,4 @@ Action: owner requests indexing in Search Console (URL Inspection, Request index
 - Info only, owner decides: Google crawled but did not index /solar/, /saas/, /mva/, /agency-owners/, /home-service-business/, /hvac-video-marketing-services/, /roofing-video-marketing-services/, /video-marketing-for-roofing-business/, /ai-video-marketing-strategies-and-tools/, /future-of-ai-in-content-marketing/. No redirect, noindex or deletion without asking.
 
 ## Queue
-- 30 Dec: /video-ad-cost-calculator/ unlocks. "cost per 3-second video view" 22 impr @30.2: add a short real answer only if the page lacks it.
+- 30 Dec: /video-ad-cost-calculator/ unlocks. "cost per 3-second video view" 22 impr @30.2: add a short real answer only if the page lacks it. DONE 30 Dec: already answered on page.
