@@ -63,6 +63,7 @@ function mdm_hub_data( $slug ) {
 					array( 'What is a lead generation case study?', 'It is a record of one real campaign: the offer, the ad spend, how many leads or booked calls it produced and what each lead cost, with proof from the ad account or CRM.' ),
 					array( 'Which industries are in your lead generation case studies?', 'The largest groups are ' . $top( $lg, 6 ) . '. Use the filters on this page to see the ones closest to your business.' ),
 					array( 'What cost per lead do your lead generation case studies show?', 'Of our published lead generation case studies, 41 report a cost per lead. They range from $0.50 to $150, with a median of $11.57, and 18 came in under $10. The rest report booked calls, appointments, registrations or revenue instead.' ),
+					array( 'What are some examples of lead generation campaigns?', 'Four from this page: 8,810 leads at a $7.61 cost per lead for a personal injury law firm in 30 days, 686 leads at $5.31 each for a roofing company in 8 days, 492 leads at $5.23 each for a mortgage and refinance company in 19 days, and 326 leads at $5.57 each for an HVAC company in 26 days.' ),
 					array( 'How much do the video ads behind these campaigns cost?', 'Our published prices are $34.97 per ad video, $44.97 per AI video, $299 for 10 videos and $797 for 30 videos, with no retainer. Ad spend is separate and paid to the ad platform. Ads management is quoted on a free call.' ),
 				),
 				$faq_common
