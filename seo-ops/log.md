@@ -20,3 +20,4 @@ Daily runs. Details per day in seo-ops/daily/.
 - 2026-12-30 AM: calculator estimator FAQ; live and checked. 3-second view task already done.
 - 2026-12-30 PM: no edits (nothing useful). Watch "video ads agency" moving to /video-ad-agency/.
 - 2026-12-31 AM: lead gen hub campaign examples FAQ; live and checked.
+- 2026-12-31 PM: no edits (portfolio and /case-studies/ already covered).
