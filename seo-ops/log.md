@@ -22,3 +22,4 @@ Daily runs. Details per day in seo-ops/daily/.
 - 2026-12-31 AM: lead gen hub campaign examples FAQ; live and checked.
 - 2026-12-31 PM: no edits (portfolio and /case-studies/ already covered).
 - 2027-01-01 AM: /what-is-a-vsl/ title and description with cost (CTR); live and checked.
+- 2027-01-01 PM: /video-ad-specs/ year label removed from title, meta and summary; live and checked.
