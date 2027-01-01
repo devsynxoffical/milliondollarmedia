@@ -72,7 +72,7 @@ function mdm_seo_meta_map() {
 			'/hvac-video-marketing-los-angeles/' => array( 'HVAC Video Marketing in Los Angeles: Get More Leads', 'How HVAC businesses in Los Angeles use video marketing to generate leads, build trust with homeowners and stand out in local search.' ),
 			'/video-production-for-marketing-guide/' => array( 'Why Video Production Is Essential for Modern Marketing', 'Why video production is essential for modern marketing: how video lifts engagement, supports SEO and drives a higher return on ad spend.' ),
 			'/white-label-video-marketing-services/' => array( 'White Label Video Marketing Services for Agencies', 'White label video marketing services that help agencies add video to their offer, raise margins and keep high-value clients, under your own brand.' ),
-			'/what-is-a-vsl/'                          => array( 'What Is a VSL? Meaning, Examples and VSL Price', 'What is a VSL? A video sales letter explained with 4 real client VSLs, a script template, ideal length and VSL prices, from $34.97 for a short VSL ad.' ),
+			'/what-is-a-vsl/'                          => array( 'What Is a VSL? Meaning, Examples and VSL Cost From $34.97', 'What is a VSL and what does a VSL cost? Price list: $34.97 per short VSL ad, 10 for $299, 30 for $797, full VSLs quoted on a free call. Plus 4 real VSL examples.' ),
 		)
 	);
 }
