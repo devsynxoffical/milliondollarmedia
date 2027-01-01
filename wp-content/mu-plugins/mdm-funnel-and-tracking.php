@@ -511,6 +511,7 @@ fbq('init','<?php echo esc_js( self::PIXEL_ID ); ?>');fbq('track','PageView');
 		return 'var mdmBooked=false;function mdmOnBooked(){if(mdmBooked)return;mdmBooked=true;var id="schedule_"+Date.now()+"_"+Math.random().toString(36).slice(2,10);'
 			. 'if(window.fbq){fbq("track","Schedule",{content_name:"Strategy Call"},{eventID:id});}'
 			. 'if(window.oaiq){oaiq("measure","appointment_scheduled",{type:"customer_action"});}'
+			. 'try{if(window.gtag)gtag("event","generate_lead",{form_location:"booking"});}catch(e){}'
 			. 'try{navigator.sendBeacon(' . wp_json_encode( $api ) . ',new Blob([JSON.stringify({event_id:id,url:location.href})],{type:"application/json"}));}catch(e){}'
 			. 'setTimeout(function(){location.href=' . wp_json_encode( $done ) . ';},900);}'
 			. 'window.addEventListener("message",function(e){var o=String(e.origin||"");if(!/leadconnectorhq\\.com|msgsndr\\.com|gohighlevel\\.com/.test(o))return;var d=e.data;var s=typeof d==="string"?d:JSON.stringify(d||"");if(/booking|appointment|scheduled|booked/i.test(s)&&/success|confirm|complete|booked|scheduled/i.test(s)){mdmOnBooked();}});'
