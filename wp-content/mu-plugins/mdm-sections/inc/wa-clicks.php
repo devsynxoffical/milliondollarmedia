@@ -120,7 +120,10 @@ var b=a.classList.contains('mdm-wa-btn')?'hero':a.closest('.mdm-ft__rows')?'foot
 var d={page:location.pathname,ref:document.referrer||'',btn:b};
 try{if(window.gtag)gtag('event','whatsapp_click',{page_path:location.pathname,button:b});}catch(x){}
 try{var s=JSON.stringify(d);if(navigator.sendBeacon){navigator.sendBeacon(U,new Blob([s],{type:'application/json'}));}else{fetch(U,{method:'POST',headers:{'Content-Type':'application/json'},body:s,keepalive:true});}}catch(x){}
-},true);})();
+},true);
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a||!window.gtag)return;var h=String(a.getAttribute('href')||'').trim().toLowerCase(),n='';
+if(h.indexOf('mailto:')===0)n='email_click';else if(h.indexOf('tel:')===0)n='phone_click';else if(/\/book-your-call\/|\/bookcall\/|calendar\.app\.google|calendar\.google\.com/.test(h))n='book_call_click';
+if(!n)return;try{gtag('event',n,{page_path:location.pathname});}catch(x){}},true);})();
 </script>
 		<?php
 	},
