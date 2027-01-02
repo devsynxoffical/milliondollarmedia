@@ -1,5 +1,86 @@
 # SEO plan: milliondollarmedia.us
 
+## Day 0 audit under prompt v2 (2 Jan 2027)
+
+Sources: crawl of all 191 sitemap URLs plus 160 internal link targets outside the sitemap (2 Jan), Search Console 30 Sep to 30 Dec 2026 (seo-ops/data/), Lighthouse 12 mobile run locally (PageSpeed API quota was used up), URL Inspection from 23 Dec and 1 Jan. Page list: seo-ops/pages.csv. Keyword map: seo-ops/keywords.csv.
+
+Baseline (3 months, 30 Sep to 30 Dec): 112 clicks, 8,620 impressions. Desktop 88 clicks at position 28.1, mobile 24 clicks at 16.3. USA 84 clicks from 7,141 impressions. Last 28 days (from the v2 prompt): 69 clicks, 6,199 impressions, CTR 1.11%, position 25.8.
+
+### 4.3 Technical findings
+
+| Check | Result |
+|---|---|
+| Status codes | 191 of 191 sitemap URLs return 200, no redirect chains. 160 internal targets outside the sitemap: 158 return 200 (noindexed case studies, /bookcall/, author page, all intentional), 2 return 301 (see fix T1). |
+| robots.txt | OK. AI crawlers (GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, Google-Extended, ClaudeBot, Claude-SearchBot) allowed, sitemap_index.xml referenced. |
+| Sitemap | 191 URLs (25 posts, 71 pages, 94 case studies, 1 KML). None noindexed, none redirected. lastmod moves on page save. |
+| Canonical and meta robots | All 190 HTML pages self-canonical, none noindex. |
+| Titles | None missing, none duplicate, none over 60 characters. |
+| Descriptions | None missing or duplicate. 2 over 160: /what-is-a-vsl/ (161), /case-studies/lead-generation/ (162). |
+| H1 | Exactly one H1 on all 190 pages. Home H1 is "VIDEO AD AGENCY FOR BRANDS." (no brand name, fine for the agency keyword). H1 misses the main keyword on /ctv-ads/, /video-production/, /testimonial-video-ads/, /case-studies/, /case-studies/ecommerce/. |
+| Links | Nav, footer and body links are in server HTML. No orphan pages. No generic anchors ("click here", "read more"). Money pages with fewer than 5 in-content links in: /tiktok-video-ads/ (6 total, all in content), /youtube-video-ads/ (6), /vsl-production/ (7 in content), /video-marketing-agency/ (7 in content), /ad-creative-agency/ (8). |
+| Schema | All JSON-LD parses. Organization on every page, FAQPage on 181, BreadcrumbList on 189, Service on 58, Article on 163. MarketingAgency on home has legalName and 5 sameAs profiles. No founder Person schema. |
+| Duplicate and thin | Case studies: all 94 share over 40% of text with the group and have under 600 unique words (short post plus shared template). City and state pages: 20 of 21 over 40% shared; 4 state pages under 600 unique words (Florida 413, New Jersey 450, California 456, Texas 472). Country pages: 5 of 5 over 40% shared, 858 to 1,070 unique words. |
+| NAP | Same name, Sheridan WY address, +1 (331) 284-3670 and email on home, /contact/, a state page, schema and llms.txt. Google Business Profile details needed from owner to compare. |
+| llms.txt | Live, updated January 2027, lists prices, case study counts, main pages and profiles. |
+
+Lighthouse mobile (lab, local, Vimeo embeds blocked by this sandbox so the home result is pessimistic):
+
+| Page | Score | LCP | CLS | TBT |
+|---|---|---|---|---|
+| / | 50 | 13.8 s | 0.008 | 270 ms |
+| /video-ad-production/ | 58 | 6.3 s | 0.002 | 130 ms |
+| /vsl-production/ | 55 | 6.7 s | 0.001 | 210 ms |
+| /ugc-ad-agency/ | 54 | 6.6 s | 0.001 | 260 ms |
+| /video-ad-agency/ | 56 | 6.6 s | 0.023 | 180 ms |
+| /commercial-video-production/ | 52 | 6.9 s | 0.008 | 300 ms |
+
+Main cause on every page: render-blocking jQuery, jquery-migrate, mdm-sections.css, several Elementor CSS files and 3 to 4 Google font CSS files (estimated 3.2 to 5.2 s). font-display is fine. The header logo has no width and height. Home transfers 2.1 MB.
+
+### Cannibalisation (queries with 2 or more URLs)
+
+| Query | Pages (impressions at position) | Keep |
+|---|---|---|
+| video ad production | /video-ad-production/ 69 at 14; /commercial-video-production/ 28 at 37; LA page 65 at 54.9 | /video-ad-production/ |
+| advertising video production | /video-ad-production/ 41 at 37.3; LA page 62 at 66.4 | /video-ad-production/ |
+| sales video production | LA page 129 at 40.6; /commercial-video-production/ 5 at 35.6 | /commercial-video-production/ |
+| lead generation case studies | /case-studies/ 40 at 20.5; /case-studies/lead-generation/ 15 at 40.1 | /case-studies/lead-generation/ |
+| video ads agency | /video-marketing-agency/ 32 at 28.7; country pages | /video-ad-agency/ |
+
+Fix by anchors and intent, not redirects: the LA page links to /video-ad-production/ and /commercial-video-production/ with those exact phrases, and its own copy stays about Los Angeles.
+
+### 4.5 Competitors
+Blocked: no SERP credits in OpenSEO or Semrush, and competitor sites are not reachable from this sandbox. Owner input needed: the top 5 results for the 10 buyer keywords, or keyword tool credits.
+
+### 4.6 Plan
+
+Keep and improve (daily loop, one main keyword each): /what-is-a-vsl/ (vsl, vsl cost), /video-ad-cost-calculator/, /video-ad-production/, /commercial-video-production/, /case-studies/, /case-studies/lead-generation/, /case-studies/ecommerce/, /ugc-ads-examples/, /video-ad-specs/, /video-marketing-agency/, /ctv-ads/, /video-production/los-angeles-ca/, /vsl-production/, /ugc-ad-agency/.
+
+Merge: none proposed now.
+
+Noindex (needs approval, more than 5 pages): option to noindex the case studies with no Search Console impressions in 3 months and keep the rest. 79 of 94 show no query-level impressions, but the page report shows many of them with 1 to 5 impressions, so the list must be checked page by page before any noindex. Recommendation: leave all 94 indexed for now and add a unique 2 to 3 sentence summary to the 10 with the most impressions.
+
+410 or delete: none.
+
+Redirect: none. (The 2 internal links that hit a 301 are fixed by editing the link, not by a redirect.)
+
+Missing pages (need approval, 1 new page a day max): /vsl-cost/ with the published price table, linked from /what-is-a-vsl/ with the anchor "VSL cost". Alternative without a new URL: a price table section on /vsl-production/.
+
+Technical fixes:
+- T1 (non destructive, ready): /ad-creative-fatigue/ links to 2 case studies through a 301. Point the links at the final URLs (/case-study/apparel-brand-43970-in-one-day-4-36x-roas/ and /case-study/ecommerce-brand-133000-in-one-month/).
+- T2 (non destructive, ready): shorten the 2 descriptions over 160 characters.
+- T3 (non destructive, ready): width and height on the header logo.
+- T4 (needs approval, theme and plugin area): defer jQuery and jquery-migrate, inline critical CSS, load Google font CSS without blocking. Test on a staging copy or page by page because Elementor widgets depend on jQuery.
+- T5 (needs owner input): founder Person schema needs the founder's name and profile links. [[TODO: owner input: founder name, role and LinkedIn or other profile URL]]
+- T6 (ready): H1 keyword fixes on /ctv-ads/, /video-production/, /testimonial-video-ads/, /case-studies/ecommerce/ as part of the daily CTR step, one page at a time.
+- T7 (ready): 3 to 5 in-content links in to /vsl-production/, /video-marketing-agency/, /tiktok-video-ads/, /youtube-video-ads/, /ad-creative-agency/.
+- T8 (ready): anchor fixes on the LA page for the cannibalised production queries.
+
+Indexing (owner, Search Console, Request indexing, about 10 a day): /video-production/, /testimonial-video-ads/, /social-media-video-production/, /animated-video-production/, /commercial-video-production/, /ecommerce-video-ads/, /video-ad-production/, then the Discovered and Unknown lists below. The Google Indexing API is no longer used (prompt v2).
+
+---
+
+## Earlier plan (23 Dec to 1 Jan)
+
 Updated 23 Dec 2026. Source: Search Console URL Inspection (API) for all 190 sitemap URLs, run 23 Dec.
 
 ## Index status of sitemap URLs (190)
